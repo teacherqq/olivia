@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐰 Olivia 聽寫 · Olivia's Dictation</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FDF6FF'/%3E%3Ctext x='50' y='70' text-anchor='middle' font-size='58'%3E✍️%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FDF6FF; --paper-2:#F7F0FF; --card:#FFFCFE;
+    --ink:#4B3A6B; --ink-soft:#7A6A9C; --ink-faint:#A99AC6;
+    --hair:#ECE2FB; --hair-2:#DCCFF5;
+    --pink:#F3A9D4; --lilac:#B99CF7; --sky:#A6C9F8;
+    --plum:#C9A9F2; --gold:#B27BE8;
+    --kai:"Kaiti SC","STKaiti","KaiTi","KaiTi_GB2312","楷体","TW-Kai","DFKai-SB","BiauKai",serif;
+    --serif-en:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:var(--kai);color:var(--ink);min-height:100vh;overflow-x:hidden;
+    background:linear-gradient(168deg,#FFF2FB 0%,#FBF0FF 34%,#F1EEFF 64%,#EDF4FF 100%);
+    background-attachment:fixed;-webkit-font-smoothing:antialiased;
+  }
+  body::after{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  }
+  .en{display:block;font-family:var(--serif-en);font-style:italic;font-size:.66em;line-height:1.4;
+    font-weight:400;color:var(--ink-faint);letter-spacing:.3px;margin-top:3px;}
+  .app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:34px 22px 80px;}
+
+  /* 页头 */
+  .hero{text-align:center;padding:16px 0 26px;}
+  .hero .mascot{font-size:64px;line-height:1;filter:drop-shadow(0 8px 12px rgba(150,110,205,.22));
+    animation:float 5s ease-in-out infinite;}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .hero h1{font-size:2.1rem;letter-spacing:3px;margin-top:8px;color:var(--ink);
+    text-shadow:0 2px 0 #fff;}
+  .hero .sub{font-size:1rem;color:var(--ink-soft);margin-top:8px;line-height:1.7;}
+  .hero .sub b{color:var(--gold);}
+
+  /* 分区 */
+  .unit{margin-top:30px;}
+  .unit-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .unit-head .badge{background:linear-gradient(135deg,#F3A9D4,#B99CF7);color:#fff;
+    border-radius:999px;padding:7px 20px;font-size:1.05rem;font-weight:700;letter-spacing:1px;
+    box-shadow:0 6px 16px rgba(185,156,247,.4);white-space:nowrap;}
+  .unit-head .line{flex:1;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,var(--pink),var(--lilac),transparent);opacity:.5;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+  .card{position:relative;display:block;text-decoration:none;color:inherit;
+    background:linear-gradient(165deg,#fff,#fff7fd 60%,#f7f2ff);
+    border:2px solid var(--hair-2);border-radius:24px;padding:22px;
+    box-shadow:0 12px 30px rgba(150,110,205,.13);
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;overflow:hidden;}
+  .card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(150,110,205,.24);
+    border-color:var(--pink);}
+  .card:active{transform:translateY(-2px);}
+  .card .top{display:flex;align-items:center;gap:14px;}
+  .card .ico{width:66px;height:66px;flex:0 0 auto;border-radius:20px;
+    background:linear-gradient(150deg,#FBE0F3,#E3D6FB 55%,#D8ECFB);
+    display:grid;place-items:center;font-size:36px;
+    box-shadow:0 4px 12px rgba(150,110,205,.2);}
+  .card .ttl{font-size:1.3rem;font-weight:700;letter-spacing:1px;}
+  .card .ttl .en{font-size:.72rem;}
+  .card .desc{font-size:.95rem;color:var(--ink-soft);line-height:1.75;margin-top:14px;}
+  .card .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
+  .card .tags span{font-size:.76rem;color:var(--ink-soft);background:#fff;
+    border:1.5px solid var(--hair);border-radius:999px;padding:4px 11px;}
+  .card .go{display:inline-flex;align-items:center;gap:6px;margin-top:18px;
+    font-size:.95rem;font-weight:700;color:#fff;border-radius:999px;padding:9px 20px;
+    background:linear-gradient(135deg,#F472B6,#B98CF5);
+    box-shadow:0 8px 18px rgba(200,110,190,.32);}
+  .card .corner{position:absolute;top:-18px;right:-18px;width:70px;height:70px;border-radius:50%;
+    background:linear-gradient(135deg,rgba(243,169,212,.28),rgba(185,156,247,.18));}
+
+  .tip{margin-top:26px;text-align:center;font-size:.92rem;color:var(--ink-faint);line-height:1.8;}
+  .tip .en{display:block;}
+
+  /* 回到樂園 · 統一導覽 */
+  .oliviaHome.oliviaHome{
+    position:fixed;left:18px;bottom:18px;z-index:120;
+    display:inline-flex;align-items:center;gap:9px;box-sizing:border-box;padding:7px 15px 7px 8px;
+    border:2px solid rgba(190,152,226,.6);border-radius:999px;
+    background:rgba(255,255,255,.94)!important;color:#6B4E96!important;text-decoration:none!important;
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    box-shadow:0 8px 22px rgba(122,92,168,.2),0 2px 0 rgba(255,255,255,.95) inset;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;-webkit-tap-highlight-color:transparent;
+  }
+  .oliviaHome.oliviaHome:hover,.oliviaHome.oliviaHome:focus-visible{
+    transform:translateY(-3px) scale(1.045);border-color:rgba(168,120,214,.9);
+    box-shadow:0 13px 28px rgba(122,92,168,.3),0 2px 0 rgba(255,255,255,.95) inset;outline:none;}
+  .oliviaHome.oliviaHome:active{transform:translateY(-1px) scale(1.01);}
+  .oliviaHome__ico{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(145deg,#FBE0F3 0%,#E3D6FB 55%,#D8ECFB 100%);
+    box-shadow:0 2px 7px rgba(150,110,205,.25);}
+  .oliviaHome__ico svg{display:block;width:19px;height:19px;fill:none;stroke:#7A55AC;
+    stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .oliviaHome__txt{display:flex;flex-direction:column;line-height:1.18;white-space:nowrap;}
+  .oliviaHome__txt b{font-size:13px;font-weight:800;letter-spacing:.05em;color:#5F4289;}
+  .oliviaHome__txt i{font-style:normal;font-size:10px;letter-spacing:.02em;color:#9A83B8;}
+  @media(max-width:640px){
+    .app{padding:22px 15px 70px;}
+    .hero h1{font-size:1.7rem;}
+    .oliviaHome.oliviaHome{left:11px;bottom:11px;padding:6px 11px 6px 6px;gap:7px;}
+    .oliviaHome__ico{width:28px;height:28px;}
+    .oliviaHome__ico svg{width:17px;height:17px;}
+    .oliviaHome__txt b{font-size:12px;}
+    .oliviaHome__txt i{display:none;}
+  }
+  @media print{.oliviaHome.oliviaHome{display:none!important;}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="mascot" aria-hidden="true">✍️</div>
+    <h1>Olivia 聽寫<span class="en">Olivia's Dictation</span></h1>
+    <p class="sub">聽一聽真人語音，把詞語和句子寫下來。<br><b>楷體大字 · 筆順展示 · 聽寫模式</b></p>
+  </header>
+
+  <!-- 單元二 -->
+  <section class="unit">
+    <div class="unit-head">
+      <span class="badge">單元二</span>
+      <span class="en" style="color:var(--ink-faint);font-style:italic;">Unit Two</span>
+      <span class="line"></span>
+    </div>
+    <div class="grid">
+      <a class="card" href="../dictation-fables/">
+        <span class="corner" aria-hidden="true"></span>
+        <div class="top">
+          <div class="ico" aria-hidden="true">🐰</div>
+          <div class="ttl">守株待兔聽寫<span class="en">The Hare and the Stump · Dictation</span></div>
+        </div>
+        <p class="desc">看拼音寫詞語、看詞語寫拼音，還有句子聽寫。點字看筆順，切換全屏聽寫模式。</p>
+        <div class="tags"><span>✍️ 楷體筆順</span><span>🔊 真人語音</span><span>🎧 聽寫模式</span><span>📝 句子聽寫</span></div>
+        <div class="go">開始聽寫 →</div>
+      </a>
+      <a class="card" href="../dictation-halfway/">
+        <span class="corner" aria-hidden="true"></span>
+        <div class="top">
+          <div class="ico" aria-hidden="true">📖</div>
+          <div class="ttl">半途而廢聽寫<span class="en">Halfway · Dictation</span></div>
+        </div>
+        <p class="desc">看拼音寫詞語、看詞語寫拼音，還有句子聽寫。點字看筆順，切換全屏聽寫模式。</p>
+        <div class="tags"><span>✍️ 楷體筆順</span><span>🔊 真人語音</span><span>🎧 聽寫模式</span><span>📝 句子聽寫</span></div>
+        <div class="go">開始聽寫 →</div>
+      </a>
+    </div>
+  </section>
+
+  <p class="tip">完成一次聽寫，就能得到 5 顆星星，去樂園首頁換一張貼紙吧！
+    <span class="en">Finish a dictation to earn 5 stars and trade them for a sticker on the home page.</span>
+  </p>
+</div>
+
+<a class="oliviaHome" href="../index.html?park=1"
+   title="回到 Olivia 學習樂園首頁" aria-label="回到 Olivia 學習樂園首頁">
+  <span class="oliviaHome__ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M3 10.8 12 3.8l9 7"/><path d="M5.5 9.6V20h13V9.6"/><path d="M10 20v-5.2h4V20"/></svg>
+  </span>
+  <span class="oliviaHome__txt"><b>回到樂園</b><i>Olivia 學習樂園首頁</i></span>
+</a>
+</body>
+</html>

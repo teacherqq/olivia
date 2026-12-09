@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23dc2626'/><path d='M50 18 L50 82 M18 50 L82 50' stroke='%23fff' stroke-width='6' stroke-dasharray='10 8'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='bold'>田</text></svg>">
+<title>單元二 學習重點 · 三年級中文</title>
+<style>
+  :root{
+    --ink:#1e293b; --ink2:#475569; --paper:#f4f7fb; --card:#ffffff;
+    --l1:#e11d48; --l2:#0d9488; --l3:#7c3aed; --l4:#d97706;
+    --l1-bg:#fff1f2; --l2-bg:#f0fdfa; --l3-bg:#f5f3ff; --l4-bg:#fffbeb;
+    --ok:#16a34a; --ok-bg:#dcfce7; --bad:#dc2626; --bad-bg:#fee2e2;
+    --tile:124px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Kaiti TC","Kaiti SC","STKaiti","BiauKai","DFKai-SB","KaiTi","楷體","標楷體","PingFang TC","Microsoft JhengHei",serif;
+    background:var(--paper); color:var(--ink); line-height:1.6;
+  }
+  /* ---------- NAV ---------- */
+  nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:2px solid #e2e8f0}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}
+  .logo{font-size:1.35rem;font-weight:800;white-space:nowrap}
+  .logo .b1{color:var(--l1)} .logo .b2{color:var(--l2)}
+  .nav-links{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  .nav-links a{display:block;padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--ink2);font-weight:600;font-size:.95rem;transition:.15s}
+  .nav-links a:hover{background:#eef2f7;color:var(--ink)}
+  /* ---------- HERO ---------- */
+  .hero{max-width:1100px;margin:26px auto 10px;padding:0 20px}
+  .hero-card{background:linear-gradient(135deg,#fff 60%,#fdf2f8);border:2px solid #fbcfe8;border-radius:24px;padding:30px 34px}
+  .hero h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;letter-spacing:.05em}
+  .hero h1 small{display:block;font-size:1rem;font-weight:600;color:var(--ink2);letter-spacing:.12em;margin-top:6px}
+  .lesson-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
+  .lesson-card{border-radius:16px;padding:16px 18px;border:2px solid;cursor:pointer;transition:transform .15s}
+  .lesson-card:hover{transform:translateY(-3px)}
+  .lesson-card .no{font-size:.85rem;font-weight:700;opacity:.75}
+  .lesson-card .tt{font-size:1.25rem;font-weight:800;margin:2px 0 6px}
+  .lesson-card .ct{font-size:.88rem;color:var(--ink2)}
+  .lc1{background:var(--l1-bg);border-color:#fecdd3} .lc1 .tt{color:var(--l1)}
+  .lc2{background:var(--l2-bg);border-color:#99f6e4} .lc2 .tt{color:var(--l2)}
+  .lc3{background:var(--l3-bg);border-color:#ddd6fe} .lc3 .tt{color:var(--l3)}
+  .lc4{background:var(--l4-bg);border-color:#fde68a} .lc4 .tt{color:var(--l4)}
+  /* ---------- SECTIONS ---------- */
+  section{max-width:1100px;margin:38px auto;padding:0 20px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+  .sec-head h2{font-size:1.75rem;font-weight:900}
+  .sec-head .en{color:#94a3b8;font-weight:600}
+  .sec-desc{color:var(--ink2);margin-bottom:18px}
+  .lesson-block{border:2px solid #e2e8f0;border-radius:20px;padding:20px 22px;margin-bottom:20px;background:var(--card)}
+  .lesson-block.l1{border-top:6px solid var(--l1)} .lesson-block.l2{border-top:6px solid var(--l2)}
+  .lesson-block.l3{border-top:6px solid var(--l3)} .lesson-block.l4{border-top:6px solid var(--l4)}
+  .lb-title{font-size:1.2rem;font-weight:800;margin-bottom:14px}
+  .lb-title .chip{display:inline-block;font-size:.8rem;color:#fff;border-radius:999px;padding:2px 12px;margin-left:8px;vertical-align:middle}
+  .l1 .lb-title .chip{background:var(--l1)} .l2 .lb-title .chip{background:var(--l2)}
+  .l3 .lb-title .chip{background:var(--l3)} .l4 .lb-title .chip{background:var(--l4)}
+  /* read words */
+  .word-grid{display:flex;flex-wrap:wrap;gap:12px}
+  .rw-card{background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:12px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:.15s;user-select:none}
+  .rw-card:hover{border-color:#94a3b8;transform:translateY(-2px)}
+  .rw-card .w{font-size:1.7rem;font-weight:700}
+  .rw-card .mid{display:flex;flex-direction:column;line-height:1.35}
+  .rw-card .py{font-size:.85rem;color:var(--ink2)}
+  .en-gloss{font-size:.75rem;color:#94a3b8;font-weight:600;letter-spacing:.02em}
+  .rw-card .sp{font-size:1.2rem;opacity:.55}
+  .rw-card.speaking{border-color:var(--l2);background:var(--l2-bg)}
+  /* write words */
+  .write-grid{display:flex;flex-wrap:wrap;gap:26px 34px}
+  .word-block{display:flex;flex-direction:column;gap:8px}
+  .word-block .top{display:flex;align-items:center;gap:8px}
+  .word-block .py{font-size:.95rem;color:var(--ink2);font-weight:600}
+  .word-block .sp{font-size:1rem;background:none;border:none;cursor:pointer;opacity:.55}
+  .char-row{display:flex;flex-wrap:wrap;gap:14px}
+  .char-tile{display:flex;align-items:center;gap:8px}
+  .tzg{position:relative;width:var(--tile);height:var(--tile);background:#fff;border:3px solid #334155;border-radius:10px;flex:none}
+  .tzg .grid{position:absolute;inset:0;pointer-events:none}
+  .tzg .grid::before{content:"";position:absolute;left:50%;top:2px;bottom:2px;border-left:2px dashed #f59e0b;opacity:.65}
+  .tzg .grid::after{content:"";position:absolute;top:50%;left:2px;right:2px;border-top:2px dashed #f59e0b;opacity:.65}
+  .tzg .hw{position:absolute;inset:0;cursor:pointer}
+  .tzg .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--tile)*.62);font-weight:700}
+  .stroke-btn{width:40px;height:40px;border-radius:50%;border:none;color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .12s}
+  .stroke-btn:hover{transform:scale(1.12)}
+  .stroke-btn:active{transform:scale(.95)}
+  .t1 .stroke-btn{background:var(--l1)} .t2 .stroke-btn{background:var(--l2)}
+  .t3 .stroke-btn{background:var(--l3)} .t4 .stroke-btn{background:var(--l4)}
+  .stroke-btn small{display:block;font-size:.5rem;font-weight:600}
+  /* knowledge */
+  .kn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .kn-card{background:var(--card);border:2px solid #e2e8f0;border-radius:18px;padding:20px 22px}
+  .kn-card h3{font-size:1.1rem;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .kn-card h3 .tag{font-size:.72rem;color:#fff;background:#64748b;border-radius:999px;padding:2px 10px;font-weight:600}
+  .fx-row{display:flex;align-items:center;gap:16px;padding:12px 4px;border-bottom:1px dashed #e2e8f0;flex-wrap:wrap}
+  .fx-row:last-child{border-bottom:none}
+  .fx-pair{display:flex;gap:10px}
+  .fx-char{width:64px;height:64px;border:2.5px solid #334155;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:700;position:relative}
+  .fx-char .p{position:absolute;bottom:2px;right:4px;font-size:.5rem;color:var(--ink2)}
+  .fx-use{font-size:.95rem;color:var(--ink2)}
+  .fx-use b{color:var(--ink)}
+  .dy-char{font-size:2.2rem;font-weight:800;width:64px;text-align:center}
+  .dy-read{font-size:1.05rem;font-weight:700;background:#f1f5f9;border-radius:10px;padding:6px 12px}
+  .dy-read .ex{display:block;font-size:.85rem;color:var(--ink2);font-weight:500}
+  .verb-chip{display:inline-block;background:#fef3c7;border:2px solid #fde68a;color:#92400e;border-radius:999px;padding:6px 18px;font-size:1.15rem;font-weight:700;margin:4px}
+  .bs-char{font-size:2.6rem;font-weight:800;color:#b45309}
+  /* patterns */
+  .pat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .pat-card{border-radius:18px;padding:20px 22px;border:2px solid}
+  .pat-card .pat{font-size:1.4rem;font-weight:900;letter-spacing:.03em}
+  .pat-card ul{margin:10px 0 0 1.2em}
+  .pat-card li{margin:4px 0;color:var(--ink2)}
+  .pat-card li b{color:var(--ink)}
+  .p1{background:var(--l1-bg);border-color:#fecdd3} .p1 .pat{color:var(--l1)}
+  .p2{background:var(--l2-bg);border-color:#99f6e4} .p2 .pat{color:var(--l2)}
+  .p3{background:var(--l3-bg);border-color:#ddd6fe} .p3 .pat{color:var(--l3)}
+  .p4{background:var(--l4-bg);border-color:#fde68a} .p4 .pat{color:var(--l4)}
+  /* practice */
+  #practice .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tab-btn{border:2px solid #e2e8f0;background:#fff;border-radius:999px;padding:9px 20px;font-size:1rem;font-weight:700;cursor:pointer;color:var(--ink2);transition:.15s}
+  .tab-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tab-btn small{display:block;font-size:.68rem;color:#94a3b8;font-weight:600}
+  .tab-btn.active small{color:#cbd5e1}
+  .panel{display:none;background:var(--card);border:2px solid #e2e8f0;border-radius:20px;padding:24px 26px}
+  .panel.active{display:block}
+  .u2-points{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#fef3c7,#fde68a);border:2px solid #fbbf24;border-radius:999px;padding:8px 20px;margin-bottom:16px;font-size:1.15rem;font-weight:800;color:#92400e}
+  .u2-points b{font-size:1.4rem;color:#b45309}
+  .u2-points span{font-size:.9rem;font-weight:600}
+  .u2-points.bump{animation:ptBump .5s ease}
+  @keyframes ptBump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+  /* flash card */
+  .fc-top{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+  .fc-count{font-size:1.1rem;font-weight:800;color:var(--ink2)}
+  .fc-count b{font-size:1.5rem;color:var(--ink)}
+  .fc-bar{flex:1;min-width:120px;height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+  .fc-bar i{display:block;height:100%;background:linear-gradient(90deg,#0d9488,#16a34a);border-radius:999px;transition:width .35s}
+  .fc-card{border:3px solid #cbd5e1;border-radius:24px;padding:34px 30px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;background:linear-gradient(160deg,#fff,#f8fafc);transition:border-color .2s,background .2s}
+  .fc-card.right{border-color:var(--ok);background:linear-gradient(160deg,#fff,#f0fdf4)}
+  .fc-card.wrong{border-color:var(--bad);background:linear-gradient(160deg,#fff,#fef2f2)}
+  .fc-q{font-size:clamp(1.6rem,4.4vw,2.3rem);font-weight:800;line-height:1.7}
+  .fc-q .u{border-bottom:4px solid var(--l2);padding:0 6px;color:var(--l2)}
+  .fc-en{font-size:clamp(.9rem,2vw,1.1rem);color:#94a3b8;font-weight:600}
+  .fc-opts{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+  .fc-opt{border:3px solid #cbd5e1;background:#fff;border-radius:16px;padding:14px 34px;font-size:clamp(1.3rem,3.4vw,1.9rem);font-weight:800;cursor:pointer;transition:.15s;color:var(--ink);font-family:inherit}
+  .fc-opt:hover:not(:disabled){border-color:var(--l2);transform:translateY(-3px)}
+  .fc-opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+  .fc-opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .fc-opt:disabled{cursor:default;opacity:.9}
+  .fc-fb{font-size:clamp(1.05rem,2.6vw,1.35rem);font-weight:800;min-height:1.7em}
+  .fc-fb.ok{color:var(--ok)} .fc-fb.bad{color:var(--bad)}
+  .fc-fb .note{display:block;font-size:.85rem;color:var(--ink2);font-weight:600;margin-top:6px}
+  .fc-ctrl{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+  .btn-main{border:none;background:var(--ink);color:#fff;border-radius:12px;padding:12px 28px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit}
+  .btn-main:hover{transform:translateY(-2px)}
+  .btn-ghost{border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:11px 24px;font-size:1.05rem;font-weight:700;cursor:pointer;color:var(--ink2);font-family:inherit}
+  .fc-done{text-align:center;padding:34px 20px}
+  .fc-done .big{font-size:2.4rem;font-weight:900;color:var(--ok)}
+  .fc-done .sub{font-size:1.35rem;font-weight:700;margin:12px 0 24px}
+  .nav-links a small{font-size:.66rem;color:#94a3b8;font-weight:600;margin-left:4px;letter-spacing:.03em}
+  .pat-card .pat-en{font-size:.85rem;color:var(--ink2);font-weight:700;margin-top:2px}
+  .pat-card li .li-en{display:block;font-size:.78rem;color:#94a3b8}
+  .q-en{display:block;font-size:.85rem;color:#94a3b8;margin-top:2px}
+  .q-line{font-size:1.25rem}
+  .opt-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .opt{border:2px solid #e2e8f0;background:#fff;border-radius:12px;padding:8px 22px;font-size:1.15rem;font-weight:700;cursor:pointer;transition:.12s}
+  .opt:hover{border-color:#94a3b8;transform:translateY(-2px)}
+  .opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+  .opt.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+  .opt:disabled{cursor:default;opacity:.85}
+  .fb{margin-top:8px;font-size:.95rem;font-weight:600;display:none}
+  .fb.show{display:block}
+  .fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+  .p-actions{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+  .btn-main{border:none;background:var(--ink);color:#fff;border-radius:12px;padding:11px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:.15s}
+  .btn-main:hover{transform:translateY(-2px)}
+  .btn-ghost{border:2px solid #cbd5e1;background:#fff;border-radius:12px;padding:10px 22px;font-size:1rem;font-weight:700;cursor:pointer;color:var(--ink2)}
+  .score{font-size:1.1rem;font-weight:800;margin-left:auto}
+  .score.ok{color:var(--ok)} .score.bad{color:var(--bad)}
+  /* fullscreen overlay */
+  #fsOverlay{position:fixed;inset:0;z-index:1000;background:linear-gradient(160deg,#0f172a,#1e293b);display:none;flex-direction:column;color:#fff}
+  #fsOverlay.open{display:flex}
+  .fs-head{display:flex;align-items:center;justify-content:space-between;padding:16px 26px;gap:14px;flex-wrap:wrap}
+  .fs-info{font-size:1.3rem;font-weight:800}
+  .fs-info .sub{font-size:1rem;font-weight:600;color:#94a3b8;margin-left:12px}
+  .fs-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 20px 20px;min-height:0}
+  .fs-stage{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center}
+  .fs-tzg{--tile:min(62vmin,560px);width:min(62vmin,560px);height:min(62vmin,560px);border-width:5px;border-radius:18px;background:#fff;position:relative}
+  .fs-tzg .grid::before,.fs-tzg .grid::after{border-width:3px;opacity:.55}
+  .fs-nav{display:flex;flex-direction:column;gap:12px}
+  .fs-nav button{width:64px;height:64px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:#fff;font-size:1.5rem;cursor:pointer;transition:.15s}
+  .fs-nav button:hover{background:rgba(255,255,255,.3)}
+  .fs-nav button:disabled{opacity:.25;cursor:default}
+  .fs-meta{font-size:1.35rem;font-weight:800;letter-spacing:.05em;min-height:1.8em}
+  .fs-meta .note{font-size:1rem;color:#94a3b8;font-weight:600;margin-left:10px}
+  .fs-controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 20px 26px}
+  .fbtn{border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:12px 24px;font-size:1.05rem;font-weight:700;cursor:pointer;transition:.15s}
+  .fbtn:hover{background:rgba(255,255,255,.25)}
+  .fbtn.primary{background:#0d9488;border-color:#0d9488}
+  .fbtn.primary:hover{background:#14b8a6}
+  .fbtn.warn{background:#d97706;border-color:#d97706}
+  .fbtn.warn:hover{background:#f59e0b}
+  .fbtn small{font-size:.68rem;font-weight:600;opacity:.75;margin-left:2px}
+  .fbtn.on{background:#0d9488;border-color:#0d9488}
+  footer{max-width:1100px;margin:40px auto 30px;padding:0 20px;color:#94a3b8;font-size:.9rem;text-align:center}
+  @media (max-width:640px){
+    :root{--tile:96px}
+    .stroke-btn{width:34px;height:34px;font-size:.9rem}
+    .fs-tzg{--tile:min(80vmin,560px);width:min(80vmin,560px);height:min(80vmin,560px)}
+  }
+</style>
+
+<style id="oliviaHomeStyle">
+/* ===== 回到學習樂園 · 統一導覽（勿刪） ===== */
+.oliviaHome.oliviaHome{
+  position:fixed;left:18px;bottom:18px;z-index:120;
+  display:inline-flex;align-items:center;gap:9px;
+  box-sizing:border-box;padding:7px 15px 7px 8px;
+  border:2px solid rgba(190,152,226,.6);border-radius:999px;
+  background:rgba(255,255,255,.94)!important;
+  color:#6B4E96!important;text-decoration:none!important;
+  font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  box-shadow:0 8px 22px rgba(122,92,168,.2),0 2px 0 rgba(255,255,255,.95) inset;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.oliviaHome.oliviaHome:hover,.oliviaHome.oliviaHome:focus-visible{
+  transform:translateY(-3px) scale(1.045);
+  border-color:rgba(168,120,214,.9);
+  box-shadow:0 13px 28px rgba(122,92,168,.3),0 2px 0 rgba(255,255,255,.95) inset;
+  outline:none;
+}
+.oliviaHome.oliviaHome:active{transform:translateY(-1px) scale(1.01);}
+.oliviaHome__ico{
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#FBE0F3 0%,#E3D6FB 55%,#D8ECFB 100%);
+  box-shadow:0 2px 7px rgba(150,110,205,.25);
+}
+.oliviaHome__ico svg{display:block;width:19px;height:19px;fill:none;stroke:#7A55AC;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.oliviaHome__txt{display:flex;flex-direction:column;line-height:1.18;white-space:nowrap;}
+.oliviaHome__txt b{font-size:13px;font-weight:800;letter-spacing:.05em;color:#5F4289;}
+.oliviaHome__txt i{font-style:normal;font-size:10px;letter-spacing:.02em;color:#9A83B8;}
+@media (max-width:640px){
+  .oliviaHome.oliviaHome{left:11px;bottom:11px;padding:6px 11px 6px 6px;gap:7px;}
+  .oliviaHome__ico{width:28px;height:28px;}
+  .oliviaHome__ico svg{width:17px;height:17px;}
+  .oliviaHome__txt b{font-size:12px;}
+  .oliviaHome__txt i{display:none;}
+}
+@media print{.oliviaHome.oliviaHome{display:none!important;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">📗 <span class="b1">單元二</span> · <span class="b2">學習重點</span></div>
+    <div class="nav-links">
+      <a href="#overview">總覽<small>Home</small></a>
+      <a href="#read">認讀字詞<small>Words</small></a>
+      <a href="#write">書寫字詞<small>Writing</small></a>
+      <a href="#knowledge">字詞知識<small>Know-how</small></a>
+      <a href="#patterns">句式<small>Patterns</small></a>
+      <a href="#practice">練習題<small>Practice</small></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="overview">
+  <div class="hero-card">
+    <h1>單元二 學習重點<small>三年級 中文 ·《我愛學語文》二上 第一冊 · Grade 3 Chinese · Unit 2 Study Guide</small></h1>
+    <div class="lesson-cards" id="lessonCards"></div>
+  </div>
+</header>
+
+<main>
+  <section id="read">
+    <div class="sec-head"><h2>🗣️ 認讀字詞</h2><span class="en">Read &amp; Recognise · 字詞 Words</span></div>
+    <p class="sec-desc">點擊詞語卡可以聽讀音，跟着讀一讀。<span class="en-gloss">Tap a word card to hear it read aloud — read along!</span></p>
+    <div id="readBlocks"></div>
+  </section>
+
+  <section id="write">
+    <div class="sec-head"><h2>✏️ 書寫字詞</h2><span class="en">Write · 田字格 Tian Zi Ge Grid</span></div>
+    <p class="sec-desc">每個字都放在田字格中。點擊字 → 在格內示範筆畫動畫；點擊字旁邊的紅色「筆」按鈕 → <b>全屏展示筆畫順序</b>（可放慢、可逐字翻頁，還有筆畫小測驗）。<span class="en-gloss">Every character sits in a Tian Zi Ge grid. Tap a character to see the stroke animation in its grid; tap the red「筆」button beside it for a <b>fullscreen stroke-order demo</b> (slow mode, word-by-word navigation, and a stroke quiz).</span></p>
+    <div id="writeBlocks"></div>
+  </section>
+
+  <section id="knowledge">
+    <div class="sec-head"><h2>🧠 字詞知識</h2><span class="en">形近字 Look-alikes · 多音字 Multi-reading · 部首 Radicals · 動詞 Verbs</span></div>
+    <div class="kn-grid">
+      <div class="kn-card">
+        <h3>🔍 形近字 <span class="tag">Look-alike characters · 分清它們</span></h3>
+        <div class="fx-row"><div class="fx-pair"><div class="fx-char">株<span class="p">zhū</span></div><div class="fx-char">珠<span class="p">zhū</span></div></div><div class="fx-use"><b>株</b>：守株待兔、一株樹<br><b>珠</b>：珍珠、眼珠</div></div>
+        <div class="fx-row"><div class="fx-pair"><div class="fx-char">廢<span class="p">fèi</span></div><div class="fx-char">費<span class="p">fèi</span></div></div><div class="fx-use"><b>廢</b>：半途而廢、廢物<br><b>費</b>：浪費、費力</div></div>
+        <div class="fx-row"><div class="fx-pair"><div class="fx-char">續<span class="p">xù</span></div><div class="fx-char">讀<span class="p">dú</span></div></div><div class="fx-use"><b>續</b>：繼續、連續<br><b>讀</b>：讀書、朗讀</div></div>
+      </div>
+      <div class="kn-card">
+        <h3>🎵 多音字 <span class="tag">Multi-reading characters · 一字多音</span></h3>
+        <div class="fx-row"><div class="dy-char">了</div><div style="display:flex;flex-direction:column;gap:6px"><div class="dy-read">le（輕聲）<span class="ex">破了 · 丢了 · 完成了</span></div><div class="dy-read">liǎo（三聲）<span class="ex">瞭解 · 一目瞭然</span></div></div></div>
+        <div class="fx-row"><div class="dy-char">還</div><div style="display:flex;flex-direction:column;gap:6px"><div class="dy-read">hái（二聲）<span class="ex">還有 · 還是 · 還沒</span></div><div class="dy-read">huán（二聲）<span class="ex">還書 · 歸還</span></div></div></div>
+        <div class="fx-row"><div class="dy-char">分</div><div style="display:flex;flex-direction:column;gap:6px"><div class="dy-read">fēn（一聲）<span class="ex">分別 · 分開 · 十分</span></div><div class="dy-read">fèn（四聲）<span class="ex">過分 · 本分 · 分量</span></div></div></div>
+      </div>
+      <div class="kn-card">
+        <h3>🧩 部首 <span class="tag">Radicals · 認一認</span></h3>
+        <div class="fx-row"><div class="bs-char">忄</div><div class="fx-use" style="font-size:1.05rem"><b>豎心旁</b> —— 和心情、感覺有關 <span class="en-gloss">the heart radical — relates to feelings</span><br><span class="verb-chip">慚</span><span class="verb-chip">愧</span><span class="verb-chip">怕</span><span class="verb-chip">忙</span><span class="verb-chip">快</span></div></div>
+        <div class="fx-row"><div class="bs-char">辶</div><div class="fx-use" style="font-size:1.05rem"><b>走之底</b> —— 和行走、移動有關 <span class="en-gloss">the walking radical — relates to movement</span><br><span class="verb-chip">過</span><span class="verb-chip">這</span><span class="verb-chip">進</span><span class="verb-chip">遠</span></div></div>
+      </div>
+      <div class="kn-card">
+        <h3>🏃 動詞 <span class="tag">Action verbs · 動作詞</span></h3>
+        <div class="fx-row"><div class="fx-use" style="font-size:1.05rem"><b>第一課《守株待兔》</b><br><span class="verb-chip">守</span><span class="verb-chip">待</span><span class="verb-chip">鑽</span><span class="verb-chip">叼</span><span class="verb-chip">堵</span><span class="verb-chip">修</span><span class="verb-chip">丟</span><span class="verb-chip">勸</span></div></div>
+        <div class="fx-row"><div class="fx-use" style="font-size:1.05rem"><b>第二課《半途而廢》</b><br><span class="verb-chip">積累</span><span class="verb-chip">完成</span><span class="verb-chip">浪費</span><span class="verb-chip">繼續</span><span class="verb-chip">下決心</span><span class="verb-chip">讀書</span></div></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="patterns">
+    <div class="sec-head"><h2>💬 句式句型</h2><span class="en">Sentence Patterns</span></div>
+    <div class="pat-grid">
+      <div class="pat-card p1"><div class="pat">一 …… 就 ……</div><div class="pat-en">as soon as …, (then) …</div><ul><li>農夫<b>一</b>看到兔子，<b>就</b>跑過去。<span class="li-en">As soon as the farmer saw the hare, he ran over.</span></li><li>他<b>一</b>到家，<b>就</b>開始做功課。<span class="li-en">As soon as he gets home, he starts his homework.</span></li></ul></div>
+      <div class="pat-card p1"><div class="pat">因為 …… 所以 ……</div><div class="pat-en">because … so …</div><ul><li><b>因為</b>他半途而廢，<b>所以</b>沒有完成學業。<span class="li-en">Because he gave up halfway, he did not finish his studies.</span></li><li><b>因為</b>下大雨，<b>所以</b>我們留在家裏。<span class="li-en">Because it rained heavily, we stayed at home.</span></li></ul></div>
+      <div class="pat-card p2"><div class="pat">終於 ……</div><div class="pat-en">finally; at last</div><ul><li>七年後，他<b>終於</b>完成了學業。<span class="li-en">Seven years later, he finally finished his studies.</span></li><li>我<b>終於</b>學會了遊泳。<span class="li-en">I finally learned to swim.</span></li></ul></div>
+      <div class="pat-card p2"><div class="pat">只要 …… 就 ……</div><div class="pat-en">as long as … then …</div><ul><li><b>只要</b>堅持努力，<b>就</b>一定會成功。<span class="li-en">As long as you keep trying, you will succeed.</span></li><li><b>只要</b>你願意，<b>就</b>可以加入我們。<span class="li-en">As long as you are willing, you can join us.</span></li></ul></div>
+      <div class="pat-card p3"><div class="pat">不是 …… 而是 ……</div><div class="pat-en">not … but rather …</div><ul><li>成功<b>不是</b>靠運氣，<b>而是</b>靠努力。<span class="li-en">Success comes not from luck, but from hard work.</span></li><li>這<b>不是</b>我的書，<b>而是</b>妹妹的。<span class="li-en">This is not my book, but my sister's.</span></li></ul></div>
+      <div class="pat-card p4"><div class="pat">…… 得 ……</div><div class="pat-en">describes how well an action is done (complement of degree)</div><ul><li>他讀<b>得</b>很認真。<span class="li-en">He reads very attentively.</span></li><li>妹妹寫<b>得</b>很整齊。<span class="li-en">My sister writes very neatly.</span></li></ul></div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <div class="sec-head"><h2>🎯 練習題</h2><span class="en">Practice</span></div>
+    <p class="sec-desc">四種互動練習。每答對一題就得 <b>1 分</b>，攢夠 5 分可以回樂園換一張貼紙！<span class="en-gloss">Four interactive exercises — get 1 point for each correct answer. Save 5 points for a sticker!</span></p>
+    <div class="u2-points" id="u2Points">⭐ 我的積分：<b>0</b> <span>· 5 分換 1 張貼紙</span></div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="fill">① 選詞填空<small>Fill in the blanks</small></button>
+      <button class="tab-btn" data-tab="duo">② 多音字選擇<small>Multi-reading</small></button>
+      <button class="tab-btn" data-tab="fx">③ 形近字選擇<small>Look-alikes</small></button>
+      <button class="tab-btn" data-tab="pat">④ 句式練習<small>Sentence patterns</small></button>
+    </div>
+    <div class="panel active" id="panel-fill"></div>
+    <div class="panel" id="panel-duo"></div>
+    <div class="panel" id="panel-fx"></div>
+    <div class="panel" id="panel-pat"></div>
+  </section>
+</main>
+
+<footer>單元二 學習重點 · 三年級中文 Unit 2 Study Guide · Grade 3 Chinese ·《我愛學語文》二上第一冊 · 筆畫動畫 Strokes by Hanzi Writer</footer>
+
+<!-- fullscreen stroke overlay -->
+<div id="fsOverlay" role="dialog" aria-label="筆畫全屏展示 Fullscreen stroke demo">
+  <div class="fs-head">
+    <div class="fs-info"><span id="fsWord"></span><span class="sub" id="fsPos"></span></div>
+    <button class="fbtn" id="fsSpeak">🔊 讀一讀 <small>Read</small></button>
+    <button class="fbtn" id="fsClose">✕ 關閉 <small>Close</small></button>
+  </div>
+  <div class="fs-body">
+    <div class="fs-meta" id="fsMeta"></div>
+    <div class="fs-stage">
+      <div class="fs-nav">
+        <button id="fsPrev" title="上一個字 Previous character">⬆</button>
+        <button id="fsNext" title="下一個字 Next character">⬇</button>
+      </div>
+      <div class="tzg fs-tzg"><div class="grid"></div><div id="fsWriterHost"></div></div>
+      <div class="fs-nav">
+        <button id="fsPrevW" title="上一個詞 Previous word">⬅</button>
+        <button id="fsNextW" title="下一個詞 Next word">➡</button>
+      </div>
+    </div>
+  </div>
+  <div class="fs-controls">
+    <button class="fbtn primary" id="fsPlay">▶ 動畫示範 <small>Animate</small></button>
+    <button class="fbtn warn" id="fsQuiz">✍ 筆畫小測驗 <small>Quiz</small></button>
+    <button class="fbtn" id="fsShow">👁 顯示整個字 <small>Show</small></button>
+    <span style="align-self:center;color:#94a3b8;font-weight:700">速度 Speed：</span>
+    <button class="fbtn spd" data-spd="0.55">🐢 慢</button>
+    <button class="fbtn spd on" data-spd="1">▶ 正常</button>
+    <button class="fbtn spd" data-spd="2">🐇 快</button>
+  </div>
+</div>
+
+<script src="../park-api.js"></script>
+<script src="hanzi-writer.min.js"></script>
+<script src="char-data.js"></script>
+<script>
+/* ==================== DATA ==================== */
+const LESSONS = [
+  {
+    no: 1, title: "守株待兔", cls: "l1", color: "var(--l1)",
+    read: [["守株待兔","shǒu zhū dài tù","to wait by a stump for a hare — to gain without working"],["窟窿","kū long","hole; opening"],["叼走","diāo zǒu","to carry away in the mouth"],["堵上","dǔ shàng","to block up"],["狼","láng","wolf"],["結結實實","jiē jiē shí shí","firm; sturdy"],["勸告","quàn gào","to advise; to warn"],["鄰居","lín jū","neighbour"]],
+    write: [["原來","yuán lái","originally; as it turns out"],["破了","pò le","broken"],["鑽進去","zuān jìn qù","to crawl / drill into"],["趕快","gǎn kuài","hurry up"],["修一修","xiū yī xiū","to fix up"],["丟了","diū le","lost"],["終於","zhōng yú","finally"],["解決","jiě jué","to solve"],["及時","jí shí","in time; timely"],["問題","wèn tí","question; problem"],["夜裏","yè lǐ","at night"],["養","yǎng","to raise; to support"]]
+  },
+  {
+    no: 2, title: "半途而廢", cls: "l2", color: "var(--l2)",
+    read: [["工夫","gōng fu","time; effort; skill"],["不斷","bú duàn","continuously"],["積累","jī lěi","to accumulate"],["成就","chéng jiù","achievement"],["慚愧","cán kuì","ashamed"],["學業","xué yè","studies; schoolwork"],["學問","xué wèn","knowledge; learning"],["半途而廢","bàn tú ér fèi","to give up halfway"]],
+    write: [["正在","zhèng zài","currently; in the middle of"],["原因","yuán yīn","reason"],["所以","suǒ yǐ","so; therefore"],["完成","wán chéng","to complete"],["浪費","làng fèi","to waste"],["分別","fēn bié","to distinguish; separately"],["決心","jué xīn","determination"],["突然","tū rán","suddenly"],["回家","huí jiā","to go home"],["嚇呆了","xià dāi le","to be frightened stiff"],["繼續","jì xù","to continue"]]
+  }
+];
+
+/* flattened write-word sequence for fullscreen navigation */
+const FLAT = [];
+LESSONS.forEach((L, li) => L.write.forEach((w, wi) => FLAT.push({ li, wi, word: w[0], py: w[1], chars: [...w[0]] })));
+
+/* ==================== SPEECH (neural MP3 first, system TTS fallback) ==================== */
+let voices = [];
+function loadVoices(){ voices = speechSynthesis.getVoices(); }
+loadVoices(); speechSynthesis.onvoiceschanged = loadVoices;
+let curAudio = null;
+function speak(text, btn){
+  markSpeaking(btn, true);
+  const stopAll = ()=>{
+    if(curAudio){ curAudio.pause(); curAudio = null; }
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+  };
+  stopAll();
+  const done = ()=>markSpeaking(btn, false);
+  /* 1) local neural voice (pre-generated MP3) */
+  const a = new Audio("audio/" + text + ".mp3");
+  a.onended = done; a.onerror = ()=>{
+    /* 2) fallback: system speech synthesis */
+    if(!("speechSynthesis" in window)){ done(); return; }
+    const v = voices.find(v=>/^zh[-_]CN/i.test(v.lang)) || voices.find(v=>/Chinese/i.test(v.name)) || voices.find(v=>/^zh[-_]Hans/i.test(v.lang)) || voices.find(v=>/^zh/i.test(v.lang));
+    const u = new SpeechSynthesisUtterance(text);
+    if(v) u.voice = v;
+    u.lang = v ? v.lang : "zh-CN"; u.rate = 0.85;
+    u.onend = done; u.onerror = done;
+    speechSynthesis.speak(u);
+  };
+  curAudio = a;
+  a.play().catch(()=>done());
+}
+function markSpeaking(btn, on){
+  if(!btn) return;
+  document.querySelectorAll(".rw-card.speaking").forEach(e=>e.classList.remove("speaking"));
+  if(on) btn.classList.add("speaking"); else btn.classList.remove("speaking");
+}
+
+/* ==================== HERO CARDS ==================== */
+document.getElementById("lessonCards").innerHTML = LESSONS.map((L,i)=>`
+  <div class="lesson-card lc${L.no}" onclick="document.getElementById('${i===0?"read":"write"}').scrollIntoView()">
+    <div class="no">第 ${L.no} 課</div>
+    <div class="tt">《${L.title}》</div>
+    <div class="ct">認讀 ${L.read.length} 個 · 書寫 ${L.write.length} 個詞語<br><span class="en-gloss">Read ${L.read.length} · Write ${L.write.length} words</span></div>
+  </div>`).join("");
+
+/* ==================== READ SECTION ==================== */
+document.getElementById("readBlocks").innerHTML = LESSONS.map(L=>`
+  <div class="lesson-block ${L.cls}">
+    <div class="lb-title">第 ${L.no} 課《${L.title}》<span class="chip">認讀 ${L.read.length} 個</span></div>
+    <div class="word-grid">
+      ${L.read.map(r=>`<div class="rw-card" onclick="speak('${r[0]}', this)"><span class="w">${r[0]}</span><span class="mid"><span class="py">${r[1]}</span><span class="en-gloss">${r[2]}</span></span><span class="sp">🔊</span></div>`).join("")}
+    </div>
+  </div>`).join("");
+
+/* ==================== WRITE SECTION (田字格) ==================== */
+const HW_OPTS = {
+  width: null, height: null, padding: 4,
+  strokeColor: "#0f172a", outlineColor: "#cbd5e1", radicalColor: "#ea580c",
+  showOutline: true, showCharacter: true,
+  charDataLoader: (ch, done) => done(window.CHAR_DATA[ch] || null),
+  strokeAnimationSpeed: 1, delayBetweenStrokes: 260
+};
+const tileWriters = {};
+
+document.getElementById("writeBlocks").innerHTML = LESSONS.map((L, li)=>`
+  <div class="lesson-block ${L.cls}">
+    <div class="lb-title">第 ${L.no} 課《${L.title}》<span class="chip">書寫 ${L.write.length} 個</span></div>
+    <div class="write-grid">
+      ${L.write.map((w, wi)=>`
+        <div class="word-block t${L.no}">
+          <div class="top"><span class="py">${w[1]}</span><span class="en-gloss">${w[2]}</span><button class="sp" title="讀一讀 Read aloud" onclick="speak('${w[0]}')">🔊</button></div>
+          <div class="char-row">
+            ${[...w[0]].map((ch, ci)=>`
+              <div class="char-tile">
+                <div class="tzg" id="tzg-${li}-${wi}-${ci}"><div class="grid"></div></div>
+                <button class="stroke-btn" title="全屏展示「${ch}」的筆畫" onclick="openFS(${li},${wi},${ci})">筆</button>
+              </div>`).join("")}
+          </div>
+        </div>`).join("")}
+    </div>
+  </div>`).join("");
+
+/* create writers after DOM ready (deferred to let layout paint first) */
+function initTileWriters(){
+  const size = document.querySelector(".tzg") ? document.querySelector(".tzg").clientWidth : 124;
+  LESSONS.forEach((L, li)=>L.write.forEach((w, wi)=>[...w[0]].forEach((ch, ci)=>{
+    const host = document.getElementById(`tzg-${li}-${wi}-${ci}`);
+    if(!host) return;
+    if(window.CHAR_DATA[ch]){
+      const wr = HanziWriter.create(host, ch, Object.assign({}, HW_OPTS, {width:size, height:size}));
+      tileWriters[`${li}-${wi}-${ci}`] = wr;
+      host.onclick = ()=>{ wr.hideCharacter(); wr.animateCharacter({strokeAnimationSpeed:.75, delayBetweenStrokes:420}); };
+    } else {
+      const d = document.createElement("div"); d.className="fallback"; d.textContent=ch; host.appendChild(d);
+    }
+  })));
+}
+window.addEventListener("load", ()=>setTimeout(initTileWriters, 60));
+
+/* ==================== FULLSCREEN STROKE PLAYER ==================== */
+const fsOverlay = document.getElementById("fsOverlay");
+let FS = { f:-1, c:0, writer:null, speed:1 };
+
+function fsSize(){ const t = document.querySelector(".fs-tzg"); return t ? t.clientWidth : 480; }
+function fsWriterOpts(){ return {
+  width: fsSize(), height: fsSize(), padding: 10,
+  strokeColor: "#0f172a", outlineColor: "#cbd5e1", radicalColor: "#ea580c",
+  showOutline: true, showCharacter: false,
+  charDataLoader: (ch, done) => done(window.CHAR_DATA[ch] || null),
+  strokeAnimationSpeed: FS.speed, delayBetweenStrokes: 420*FS.speed, highlightOnComplete: true
+};}
+
+function setFsMeta(html){ document.getElementById("fsMeta").innerHTML = html; }
+
+function fsRender(){
+  const item = FLAT[FS.f];
+  document.getElementById("fsWord").textContent = item.word;
+  document.getElementById("fsPos").textContent = `第 ${item.li+1} 課 Lesson ${item.li+1} · ${item.py} · ${item.chars[FS.c]} 第 ${FS.c+1}/${item.chars.length} 個字`;
+  document.getElementById("fsPrev").disabled = (FS.f===0 && FS.c===0);
+  document.getElementById("fsNext").disabled = (FS.f===FLAT.length-1 && FS.c===item.chars.length-1);
+  document.getElementById("fsPrevW").disabled = FS.f===0;
+  document.getElementById("fsNextW").disabled = FS.f===FLAT.length-1;
+  const ch = item.chars[FS.c];
+  const host = document.getElementById("fsWriterHost");
+  host.innerHTML = "";
+  const n = window.CHAR_DATA[ch] ? window.CHAR_DATA[ch].strokes.length : "?";
+  setFsMeta(`「${ch}」 共 ${n} 畫 · ${n} strokes <span class="note">跟着動畫，用手指寫一寫 · trace along with your finger</span>`);
+  if(window.CHAR_DATA[ch]){
+    FS.writer = HanziWriter.create(host, ch, fsWriterOpts());
+    FS.writer.hideCharacter();
+    FS.writer.animateCharacter();
+  } else {
+    const d = document.createElement("div"); d.className="fallback"; d.style.fontSize="18rem"; d.textContent=ch; host.appendChild(d);
+  }
+}
+
+function openFS(li, wi, ci){
+  const idx = FLAT.findIndex(f=>f.li===li && f.wi===wi);
+  FS.f = idx; FS.c = ci;
+  fsOverlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+  if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{});
+  fsRender();
+}
+function closeFS(){
+  fsOverlay.classList.remove("open");
+  document.body.style.overflow = "";
+  if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+}
+document.getElementById("fsClose").onclick = closeFS;
+document.addEventListener("keydown", e=>{
+  if(!fsOverlay.classList.contains("open")) return;
+  if(e.key==="Escape") closeFS();
+  if(e.key==="ArrowDown"||e.key==="ArrowRight") step(1,0);
+  if(e.key==="ArrowUp"||e.key==="ArrowLeft") step(-1,0);
+});
+function step(dc, dw){
+  if(dw!==0){ FS.f = Math.min(FLAT.length-1, Math.max(0, FS.f+dw)); FS.c = 0; fsRender(); return; }
+  const item = FLAT[FS.f];
+  let c = FS.c + dc;
+  if(c < 0){ if(FS.f>0){ FS.f--; FS.c = FLAT[FS.f].chars.length-1; } else FS.c = 0; }
+  else if(c >= item.chars.length){ if(FS.f<FLAT.length-1){ FS.f++; FS.c=0; } }
+  else FS.c = c;
+  fsRender();
+}
+document.getElementById("fsPrev").onclick = ()=>step(-1,0);
+document.getElementById("fsNext").onclick = ()=>step(1,0);
+document.getElementById("fsPrevW").onclick = ()=>step(0,-1);
+document.getElementById("fsNextW").onclick = ()=>step(0,1);
+document.getElementById("fsPlay").onclick = ()=>{
+  if(!FS.writer) return;
+  setFsMeta(`「${FLAT[FS.f].chars[FS.c]}」 看清楚筆畫順序 Watch the stroke order carefully ✍️`);
+  FS.writer.hideCharacter(); FS.writer.showOutline();
+  FS.writer.animateCharacter({strokeAnimationSpeed:FS.speed, delayBetweenStrokes:420*FS.speed});
+};
+document.getElementById("fsShow").onclick = ()=>{
+  if(!FS.writer) return;
+  FS.writer.showOutline(); FS.writer.showCharacter();
+  const ch = FLAT[FS.f].chars[FS.c];
+  setFsMeta(`「${ch}」 共 ${window.CHAR_DATA[ch].strokes.length} 畫 · ${window.CHAR_DATA[ch].strokes.length} strokes`);
+};
+document.getElementById("fsQuiz").onclick = ()=>{
+  if(!FS.writer) return;
+  const ch = FLAT[FS.f].chars[FS.c];
+  const total = window.CHAR_DATA[ch].strokes.length;
+  setFsMeta(`✍ 小測驗 Quiz：按順序寫「${ch}」 <span class="note">在字上按筆畫順序拖動 · drag along the strokes in order</span>`);
+  FS.writer.hideCharacter(); FS.writer.showOutline();
+  FS.writer.quiz({
+    showHintAfterMisses: 2,
+    leniency: 1.2,
+    onCorrectStroke: s=>setFsMeta(`✍ 第 ${s.strokeNum+1} / ${total} 畫 ✔ 繼續！Keep going!`),
+    onMistake: s=>setFsMeta(`❌ 第 ${s.strokeNum+1} 畫不對，再試一次 Not quite — try again`),
+    onComplete: sum=>setFsMeta(sum.totalMistakes===0 ? "🎉 全部正確，太棒了！Perfect!" : `🎉 完成！共錯了 ${sum.totalMistakes} 筆，再試一次？Done with ${sum.totalMistakes} mistakes — try again?`)
+  });
+};
+document.getElementById("fsSpeak").onclick = ()=>speak(FLAT[FS.f].word);
+document.querySelectorAll(".spd").forEach(b=>b.onclick = ()=>{
+  document.querySelectorAll(".spd").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); FS.speed = parseFloat(b.dataset.spd);
+});
+window.addEventListener("resize", ()=>{ /* keep current writer; size fixed at creation is acceptable */ });
+
+/* ==================== PRACTICE · FLASHCARD ==================== */
+/* ---- tabs ---- */
+document.querySelectorAll(".tab-btn").forEach(b=>b.onclick = ()=>{
+  document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  document.getElementById("panel-"+b.dataset.tab).classList.add("active");
+});
+
+/* ---- 題目資料 ---- */
+/* 選詞填空：把詞語庫改成三選一，才能一題一卡 */
+const FILL = [
+  ["農夫每天到田裏工作，覺得十分", "。", "辛苦", "The farmer works in the fields every day and finds it very hard."],
+  ["他撿到死兔子，開心得", "了。", "嚇呆", "He was so shocked and delighted to find the dead hare."],
+  ["做學問要堅持，不可以", "。", "半途而廢", "To study, one must persevere and not give up halfway."],
+  ["樂羊子聽了妻子的話，感到很", "。", "慚愧", "After hearing his wife's words, Leyangzi felt very ashamed."],
+  ["他下定", "繼續讀書。", "決心", "He made up his mind to continue his studies."],
+  ["七年後，他終於完成了", "。", "學業", "Seven years later, he finally completed his studies."],
+  ["他成了一個有", "的人。", "學問", "He became a man of great knowledge."],
+  ["我們每天", "進步一點點。", "不斷", "We make progress continuously, bit by bit."],
+  ["知識是一點一滴", "起來的。", "積累", "Knowledge is accumulated bit by bit."],
+  ["他把籬笆上的", "修好了。", "窟窿", "He fixed the hole in the fence."]
+];
+const fillBank = FILL.map(f=>f[2]);
+const FILL_DECK = FILL.map((f,i)=>{
+  const other = fillBank.filter((_,j)=>j!==i).sort(()=>Math.random()-.5).slice(0,2);
+  return {
+    q: f[0]+"＿＿＿"+f[1], en: f[3],
+    opts: [f[2], ...other].sort(()=>Math.random()-.5),
+    a: f[2], note: "提示：把詞語放進句子讀一讀 · Try the word in the sentence"
+  };
+});
+/* 多音字 / 形近字 / 句式：沿用原題目 */
+const DUO_DECK = [
+  {q:"籬笆破了，兔子從洞裏跑「了」出去。「了」讀作：", en:"The fence was broken and the hare ran out. How is 了 read?", opts:["le","liǎo"], a:"le", note:"跑出去 le = 動作完成，讀輕聲 a completed action, unstressed"},
+  {q:"我「了」解這件事的經過。「了」讀作：", en:"I understand what happened. How is 了 read?", opts:["le","liǎo"], a:"liǎo", note:"瞭解(liǎo) = 明白、懂得 to understand"},
+  {q:"他「還」在讀書，還沒回家。「還」讀作：", en:"He is still studying and hasn't gone home. How is 還 read?", opts:["hái","huán"], a:"hái", note:"還(hái) = 仍然、還沒 still, not yet"},
+  {q:"我明天把書「還」給你。「還」讀作：", en:"I'll return the book to you tomorrow. How is 還 read?", opts:["hái","huán"], a:"huán", note:"還(huán) = 歸還、交還 to return something"},
+  {q:"這兩件事要「分」開處理。「分」讀作：", en:"These two matters should be handled separately. How is 分 read?", opts:["fēn","fèn"], a:"fēn", note:"分(fēn)開 = 分開、區別 to separate, distinguish"},
+  {q:"他說話十分「分」寸得當。「分」讀作：", en:"He speaks with a proper sense of proportion. How is 分 read?", opts:["fēn","fèn"], a:"fèn", note:"分(fèn)寸 = 適當的程度 proper measure / tact"}
+];
+const FX_DECK = [
+  {q:"農夫守着樹＿＿，等着兔子。", en:"The farmer guarded the tree stump, waiting for a hare.", opts:["株","珠"], a:"株", note:"守株待兔的「株」= 樹樁 stump — use 株"},
+  {q:"媽媽戴着一串珍＿＿項鍊。", en:"Mum wears a pearl necklace.", opts:["株","珠"], a:"珠", note:"珍珠、眼珠用「珠」（王字旁） pearl — use 珠"},
+  {q:"做事情不可以半途而＿＿。", en:"Don't give up halfway.", opts:["廢","費"], a:"廢", note:"半途而廢的「廢」= 停止、丟棄 to abandon — use 廢"},
+  {q:"我們不應該浪＿＿食物。", en:"We shouldn't waste food.", opts:["廢","費"], a:"費", note:"浪費的「費」= 花費、耗用 to waste/spend — use 費"},
+  {q:"他要繼＿＿讀書，不放棄。", en:"He continues studying and never gives up.", opts:["續","讀"], a:"續", note:"繼續的「續」= 接下去 to continue — use 續"},
+  {q:"我每天早上大聲朗＿＿課文。", en:"I read the text aloud every morning.", opts:["續","讀"], a:"讀", note:"讀書、朗讀用「讀」（言字旁） to read — use 讀"}
+];
+const PAT_DECK = [
+  {q:"農夫一看到兔子，＿＿跑過去。", en:"As soon as the farmer saw the hare, he ran over.", opts:["就","還","越"], a:"就", note:"一……就…… 表示動作緊接着發生 as soon as … then …"},
+  {q:"＿＿他半途而廢，所以沒有完成學業。", en:"___ he gave up halfway, so he did not finish his studies.", opts:["因為","所以","雖然"], a:"因為", note:"因為……所以…… 表示原因和結果 because … so …"},
+  {q:"七年後，他＿＿完成了學業。", en:"Seven years later, he ___ finished his studies.", opts:["終於","突然","正在"], a:"終於", note:"終於 = 經過努力後得到結果 finally, at last"},
+  {q:"＿＿你肯努力，就一定會成功。", en:"___ you work hard, you will surely succeed.", opts:["只要","因為","雖然"], a:"只要", note:"只要……就…… 表示條件 as long as …"},
+  {q:"成功不是靠運氣，＿＿靠努力。", en:"Success comes not from luck, ___ from hard work.", opts:["而是","所以","就"], a:"而是", note:"不是……而是…… 表示轉折 not … but rather …"},
+  {q:"他讀得很＿＿，每個字都唸得很清楚。", en:"He reads very ___; every word is pronounced clearly.", opts:["認真","浪費","突然"], a:"認真", note:"……得認真：讀得認真、寫得整齊 describes how an action is done"}
+];
+
+/* ---- 積分顯示 ---- */
+function refreshPoints(bump){
+  const el = document.getElementById("u2Points");
+  if(!el) return;
+  const pts = window.OliviaPark ? OliviaPark.points() : 0;
+  el.innerHTML = `⭐ 我的積分：<b>${pts}</b> <span>· 5 分換 1 張貼紙</span>`;
+  if(bump){ el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+}
+refreshPoints(false);
+if(window.OliviaPark) OliviaPark.onChange(()=>refreshPoints(false));
+
+/* ---- flash card 引擎 ---- */
+function flashDeck(panelId, deck, taskPrefix){
+  const panel = document.getElementById(panelId);
+  let idx = 0, right = 0, answered = new Set();
+  function draw(){
+    if(idx >= deck.length){
+      panel.innerHTML = `<div class="fc-done">
+        <div class="big">🎉 全部完成！Well done!</div>
+        <div class="sub">答對 ${right} / ${deck.length} 題 · You got ${right} out of ${deck.length}</div>
+        <button class="btn-main" id="fcAgain">🔄 再玩一次 Play again</button>
+      </div>`;
+      panel.querySelector("#fcAgain").onclick = ()=>{ idx=0; right=0; answered.clear(); draw(); };
+      return;
+    }
+    const q = deck[idx];
+    panel.innerHTML = `
+      <div class="fc-top">
+        <div class="fc-count">第 <b>${idx+1}</b> / ${deck.length} 題</div>
+        <div class="fc-bar"><i style="width:${idx/deck.length*100}%"></i></div>
+        <div class="fc-count">✔ ${right}</div>
+      </div>
+      <div class="fc-card" id="fcCard">
+        <div class="fc-q">${q.q.replace(/＿+/, m=>`<span class="u">${m}</span>`)}</div>
+        ${q.en?`<div class="fc-en">${q.en}</div>`:""}
+        <div class="fc-opts">
+          ${q.opts.map(o=>`<button class="fc-opt" data-o="${o}">${o}</button>`).join("")}
+        </div>
+        <div class="fc-fb" id="fcFb"></div>
+      </div>
+      <div class="fc-ctrl">
+        <button class="btn-ghost" id="fcPrev">⬅ 上一題 <small>Back</small></button>
+        <button class="btn-ghost" id="fcHint">💡 看答案 <small>Hint</small></button>
+        <button class="btn-ghost" id="fcRestart">🔄 重做 <small>Restart</small></button>
+      </div>`;
+    const card = panel.querySelector("#fcCard");
+    const fb = panel.querySelector("#fcFb");
+    if(answered.has(idx)){ fb.textContent = "✔ 這題已答對 · already answered"; fb.className = "fc-fb ok"; }
+    panel.querySelectorAll(".fc-opt").forEach(btn=>btn.onclick = ()=>{
+      if(btn.disabled) return;
+      const good = btn.dataset.o === q.a;
+      if(good){
+        panel.querySelectorAll(".fc-opt").forEach(b=>b.disabled=true);
+        btn.classList.add("ok"); card.classList.add("right");
+        const first = !answered.has(idx);
+        if(first){
+          answered.add(idx); right++;
+          if(window.OliviaPark){
+            const r = OliviaPark.award(taskPrefix+"-"+idx, "單元二 第"+(idx+1)+"題");
+            fb.textContent = r.added ? "✔ 答對了！+1 分 Correct! 下一題…" : "✔ 答對了！Correct! 下一題…";
+            refreshPoints(r.added);
+          }
+        }
+        if(!fb.textContent) { fb.textContent = "✔ 答對了！Correct! 下一題…"; }
+        fb.className = "fc-fb ok";
+        setTimeout(()=>{ idx++; draw(); }, 900);
+      } else {
+        btn.classList.add("bad"); card.classList.add("wrong");
+        fb.innerHTML = `❌ 再試一次 Try again${q.note?`<span class="note">${q.note}</span>`:""}`;
+        fb.className = "fc-fb bad";
+        setTimeout(()=>{ btn.classList.remove("bad"); card.classList.remove("wrong"); }, 800);
+      }
+    });
+    panel.querySelector("#fcPrev").onclick = ()=>{ if(idx>0){ idx--; draw(); } };
+    panel.querySelector("#fcHint").onclick = ()=>{
+      panel.querySelectorAll(".fc-opt").forEach(b=>{ b.disabled=true; if(b.dataset.o===q.a) b.classList.add("ok"); });
+      card.classList.add("right");
+      fb.innerHTML = `答案是 The answer is「${q.a}」${q.note?`<span class="note">${q.note}</span>`:""}`;
+      fb.className = "fc-fb ok";
+      answered.add(idx);
+      setTimeout(()=>{ idx++; draw(); }, 1600);
+    };
+    panel.querySelector("#fcRestart").onclick = ()=>{ idx=0; right=0; answered.clear(); draw(); };
+  }
+  draw();
+}
+flashDeck("panel-fill", FILL_DECK, "u2-fill");
+flashDeck("panel-duo", DUO_DECK, "u2-duo");
+flashDeck("panel-fx", FX_DECK, "u2-fx");
+flashDeck("panel-pat", PAT_DECK, "u2-pat");
+</script>
+
+<a class="oliviaHome" href="../index.html?park=1"
+   title="回到 Olivia 學習樂園首頁" aria-label="回到 Olivia 學習樂園首頁">
+  <span class="oliviaHome__ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M3 10.8 12 3.8l9 7"/><path d="M5.5 9.6V20h13V9.6"/><path d="M10 20v-5.2h4V20"/></svg>
+  </span>
+  <span class="oliviaHome__txt"><b>回到樂園</b><i>Olivia 學習樂園首頁</i></span>
+</a>
+</body>
+</html>
