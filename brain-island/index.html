@@ -26,6 +26,9 @@ h1{margin:0 0 8px;font-size:clamp(2.1rem,4.2vw,2.9rem);font-weight:500}.lead{mar
 .sticker{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fff;border:2px dashed #ffd0e0;font-size:1.05rem;overflow:hidden}
 .sticker.on{border-style:solid;border-color:#ffe0ec;background:linear-gradient(180deg,#fff,#fff7fb)}
 .sticker img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 2px rgba(120,90,170,.16))}
+.sticker.mystery{border-color:#e8dcf5;cursor:pointer}
+.sticker.mystery img{filter:brightness(0) opacity(.8)}
+.sticker:not(.mystery){cursor:pointer}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
 .filter{border:none;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;background:#eef2ff;color:var(--ink)}.filter.on{background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
@@ -61,6 +64,14 @@ button.ui.ghost{background:#eef2ff;color:var(--ink);box-shadow:none}button.ui:di
 .shop-item .cost{font-size:.88rem;color:#b07a00;font-weight:700;margin-top:2px}
 .shop-item.owned .cost{color:#0f9f6e}
 .shop-item .own-badge{position:absolute;top:6px;right:6px;background:#b8f3d8;color:#0b7a52;border-radius:999px;font-size:.68rem;font-weight:700;padding:1px 6px}
+/* ===== 猜谜剪影 ===== */
+.shop-item.mystery img{filter:brightness(0) opacity(.8) drop-shadow(0 4px 5px rgba(60,40,90,.2))}
+.shop-item.mystery .nm{color:#9b8fc0}
+.shop-item .hint-tag{display:block;font-size:.72rem;color:#8a6fc0;font-weight:700;margin:3px 0 1px;line-height:1.25}
+.stk-card.mystery #stkBig{filter:brightness(0) opacity(.82) drop-shadow(0 10px 14px rgba(40,25,70,.25))}
+.stk-card .hint-tag{display:inline-block;margin:2px auto 8px;font-size:1.05rem;color:#7a5cc4;background:#f4eeff;border-radius:999px;padding:5px 14px;font-weight:700}
+.stk-card .hint-tag[hidden]{display:none}
+.reveal-btn{background:linear-gradient(135deg,#ffd166,#ff9ec4)!important;color:#6b3b00!important}
 .stk-modal{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(40,28,66,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .stk-modal[hidden]{display:none}
 .stk-card{position:relative;width:min(92vw,380px);background:linear-gradient(180deg,#fff,#fff8fc);border-radius:28px;padding:22px 22px 18px;text-align:center;box-shadow:0 26px 60px rgba(40,28,66,.3);animation:stkPop .28s cubic-bezier(.2,.9,.3,1)}
@@ -182,6 +193,7 @@ footer{margin-top:14px;color:var(--muted);font-size:1rem;line-height:1.6}
   <div class="stk-card" id="stkCard">
     <button class="stk-close" id="stkClose" aria-label="关闭">✕</button>
     <img id="stkBig" alt="">
+    <div class="hint-tag" id="stkHintTag" hidden></div>
     <h3 id="stkName"></h3>
     <p class="sub" id="stkInfo"></p>
     <button class="ui" id="stkAction"></button>
@@ -200,7 +212,7 @@ zh:{
  stars:'星星积分', stickers:'已收集贴纸',
  tipsTitle:'🎯 策略小锦囊',
  tips:['复述：小声把要记住的再说一遍','组块：把 3-4-5-6 想成「34、56」','心象：把物品变成脑中小电影','请再说一次：漏了就礼貌请对方重复漏掉的那句'],
- shopTitle:'🎁 贴纸收集册', shopHint:'用星星兑换，贴纸保存在这台设备。点任意贴纸可看大图。',
+ shopTitle:'🎁 贴纸收集册', shopHint:'还没兑换的贴纸是黑色剪影，先猜猜是什么，点开后按「揭晓答案」看彩色。贴纸保存在这台设备。',
  footer:'本站为趣味练习，不能取代医生／教育心理学家评估与医嘱。每天短时间、开心为主。',
  back:'← 回冒险岛', restart:'再玩一局', redo:'🔄 再做一次', start:'开始冒险', next:'下一关',
  level:(n)=>`关卡 ${n}`, round:(n)=>`本局 ${n}`, lives:(s)=>`爱心 ${s}`, combo:(n)=>`连胜 x${n}`,
@@ -215,6 +227,7 @@ zh:{
  stkOwned:'已收集', stkOwnedHint:'已经收集到啦，随时点开再看看它。',
  stkBuy:(n)=>`用 ${n} ⭐ 兑换`, stkBuyHint:(n)=>`花 ${n} 颗星星把它带回家吧。`,
  stkLocked:(n)=>`还差 ${n} 颗星星，再玩几局就能兑换。`, stkClose:'关闭',
+ mysteryName:'❓ ???', shapeHint:(x)=>`线索：${x}`, reveal:'👀 揭晓答案', mysteryHint:'先看看剪影，猜猜这是什么？想好了就点「揭晓答案」。',
  games:{
   picnic:['野餐累积记','一人加一项，记得全部清单。','语音'],
   commands:['多步指令','记住 2～3 步再依序做。','语音'],
@@ -270,7 +283,7 @@ en:{
  stars:'Star points', stickers:'Stickers collected',
  tipsTitle:'🎯 Strategy tips',
  tips:['Rehearse: whisper the list again','Chunk: turn 3-4-5-6 into “34, 56”','Visualize: make a tiny movie in your mind','Ask again: politely ask for the missed part'],
- shopTitle:'🎁 Sticker Collection', shopHint:'Spend stars to collect. Stickers stay on this device. Tap any sticker to see it bigger.',
+ shopTitle:'🎁 Sticker Collection', shopHint:'Unowned stickers show as black shadows. Guess first, then tap Reveal to see the color. Stickers stay on this device.',
  footer:'For fun practice only—not a medical assessment. Keep sessions short and joyful.',
  back:'← Back to island', restart:'Play again', redo:'🔄 Try again', start:'Start', next:'Next level',
  level:(n)=>`Level ${n}`, round:(n)=>`Score ${n}`, lives:(s)=>`Lives ${s}`, combo:(n)=>`Streak x${n}`,
@@ -285,6 +298,7 @@ en:{
  stkOwned:'Collected', stkOwnedHint:'Already collected — tap any time to admire it.',
  stkBuy:(n)=>`Spend ${n} ⭐`, stkBuyHint:(n)=>`Spend ${n} stars to take it home.`,
  stkLocked:(n)=>`Need ${n} more stars. Play a few more rounds!`, stkClose:'Close',
+ mysteryName:'❓ ???', shapeHint:(x)=>`Hint: ${x}`, reveal:'👀 Reveal answer', mysteryHint:'Look at the shadow and guess. Tap Reveal when you are ready.',
  games:{
   picnic:['Picnic list','Add items one by one—remember them all.','Verbal'],
   commands:['Multi-step orders','Remember 2–3 steps, then do them.','Verbal'],
@@ -524,10 +538,13 @@ function refreshMeta(){
   const owned=new Set(save.stickers);
   const tray=document.getElementById('stickerTray');tray.innerHTML='';
   SHOP.forEach(s=>{
+    const o=owned.has(s.id), my=!o&&!revealed.has(s.id);
     const d=document.createElement('div');
-    d.className='sticker'+(owned.has(s.id)?' on':'');
-    if(owned.has(s.id)){const im=document.createElement('img');im.src=s.img;im.alt=t().shopNames[s.id]||'';im.loading='lazy';d.appendChild(im);}
-    else{d.textContent='❔';}
+    d.className='sticker'+(o?' on':'')+(my?' mystery':'');
+    const im=document.createElement('img');
+    im.src=s.img; im.alt=my?'':(t().shopNames[s.id]||''); im.loading='lazy';
+    d.appendChild(im);
+    d.onclick=()=>openSticker(s,o);
     tray.appendChild(d);
   });
   const got=SHOP.filter(s=>owned.has(s.id)).length;
@@ -535,36 +552,74 @@ function refreshMeta(){
   const bar=document.getElementById('stkBar');if(bar)bar.style.width=(got/SHOP.length*100)+'%';
   const shop=document.getElementById('shop');shop.innerHTML='';
   SHOP.forEach(s=>{
-    const o=owned.has(s.id);
+    const o=owned.has(s.id), my=!o&&!revealed.has(s.id);
     const b=document.createElement('button');
-    b.className='shop-item'+(o?' owned':(!o&&save.stars<s.cost?' locked':''));
-    b.innerHTML=`${o?'<span class="own-badge">✓</span>':''}<img src="${s.img}" alt="" loading="lazy"><div class="nm">${t().shopNames[s.id]||s.id}</div><div class="cost">${o?t().stkOwned:t().buy(s.cost)}</div>`;
+    b.className='shop-item'+(o?' owned':(!o&&save.stars<s.cost?' locked':''))+(my?' mystery':'');
+    const nm=(o||revealed.has(s.id))?(t().shopNames[s.id]||s.id):t().mysteryName;
+    const sh=shapeOf(s.id);
+    const tag=my?`<span class="hint-tag">${sh.e} ${lang==='en'?sh.en:sh.zh}</span>`:'';
+    b.innerHTML=`${o?'<span class="own-badge">✓</span>':''}<img src="${s.img}" alt="" loading="lazy"><div class="nm${my?' mystery-nm':''}">${nm}</div>${tag}<div class="cost">${o?t().stkOwned:t().buy(s.cost)}</div>`;
     b.onclick=()=>openSticker(s,o);
     shop.appendChild(b);
   });
 }
 let stkCurrent=null;
+const revealed=new Set();
+const SHAPE_GROUPS=[
+  {e:'🐾',zh:'这是一只动物',en:'It\'s an animal',w:'chick cat bunny butterfly puppy fox bear panda koala lion tiger elephant giraffe zebra monkey penguin owl hedgehog squirrel raccoon deer dolphin whale turtle octopus seal frog ladybug bee snail swan flamingo parrot hamster piglet sheep cow teddy'.split(' ')},
+  {e:'🍰',zh:'是好吃的东西',en:'It\'s something yummy',w:'candy strawberry cherry mushroom donut icecream cupcake watermelon apple orange lemon pear peach grapes banana pineapple kiwi blueberry avocado coconut cake cookie macaron waffle pancake pudding jelly lollipop chocolate milk strawberrymilk smoothie soda lemonade sushi burger fries pizza hotdog taco popcorn pretzel croissant bread cheese egg bacon honey'.split(' ')},
+  {e:'🌸',zh:'是花花草草',en:'It\'s a plant or flower',w:'flower tulip sunflower rose daisy lily lotus cactus clover mapleleaf greenleaf acorn pinecone'.split(' ')},
+  {e:'👧',zh:'是一个人',en:'It\'s a person',w:'princess robot alien ghost witch superhero astronaut pirate ninja doctor chef artist teacher scientest firefighter police ballerina mermaidpal fairy genie mermaid'.split(' ')},
+  {e:'✨',zh:'会魔法，很神奇',en:'It\'s magical',w:'unicorn dragon wand castle crown pegasus phoenix griffin yeti mushroomhouse treetouse flyingcarpet magicmirror crystalball spellbook'.split(' ')},
+  {e:'🌤️',zh:'是大自然里的',en:'It\'s in nature',w:'cloud moon star rainbow rainbowjar snowflake raindrop lightning tornado mountain volcano island campfire snowman sandcastle'.split(' ')},
+  {e:'🧸',zh:'是玩具或日常用品',en:'It\'s a toy or everyday thing',w:'heart balloon kite ball blocks puzzle book pencil crayon paintbrush palette scissors backpack ring key clock medal trophy gift partyhat fireworks hat bow umbrella sunglasses doll teacup teapot musicnote drum guitar piano'.split(' ')},
+  {e:'🚗',zh:'是会跑会开的',en:'It\'s something that moves',w:'schoolbus bicycle scooter train car boat airplane rocket house tent'.split(' ')},
+  {e:'⚽',zh:'是运动或游戏',en:'It\'s a sport or game',w:'soccer basketball tennis swimming skate fishing picnic treasure'.split(' ')}
+];
+function shapeOf(id){
+  const g=SHAPE_GROUPS.find(g=>g.w.indexOf(id)>=0);
+  return g||{e:'✨',zh:'一个小惊喜',en:'A little surprise'};
+}
 function openSticker(s,owned){
   stkCurrent=s;
   const card=document.getElementById('stkCard');
   const img=document.getElementById('stkBig');
-  img.src=s.img;img.alt=t().shopNames[s.id]||'';
-  document.getElementById('stkName').textContent=t().shopNames[s.id]||'';
-  card.classList.toggle('locked',!owned);
+  const nameEl=document.getElementById('stkName');
+  const hintEl=document.getElementById('stkHintTag');
   const info=document.getElementById('stkInfo');
   const act=document.getElementById('stkAction');
-  if(owned){
-    info.textContent=t().stkOwnedHint;
-    act.textContent=t().stkClose;
-    act.onclick=closeSticker;
-  }else if(save.stars>=s.cost){
-    info.textContent=t().stkBuyHint(s.cost);
-    act.textContent=t().stkBuy(s.cost);
-    act.onclick=()=>buySticker(s);
+  act.className='ui';
+  const my=!owned&&!revealed.has(s.id);
+  card.classList.toggle('mystery',my);
+  card.classList.toggle('locked',!owned);
+  img.src=s.img;
+  if(my){
+    img.alt='';
+    nameEl.textContent=t().mysteryName;
+    const sh=shapeOf(s.id);
+    hintEl.textContent=sh.e+' '+(lang==='en'?sh.en:sh.zh);
+    hintEl.hidden=false;
+    info.textContent=t().mysteryHint;
+    act.textContent=t().reveal;
+    act.classList.add('reveal-btn');
+    act.onclick=()=>{revealed.add(s.id);refreshMeta();openSticker(s,owned);};
   }else{
-    info.textContent=t().stkLocked(s.cost-save.stars);
-    act.textContent=t().stkClose;
-    act.onclick=closeSticker;
+    img.alt=t().shopNames[s.id]||'';
+    nameEl.textContent=t().shopNames[s.id]||'';
+    hintEl.hidden=true;
+    if(owned){
+      info.textContent=t().stkOwnedHint;
+      act.textContent=t().stkClose;
+      act.onclick=closeSticker;
+    }else if(save.stars>=s.cost){
+      info.textContent=t().stkBuyHint(s.cost);
+      act.textContent=t().stkBuy(s.cost);
+      act.onclick=()=>buySticker(s);
+    }else{
+      info.textContent=t().stkLocked(s.cost-save.stars);
+      act.textContent=t().stkClose;
+      act.onclick=closeSticker;
+    }
   }
   document.getElementById('stkModal').hidden=false;
 }
