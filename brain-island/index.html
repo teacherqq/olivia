@@ -200,6 +200,7 @@ footer{margin-top:14px;color:var(--muted);font-size:1rem;line-height:1.6}
   </div>
 </div>
 
+<script src="../park-api.js"></script>
 <script>
 const STORAGE_KEY='brainIsland_v4';
 const I18N={
@@ -375,6 +376,14 @@ const SHOP=[{id:'heart',emoji:'💗',cost:5,img:'stickers/heart.webp'},{id:'flow
 function loadSave(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{stars:0,stickers:[],lang:'zh',voice:true}}catch(e){return{stars:0,stickers:[],lang:'zh',voice:true}}}
 function saveSave(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(save))}catch(e){/* file:// or private mode */}}
 let save=loadSave();
+/* 與全樂園貼紙牆雙向同步：記憶島舊貼紙進 park，首頁兌換貼紙進記憶島 */
+if(window.OliviaPark){
+  try{
+    OliviaPark.syncToPark();   // 記憶島 → 全樂園
+    OliviaPark.syncToBrain();  // 全樂園 → 記憶島
+    save=loadSave();           // 重載同步後的貼紙
+  }catch(e){}
+}
 let lang=save.lang==='en'?'en':'zh';
 
 let filter='all';
@@ -632,6 +641,7 @@ function buySticker(s){
   save.stars-=s.cost;
   save.stickers.push(s.id);
   saveSave();
+  if(window.OliviaPark) OliviaPark.syncToPark();
   celebrate(s.emoji+' '+t().redeemed);
   closeSticker();
   refreshMeta();
@@ -705,7 +715,7 @@ document.getElementById('redoBtn').onclick=()=>redoQuestion();
 
 async function startRound(){
   if(state.busy||!state.game)return;
-  if(state.lives<=0){document.getElementById('stage').innerHTML=`<p class="big">${t().endTitle}</p><p class="hint">${t().endHint(state.roundScore)}</p>`;refreshRoundButtons();return}
+  if(state.lives<=0){if(window.OliviaPark) OliviaPark.award('brain-'+(state.game||'game'), '記憶島 '+(state.game||'遊戲'));document.getElementById('stage').innerHTML=`<p class="big">${t().endTitle}</p><p class="hint">${t().endHint(state.roundScore)}</p>`;refreshRoundButtons();return}
   const roundId = ++state.roundId;
   state.playingLevel=state.level;
   setFeedback('');state.busy=true;refreshRoundButtons();

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f472b6'/><text x='50' y='72' font-size='60' text-anchor='middle'>🐰</text></svg>">
-<title>🐰 單元二聽寫 · 亡羊補牢 &amp; 守株待兔</title>
+<title>🐰 單元二守株待兔聽寫</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth;font-size:19px}
@@ -163,7 +163,7 @@
 <body>
 
 <nav>
-  <div class="logo">🐰 單元二聽寫<small>亡羊補牢 · 守株待兔 · 三年級中文</small></div>
+  <div class="logo">🐰 單元二守株待兔聽寫<small>三年級中文 · 單元二</small></div>
   <button id="dictBtn">🎧 開始聽寫</button>
 </nav>
 
@@ -239,6 +239,7 @@
   </div>
 </div>
 
+<script src="../park-api.js"></script>
 <script src="hanzi-writer.min.js"></script>
 <script src="char-data.js"></script>
 <script>
@@ -512,6 +513,7 @@ function dtStart(){
 }
 function dtNext(){
   if(DT.idx >= DT.order.length-1){
+    if(window.OliviaPark) OliviaPark.award('dict-u2', '單元二守株待兔聽寫');
     document.getElementById("dtBig").textContent = "🎉 全部聽寫完了！";
     document.getElementById("dtPy").textContent = "";
     document.getElementById("dtBadge").textContent = "太棒了！";

@@ -515,6 +515,7 @@
 
 </div>
 
+<script src="../park-api.js"></script>
 <script>
 "use strict";
 /* =========================================================
@@ -1171,6 +1172,7 @@ function finishDay(){
   const isNew = !state.stars[day];
 
   state.stars[day] = Math.max(state.stars[day]||0, stars);
+  if(window.OliviaPark) OliviaPark.award('math-day-'+day, '數學冒險島 第'+day+'天');
   const firstClear = !state.stickers.includes(day) && (day===state.day);
   if(firstClear) state.stickers.push(day);
   if(day===state.day && state.day<TOTAL_DAYS) state.day++;
