@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f472b6'/><text x='50' y='72' font-size='60' text-anchor='middle'>🐰</text></svg>">
-<title>🐰 單元二守株待兔聽寫</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f472b6'/><text x='50' y='72' font-size='60' text-anchor='middle'>🐑</text></svg>">
+<title>🐑 單元二亡羊補牢聽寫</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth;font-size:19px}
@@ -163,7 +163,7 @@
 <body>
 
 <nav>
-  <div class="logo">🐰 單元二守株待兔聽寫<small>三年級中文 · 單元二</small></div>
+  <div class="logo">🐑 單元二亡羊補牢聽寫<small>三年級中文 · 單元二</small></div>
   <button id="dictBtn">🎧 開始聽寫</button>
 </nav>
 
@@ -254,8 +254,8 @@ const GROUP_B = [
   ["窟窿","kū lóng"],["叼走","diāo zǒu"],["堵上","dǔ shàng"],["狼","láng"],["結結實實","jiē jiē shí shí"]
 ];
 const SENTENCES = [
-  ["Yǒu xiē rén xīwàng bù láo ér huò, shì bú huì yǒu hǎo jiéguǒ de.","有些人希望不勞而獲，是不會有好結果的。"],
-  ["Nóngfū kāixīn de xiǎng: duō hǎo de shì a! Wánquán bú fèi lìqì, jiù néng jiǎn dào sǐ tùzi!","農夫開心地想：多好的事啊！完全不費力氣，就能撿到死兔子！"]
+  ["Cóng qián, yǒu gè rén yǎng le jǐ zhī yáng, yǒu yī tiān tā fā xiàn shǎo le yī zhī.","從前，有個人養了幾隻羊，有一天他發現少了一隻。"],
+  ["Yuán lái yáng juàn pò le gè kū lóng, láng cóng kū lóng lǐ bǎ yáng diāo zǒu le.","原來羊圈破了個窟窿，狼從窟窿裏把羊叼走了。"]
 ];
 
 /* ==================== 進度 ==================== */
@@ -513,7 +513,7 @@ function dtStart(){
 }
 function dtNext(){
   if(DT.idx >= DT.order.length-1){
-    if(window.OliviaPark) OliviaPark.award('dict-u2', '單元二守株待兔聽寫');
+    if(window.OliviaPark) OliviaPark.award('dict-u2', '單元二亡羊補牢聽寫');
     document.getElementById("dtBig").textContent = "🎉 全部聽寫完了！";
     document.getElementById("dtPy").textContent = "";
     document.getElementById("dtBadge").textContent = "太棒了！";
