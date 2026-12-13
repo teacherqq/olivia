@@ -102,6 +102,15 @@
   .dy-read .ex{display:block;font-size:.85rem;color:var(--ink2);font-weight:500}
   .verb-chip{display:inline-block;background:#fef3c7;border:2px solid #fde68a;color:#92400e;border-radius:999px;padding:6px 18px;font-size:1.15rem;font-weight:700;margin:4px}
   .bs-char{font-size:2.6rem;font-weight:800;color:#b45309}
+  /* knowledge quiz */
+  .kn-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .kn-tab{border:2px solid #cbd5e1;background:#fff;border-radius:999px;padding:9px 20px;font-size:1rem;font-weight:800;cursor:pointer;color:var(--ink2);transition:.15s;font-family:inherit}
+  .kn-tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .kn-panel{display:none}
+  .kn-panel.active{display:block;background:var(--card);border:2px solid #e2e8f0;border-radius:20px;padding:24px 26px}
+  .kn-panel .fc-card{border-color:#fcd34d;background:linear-gradient(160deg,#fff,#fffbeb)}
+  .kn-panel .fc-q{font-size:clamp(1.8rem,5vw,2.6rem)}
+  .kn-panel .fc-opt{font-size:clamp(1.5rem,4vw,2.1rem);padding:16px 38px}
   /* patterns */
   .pat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
   .pat-card{border-radius:18px;padding:20px 22px;border:2px solid}
@@ -259,7 +268,7 @@
       <a href="#overview">總覽<small>Home</small></a>
       <a href="#read">認讀字詞<small>Words</small></a>
       <a href="#write">書寫字詞<small>Writing</small></a>
-      <a href="#knowledge">字詞知識<small>Know-how</small></a>
+      <a href="#knowledge">知識題<small>Quiz</small></a>
       <a href="#patterns">句式<small>Patterns</small></a>
       <a href="#practice">練習題<small>Practice</small></a>
     </div>
@@ -287,65 +296,26 @@
   </section>
 
   <section id="knowledge">
-    <div class="sec-head"><h2>🧠 字詞知識</h2><span class="en">部首 Radicals · 的/地/得 · 形近字 Look-alikes · 形容詞 Adjectives · 標點 Punctuation</span></div>
-    <div class="kn-grid">
-      <div class="kn-card">
-        <h3>🧩 部首 <span class="tag">第一課《守株待兔》· 提手旁和木字旁</span></h3>
-        <div class="fx-row"><div class="bs-char">扌</div><div class="fx-use" style="font-size:1.05rem"><b>提手旁</b> —— 和手的動作有關 <span class="en-gloss">hand radical — actions done with the hand</span><br><span class="verb-chip">撿</span><span class="verb-chip">撞</span><span class="verb-chip">挑</span><span class="verb-chip">捧</span></div></div>
-        <div class="fx-row"><div class="bs-char">木</div><div class="fx-use" style="font-size:1.05rem"><b>木字旁</b> —— 和樹木有關 <span class="en-gloss">wood radical — relates to trees</span><br><span class="verb-chip">株</span><span class="verb-chip">枝</span><span class="verb-chip">桃</span><span class="verb-chip">棒</span><span class="verb-chip">棵</span></div></div>
-      </div>
-      <div class="kn-card">
-        <h3>🎯 的 / 地 / 得 <span class="tag">三個 de · 用法不同</span></h3>
-        <div class="fx-row"><div class="dy-char">的</div><div class="fx-use" style="font-size:1.05rem"><b>的</b> ＋ 名詞 <span class="en-gloss">before a noun</span><br><span class="verb-chip">美麗的花</span><span class="verb-chip">農夫的田</span></div></div>
-        <div class="fx-row"><div class="dy-char">地</div><div class="fx-use" style="font-size:1.05rem"><b>地</b> ＋ 動詞 <span class="en-gloss">before a verb</span><br><span class="verb-chip">緊緊地抓住</span><span class="verb-chip">飛快地跑</span></div></div>
-        <div class="fx-row"><div class="dy-char">得</div><div class="fx-use" style="font-size:1.05rem"><b>得</b> ＋ 補語 <span class="en-gloss">after a verb, before a complement</span><br><span class="verb-chip">跑得快</span><span class="verb-chip">寫得好</span></div></div>
-      </div>
-      <div class="kn-card">
-        <h3>🔍 形近字 <span class="tag">第一課《守株待兔》· 分清它們</span></h3>
-        <div class="fx-row"><div class="fx-pair"><div class="fx-char">技<span class="p">jì</span></div><div class="fx-char">枝<span class="p">zhī</span></div></div><div class="fx-use"><b>技</b>：技術、技巧<br><b>枝</b>：樹枝、一枝花</div></div>
-        <div class="fx-row"><div class="fx-pair"><div class="fx-char">捧<span class="p">pěng</span></div><div class="fx-char">棒<span class="p">bàng</span></div></div><div class="fx-use"><b>捧</b>：捧着、雙手捧<br><b>棒</b>：木棒、棒球</div></div>
-        <div class="fx-row"><div class="fx-pair"><div class="fx-char">挑<span class="p">tiāo</span></div><div class="fx-char">桃<span class="p">táo</span></div></div><div class="fx-use"><b>挑</b>：挑選、挑水<br><b>桃</b>：桃子、桃花</div></div>
-      </div>
-      <div class="kn-card">
-        <h3>✨ 形容詞 <span class="tag">Describing words · 形容樣子</span></h3>
-        <div class="fx-row"><div class="fx-use" style="font-size:1.05rem"><b>第一課《守株待兔》</b><br><span class="verb-chip">飛快</span><span class="verb-chip">緊緊地</span><span class="verb-chip">枯</span><span class="verb-chip">辛勤</span></div></div>
-        <div class="fx-row"><div class="fx-use" style="font-size:1.05rem">形容詞用來形容人、事物或動作的樣子 <span class="en-gloss">Adjectives describe how a person, thing or action is.</span></div></div>
-      </div>
-      <div class="kn-card">
-        <h3>❓ 標點符號 <span class="tag">Punctuation · 認一認</span></h3>
-        <div class="fx-row"><div class="dy-char" style="font-size:2rem">⋯⋯</div><div class="fx-use" style="font-size:1.05rem"><b>省略號</b> —— 表示話沒說完，或要省略的內容 <span class="en-gloss">ellipsis — shows a pause or something left out</span></div></div>
-        <div class="fx-row"><div class="dy-char" style="font-size:2rem">：</div><div class="fx-use" style="font-size:1.05rem"><b>冒號</b> —— 表示下面是解釋、列舉或說的話 <span class="en-gloss">colon — introduces an explanation, a list or speech</span></div></div>
-      </div>
-      <div class="kn-card">
-        <h3>🔍 形近字 <span class="tag">更多 Look-alikes · 複習</span></h3>
-        <div class="fx-row"><div class="fx-pair"><div class="fx-char">株<span class="p">zhū</span></div><div class="fx-char">珠<span class="p">zhū</span></div></div><div class="fx-use"><b>株</b>：守株待兔、一株樹<br><b>珠</b>：珍珠、眼珠</div></div>
-        <div class="fx-row"><div class="fx-pair"><div class="fx-char">廢<span class="p">fèi</span></div><div class="fx-char">費<span class="p">fèi</span></div></div><div class="fx-use"><b>廢</b>：半途而廢、廢物<br><b>費</b>：浪費、費力</div></div>
-        <div class="fx-row"><div class="fx-pair"><div class="fx-char">續<span class="p">xù</span></div><div class="fx-char">讀<span class="p">dú</span></div></div><div class="fx-use"><b>續</b>：繼續、連續<br><b>讀</b>：讀書、朗讀</div></div>
-      </div>
-      <div class="kn-card">
-        <h3>🎵 多音字 <span class="tag">Multi-reading characters · 一字多音</span></h3>
-        <div class="fx-row"><div class="dy-char">了</div><div style="display:flex;flex-direction:column;gap:6px"><div class="dy-read">le（輕聲）<span class="ex">破了 · 丢了 · 完成了</span></div><div class="dy-read">liǎo（三聲）<span class="ex">瞭解 · 一目瞭然</span></div></div></div>
-        <div class="fx-row"><div class="dy-char">還</div><div style="display:flex;flex-direction:column;gap:6px"><div class="dy-read">hái（二聲）<span class="ex">還有 · 還是 · 還沒</span></div><div class="dy-read">huán（二聲）<span class="ex">還書 · 歸還</span></div></div></div>
-        <div class="fx-row"><div class="dy-char">分</div><div style="display:flex;flex-direction:column;gap:6px"><div class="dy-read">fēn（一聲）<span class="ex">分別 · 分開 · 十分</span></div><div class="dy-read">fèn（四聲）<span class="ex">過分 · 本分 · 分量</span></div></div></div>
-      </div>
-      <div class="kn-card">
-        <h3>🧩 部首 <span class="tag">Radicals · 認一認</span></h3>
-        <div class="fx-row"><div class="bs-char">忄</div><div class="fx-use" style="font-size:1.05rem"><b>豎心旁</b> —— 和心情、感覺有關 <span class="en-gloss">the heart radical — relates to feelings</span><br><span class="verb-chip">慚</span><span class="verb-chip">愧</span><span class="verb-chip">怕</span><span class="verb-chip">忙</span><span class="verb-chip">快</span></div></div>
-        <div class="fx-row"><div class="bs-char">辶</div><div class="fx-use" style="font-size:1.05rem"><b>走之底</b> —— 和行走、移動有關 <span class="en-gloss">the walking radical — relates to movement</span><br><span class="verb-chip">過</span><span class="verb-chip">這</span><span class="verb-chip">進</span><span class="verb-chip">遠</span></div></div>
-      </div>
-      <div class="kn-card">
-        <h3>🏃 動詞 <span class="tag">Action verbs · 動作詞</span></h3>
-        <div class="fx-row"><div class="fx-use" style="font-size:1.05rem"><b>第一課《守株待兔》</b><br><span class="verb-chip">守</span><span class="verb-chip">待</span><span class="verb-chip">撿</span><span class="verb-chip">撞</span><span class="verb-chip">出現</span><span class="verb-chip">等待</span><span class="verb-chip">耕作</span></div></div>
-        <div class="fx-row"><div class="fx-use" style="font-size:1.05rem"><b>第二課《亡羊補牢》</b><br><span class="verb-chip">鑽進去</span><span class="verb-chip">叼走</span><span class="verb-chip">堵上</span><span class="verb-chip">勸告</span><span class="verb-chip">修一修</span><span class="verb-chip">解決</span></div></div>
-        <div class="fx-row"><div class="fx-use" style="font-size:1.05rem"><b>第三課《半途而廢》</b><br><span class="verb-chip">積累</span><span class="verb-chip">完成</span><span class="verb-chip">浪費</span><span class="verb-chip">繼續</span><span class="verb-chip">下決心</span><span class="verb-chip">讀書</span></div></div>
-      </div>
-      <div class="kn-card">
-        <h3>🐑 量詞 <span class="tag">第二課《亡羊補牢》· Measure words</span></h3>
-        <div class="fx-row"><div class="fx-use" style="font-size:1.05rem">量詞放在數字和名詞中間，表示單位 <span class="en-gloss">A measure word goes between a number and a noun.</span></div></div>
-        <div class="fx-row"><div class="fx-use" style="font-size:1.05rem"><span class="verb-chip">一<b>羣</b>羊</span><span class="verb-chip">一<b>隻</b>雞</span><span class="verb-chip">一<b>匹</b>狼</span></div></div>
-        <div class="fx-row"><div class="fx-use" style="font-size:.92rem;color:var(--ink2)"><b>羣</b>：一群動物在一起　<b>隻</b>：一隻小動物　<b>匹</b>：一匹馬、一匹狼</div></div>
-      </div>
+    <div class="sec-head"><h2>🧠 字詞知識題</h2><span class="en">Knowledge Quiz · 部首 · 的/地/得 · 形近字 · 多音字 · 標點 · 量詞</span></div>
+    <p class="sec-desc">把知識變成題目，一題一題做。每答對一題就得 <b>1 分</b>，答錯會提醒你再試一次。<span class="en-gloss">Knowledge turned into questions — one at a time. Get 1 point for each correct answer; try again if you're wrong.</span></p>
+    <div class="u2-points" id="knPoints">⭐ 知識題積分：<b>0</b> <span>· 5 分換 1 張貼紙</span></div>
+    <div class="kn-quiz-wrap">
+    <div class="kn-tabs">
+      <button class="kn-tab active" data-kn="bushou">① 部首</button>
+      <button class="kn-tab" data-kn="dedi">② 的/地/得</button>
+      <button class="kn-tab" data-kn="xingjin">③ 形近字</button>
+      <button class="kn-tab" data-kn="duoyin">④ 多音字</button>
+      <button class="kn-tab" data-kn="biao">⑤ 標點</button>
+      <button class="kn-tab" data-kn="liangci">⑥ 量詞</button>
+      <button class="kn-tab" data-kn="cilei">⑦ 詞類</button>
     </div>
+    <div class="kn-panel active" id="knPanel-bushou"></div>
+    <div class="kn-panel" id="knPanel-dedi"></div>
+    <div class="kn-panel" id="knPanel-xingjin"></div>
+    <div class="kn-panel" id="knPanel-duoyin"></div>
+    <div class="kn-panel" id="knPanel-biao"></div>
+    <div class="kn-panel" id="knPanel-liangci"></div>
+    <div class="kn-panel" id="knPanel-cilei"></div>
     </div>
   </section>
 
@@ -725,11 +695,13 @@ const PAT_DECK = [
 
 /* ---- 積分顯示 ---- */
 function refreshPoints(bump){
-  const el = document.getElementById("u2Points");
-  if(!el) return;
   const pts = window.OliviaPark ? OliviaPark.points() : 0;
-  el.innerHTML = `⭐ 我的積分：<b>${pts}</b> <span>· 5 分換 1 張貼紙</span>`;
-  if(bump){ el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+  [["u2Points","⭐ 我的積分："],["knPoints","⭐ 知識題積分："]].forEach(([id,label])=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.innerHTML = `${label}<b>${pts}</b> <span>· 5 分換 1 張貼紙</span>`;
+    if(bump){ el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+  });
 }
 refreshPoints(false);
 if(window.OliviaPark) OliviaPark.onChange(()=>refreshPoints(false));
@@ -813,6 +785,68 @@ flashDeck("panel-fill", FILL_DECK, "u2-fill");
 flashDeck("panel-duo", DUO_DECK, "u2-duo");
 flashDeck("panel-fx", FX_DECK, "u2-fx");
 flashDeck("panel-pat", PAT_DECK, "u2-pat");
+
+/* ==================== 知識題（由知識卡改成題目）==================== */
+const KN_DECKS = {
+  bushou: [
+    {q:"「撿、撞、挑、捧」都是甚麼部首？", en:"What radical do 撿/撞/挑/捧 share?", opts:["提手旁 扌","木字旁 木","豎心旁 忄"], a:"提手旁 扌", note:"提手旁和手的動作有關 · hand radical — actions done with the hand"},
+    {q:"「株、枝、桃、棒、棵」都是甚麼部首？", en:"What radical do 株/枝/桃/棒/棵 share?", opts:["木字旁 木","提手旁 扌","走之底 辶"], a:"木字旁 木", note:"木字旁和樹木有關 · wood radical — relates to trees"},
+    {q:"「慚、愧、怕、忙、快」都是甚麼部首？", en:"What radical do 慚/愧/怕/忙/快 share?", opts:["豎心旁 忄","木字旁 木","提手旁 扌"], a:"豎心旁 忄", note:"豎心旁和心情、感覺有關 · heart radical — relates to feelings"},
+    {q:"「過、這、進、遠」都是甚麼部首？", en:"What radical do 過/這/進/遠 share?", opts:["走之底 辶","提手旁 扌","豎心旁 忄"], a:"走之底 辶", note:"走之底和行走、移動有關 · walking radical — relates to movement"}
+  ],
+  dedi: [
+    {q:"美麗＿＿花：應該用哪個 de？", en:"Beautiful ___ flower — which de?", opts:["的","地","得"], a:"的", note:"的 ＋ 名詞（花是名詞）before a noun"},
+    {q:"飛快＿＿跑：應該用哪個 de？", en:"Run ___ fast — which de?", opts:["地","的","得"], a:"地", note:"地 ＋ 動詞（跑是動詞）before a verb"},
+    {q:"跑＿＿快：應該用哪個 de？", en:"Run ___ fast (complement) — which de?", opts:["得","的","地"], a:"得", note:"得 ＋ 補語（快是補語）after a verb, before a complement"},
+    {q:"農夫＿＿田：應該用哪個 de？", en:"The farmer's field — which de?", opts:["的","地","得"], a:"的", note:"的 ＋ 名詞（田是名詞）before a noun"},
+    {q:"緊緊＿＿抓住：應該用哪個 de？", en:"Grip ___ tight — which de?", opts:["地","得","的"], a:"地", note:"地 ＋ 動詞（抓住是動詞）before a verb"},
+    {q:"寫＿＿好：應該用哪個 de？", en:"Write ___ well — which de?", opts:["得","的","地"], a:"得", note:"得 ＋ 補語（好是補語）after a verb, before a complement"}
+  ],
+  xingjin: [
+    {q:"＿＿術、技＿＿：選「技」還是「枝」？", en:"Technique / branch — 技 or 枝?", opts:["技","枝"], a:"技", note:"技術、技巧用「技」"},
+    {q:"樹＿＿、一枝花：選哪個字？", en:"Tree branch — which character?", opts:["枝","技"], a:"枝", note:"樹枝、一枝花用「枝」"},
+    {q:"＿＿着、雙手＿＿：選「捧」還是「棒」？", en:"Hold with both hands — 捧 or 棒?", opts:["捧","棒"], a:"捧", note:"捧着、雙手捧用「捧」（提手旁）"},
+    {q:"木＿＿、棒球：選哪個字？", en:"Wooden stick / baseball — which?", opts:["棒","捧"], a:"棒", note:"木棒、棒球用「棒」（木字旁）"},
+    {q:"＿＿選、＿＿水：選「挑」還是「桃」？", en:"Choose / carry water — 挑 or 桃?", opts:["挑","桃"], a:"挑", note:"挑選、挑水用「挑」（提手旁）"},
+    {q:"＿＿子、桃花：選哪個字？", en:"Peach — which character?", opts:["桃","挑"], a:"桃", note:"桃子、桃花用「桃」（木字旁）"},
+    {q:"守＿＿待兔：選「株」還是「珠」？", en:"Wait by a tree stump — 株 or 珠?", opts:["株","珠"], a:"株", note:"守株待兔、一株樹用「株」"},
+    {q:"珍＿＿、眼＿＿：選哪個字？", en:"Pearl / eyeball — which character?", opts:["珠","株"], a:"珠", note:"珍珠、眼珠用「珠」（王字旁）"}
+  ],
+  duoyin: [
+    {q:"破了 · 丟了 · 完成＿＿：「了」讀甚麼？", en:"破了/丟了 — how is 了 read?", opts:["le 輕聲","liǎo 三聲"], a:"le 輕聲", note:"動作完成，讀輕聲 le"},
+    {q:"瞭解 · 一目＿＿然：「了」讀甚麼？", en:"瞭解 — how is 了 read?", opts:["liǎo 三聲","le 輕聲"], a:"liǎo 三聲", note:"瞭解、一目瞭然讀 liǎo"},
+    {q:"＿＿有 · ＿＿是 · ＿＿沒：「還」讀甚麼？", en:"還有/還是 — how is 還 read?", opts:["hái","huán"], a:"hái", note:"表示「仍然、還沒」，讀 hái"},
+    {q:"＿＿書 · 歸＿＿：「還」讀甚麼？", en:"還書/歸還 — how is 還 read?", opts:["huán","hái"], a:"huán", note:"表示「歸還」，讀 huán"},
+    {q:"＿＿開 · 十＿＿：「分」讀甚麼？", en:"分開/十分 — how is 分 read?", opts:["fēn","fèn"], a:"fēn", note:"分開、十分讀 fēn"},
+    {q:"過＿＿ · 本＿＿ · ＿＿量：「分」讀甚麼？", en:"過分/分量 — how is 分 read?", opts:["fèn","fēn"], a:"fèn", note:"過分、本分、分量讀 fèn"}
+  ],
+  biao: [
+    {q:"「話還沒說完⋯⋯」句中的⋯⋯叫甚麼？", en:"What is ⋯⋯ called?", opts:["省略號","冒號","句號"], a:"省略號", note:"省略號表示話沒說完，或內容被省略"},
+    {q:"「他說：我來了。」句中的：叫甚麼？", en:"What is ：called?", opts:["冒號","省略號","逗號"], a:"冒號", note:"冒號表示下面是解釋、列舉或說的話"},
+    {q:"省略號⋯⋯表示甚麼？", en:"What does ⋯⋯ show?", opts:["話沒說完或省略","列舉","命令"], a:"話沒說完或省略", note:"ellipsis — shows a pause or something left out"},
+    {q:"冒號：後面通常是甚麼？", en:"What follows a colon?", opts:["解釋、列舉或說的話","感嘆","疑問"], a:"解釋、列舉或說的話", note:"colon — introduces an explanation, a list or speech"}
+  ],
+  liangci: [
+    {q:"一＿＿羊：應填哪個量詞？", en:"One ___ sheep — which measure word?", opts:["羣","隻","匹"], a:"羣", note:"一羣羊：很多羊在一起"},
+    {q:"一＿＿雞：應填哪個量詞？", en:"One ___ chicken — which?", opts:["隻","羣","匹"], a:"隻", note:"一隻雞：一隻小動物用「隻」"},
+    {q:"一＿＿狼：應填哪個量詞？", en:"One ___ wolf — which?", opts:["匹","隻","羣"], a:"匹", note:"一匹狼：狼、馬用「匹」"}
+  ],
+  cilei: [
+    {q:"「飛快、緊緊地、枯、辛勤」是哪一類詞？", en:"What kind of words are these?", opts:["形容詞","動詞","量詞"], a:"形容詞", note:"形容詞用來形容人、事物或動作的樣子"},
+    {q:"「守、待、撿、撞、出現、等待、耕作」是哪一類詞？", en:"What kind of words are these?", opts:["動詞","形容詞","名詞"], a:"動詞", note:"動詞表示動作 · action verbs"},
+    {q:"「鑽進去、叼走、堵上、勸告、修一修、解決」是哪一類詞？", en:"What kind of words are these?", opts:["動詞","形容詞","標點"], a:"動詞", note:"都是表示動作的詞 · action verbs"},
+    {q:"「積累、完成、浪費、繼續、下決心」是哪一類詞？", en:"What kind of words are these?", opts:["動詞","量詞","形容詞"], a:"動詞", note:"都是表示動作的詞 · action verbs"}
+  ]
+};
+Object.keys(KN_DECKS).forEach(key=>flashDeck("knPanel-"+key, KN_DECKS[key], "u2-kn-"+key));
+
+/* 知識題 tab 切換 */
+document.querySelectorAll(".kn-tab").forEach(btn=>btn.onclick = ()=>{
+  document.querySelectorAll(".kn-tab").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".kn-panel").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("knPanel-"+btn.dataset.kn).classList.add("active");
+});
 </script>
 
 <a class="oliviaHome" href="../index.html?park=1"
