@@ -1,0 +1,36 @@
+{
+  "5": {
+    "section": "Practice 1 · (1)(a) Counting",
+    "bookLabel": "Ch1 p.5",
+    "hint": "💡 <strong>提示：</strong>左邊有 1 個 1000，右邊有 9 個 1，合起來是多少？",
+    "meta": [
+      { "id": "name", "x": 17.5, "y": 9.8, "w": 30.0, "h": 2.4 },
+      { "id": "cls", "x": 55.8, "y": 9.8, "w": 11.8, "h": 2.4 },
+      { "id": "date", "x": 75.0, "y": 9.8, "w": 16.5, "h": 2.4 }
+    ],
+    "inputs": [
+      { "qid": "3a_p5_1a", "type": "blank", "label": "Ch1 p.5 (1)(a)", "answer": "1009", "x": 72.0, "y": 81.5, "w": 12.0, "h": 3.2 }
+    ]
+  },
+  "9": {
+    "section": "Practice 2 · (1) Place Values",
+    "bookLabel": "Ch1 p.9",
+    "hint": "💡 <strong>提示：</strong>2503 裡面，百位是 5、十位是 0、個位是 3；注意問的是「數字（digit）」還是「位值（value）」喔！",
+    "meta": [
+      { "id": "name", "x": 17.5, "y": 9.8, "w": 30.0, "h": 2.4 },
+      { "id": "cls", "x": 55.8, "y": 9.8, "w": 11.8, "h": 2.4 },
+      { "id": "date", "x": 75.0, "y": 9.8, "w": 16.5, "h": 2.4 }
+    ],
+    "inputs": [
+      { "qid": "3a_p9_a_h", "type": "box", "label": "Ch1 p.9 (a) Hundreds", "answer": "5", "x": 41.0, "y": 40.5, "w": 15.0, "h": 3.5 },
+      { "qid": "3a_p9_a_t", "type": "box", "label": "Ch1 p.9 (a) Tens", "answer": "0", "x": 58.2, "y": 40.5, "w": 15.0, "h": 3.5 },
+      { "qid": "3a_p9_a_o", "type": "box", "label": "Ch1 p.9 (a) Ones", "answer": "3", "x": 75.6, "y": 40.5, "w": 15.0, "h": 3.5 },
+      { "qid": "3a_p9_b_h", "type": "blank", "label": "Ch1 p.9 (b) hundreds digit", "answer": "5", "x": 33.0, "y": 51.0, "w": 14.0, "h": 3.1 },
+      { "qid": "3a_p9_b_t", "type": "blank", "label": "Ch1 p.9 (b) tens digit", "answer": "0", "x": 33.0, "y": 55.5, "w": 14.0, "h": 3.1 },
+      { "qid": "3a_p9_b_o", "type": "blank", "label": "Ch1 p.9 (b) ones digit", "answer": "3", "x": 33.0, "y": 60.1, "w": 14.0, "h": 3.1 },
+      { "qid": "3a_p9_c_5", "type": "blank", "label": "Ch1 p.9 (c) value of 5", "answer": "500", "x": 46.5, "y": 69.2, "w": 16.0, "h": 3.1 },
+      { "qid": "3a_p9_c_0", "type": "blank", "label": "Ch1 p.9 (c) value of 0", "answer": "0", "x": 46.5, "y": 73.8, "w": 16.0, "h": 3.1 },
+      { "qid": "3a_p9_c_3", "type": "blank", "label": "Ch1 p.9 (c) value of 3", "answer": "3", "x": 46.5, "y": 78.3, "w": 16.0, "h": 3.1 }
+    ]
+  }
+}
