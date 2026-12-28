@@ -2675,5 +2675,1490 @@
         "textAnswer": true
       }
     ]
+  },
+  "80": {
+    "section": "Practice 1 · (2)-(3) Circle Parts",
+    "bookLabel": "Ch13 p.74",
+    "hint": "💡 <strong>提示：</strong>把圓形平分成 2 半叫半圓（英文複數），平分成 4 等分叫四分之一圓（英文複數）！",
+    "inputs": [
+      {
+        "qid": "c13_p74_2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch13 p.74 (2) 2 equal halves",
+        "answer": "semicircles",
+        "x": 41.5,
+        "y": 31.4,
+        "w": 16.6,
+        "h": 3.1
+      },
+      {
+        "qid": "c13_p74_3",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch13 p.74 (3) 4 equal parts",
+        "answer": "quarter circles",
+        "x": 41.4,
+        "y": 62.1,
+        "w": 16.7,
+        "h": 3.1
+      }
+    ]
+  },
+  "88": {
+    "section": "Practice 1 · (8)-(9) Shapes",
+    "bookLabel": "Ch13 p.83",
+    "hint": "💡 <strong>提示：</strong>(8)(a) 先寫長方形再寫三角形；(8)(b) 先寫半圓再寫四分之一圓。(9) 直接點選符合描述的圖形！",
+    "inputs": [
+      {
+        "qid": "c13_p83_8a1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch13 p.83 (8)(a) shape 1",
+        "answer": "rectangle",
+        "x": 48.4,
+        "y": 23.6,
+        "w": 18.6,
+        "h": 3.1
+      },
+      {
+        "qid": "c13_p83_8a2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch13 p.83 (8)(a) shape 2",
+        "answer": "triangle",
+        "x": 48.5,
+        "y": 28.4,
+        "w": 18.6,
+        "h": 3.1
+      },
+      {
+        "qid": "c13_p83_8b1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch13 p.83 (8)(b) shape 1",
+        "answer": "semicircle",
+        "x": 48.5,
+        "y": 40.2,
+        "w": 18.6,
+        "h": 3.1
+      },
+      {
+        "qid": "c13_p83_8b2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch13 p.83 (8)(b) shape 2",
+        "answer": "quarter circle",
+        "x": 48.5,
+        "y": 44.8,
+        "w": 18.6,
+        "h": 3.1
+      }
+    ],
+    "choices": [
+      {
+        "qid": "c13_p83_9a",
+        "label": "Ch13 p.83 (9)(a) semicircle + square",
+        "answer": "fig1",
+        "fromX": 51.0,
+        "fromY": 62.0,
+        "options": [
+          {
+            "value": "fig1",
+            "x": 50.5,
+            "y": 59.5,
+            "w": 13.0,
+            "h": 9.0,
+            "toX": 51.0,
+            "toY": 62.0
+          },
+          {
+            "value": "fig2",
+            "x": 65.5,
+            "y": 59.5,
+            "w": 10.5,
+            "h": 9.0,
+            "toX": 65.5,
+            "toY": 62.0
+          },
+          {
+            "value": "fig3",
+            "x": 78.2,
+            "y": 59.5,
+            "w": 8.0,
+            "h": 9.0,
+            "toX": 78.2,
+            "toY": 62.0
+          }
+        ]
+      },
+      {
+        "qid": "c13_p83_9b",
+        "label": "Ch13 p.83 (9)(b) rectangle + circle",
+        "answer": "fig2",
+        "fromX": 50.5,
+        "fromY": 77.5,
+        "options": [
+          {
+            "value": "fig1",
+            "x": 50.5,
+            "y": 75.5,
+            "w": 12.8,
+            "h": 8.5,
+            "toX": 50.5,
+            "toY": 77.5
+          },
+          {
+            "value": "fig2",
+            "x": 64.5,
+            "y": 75.5,
+            "w": 14.2,
+            "h": 8.5,
+            "toX": 64.5,
+            "toY": 77.5
+          },
+          {
+            "value": "fig3",
+            "x": 79.8,
+            "y": 75.5,
+            "w": 8.0,
+            "h": 8.5,
+            "toX": 79.8,
+            "toY": 77.5
+          }
+        ]
+      }
+    ]
+  },
+  "92": {
+    "section": "Practice 2 · (1) Name the Solids",
+    "bookLabel": "Ch13 p.87",
+    "hint": "💡 <strong>提示：</strong>從上方單字框挑選：Cone（圓錐）、Cube（正方體）、Cuboid（長方體）、Cylinder（圓柱體）、Sphere（球體）！",
+    "meta": [
+      {
+        "id": "name",
+        "x": 16.5,
+        "y": 9.1,
+        "w": 31.0,
+        "h": 2.4
+      },
+      {
+        "id": "cls",
+        "x": 55.3,
+        "y": 9.1,
+        "w": 12.0,
+        "h": 2.4
+      },
+      {
+        "id": "date",
+        "x": 74.7,
+        "y": 9.1,
+        "w": 16.7,
+        "h": 2.4
+      }
+    ],
+    "inputs": [
+      {
+        "qid": "c13_p87_1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.87 ice cream",
+        "answer": "cone",
+        "x": 16.9,
+        "y": 60.0,
+        "w": 21.5,
+        "h": 3.1
+      },
+      {
+        "qid": "c13_p87_2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.87 potato chips",
+        "answer": "cylinder",
+        "x": 43.1,
+        "y": 60.0,
+        "w": 21.5,
+        "h": 3.1
+      },
+      {
+        "qid": "c13_p87_3",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.87 toothpaste",
+        "answer": "cuboid",
+        "x": 69.4,
+        "y": 60.0,
+        "w": 21.5,
+        "h": 3.1
+      },
+      {
+        "qid": "c13_p87_4",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.87 safe",
+        "answer": "cube",
+        "x": 28.6,
+        "y": 86.6,
+        "w": 21.5,
+        "h": 3.1
+      },
+      {
+        "qid": "c13_p87_5",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.87 basketball",
+        "answer": "sphere",
+        "x": 62.2,
+        "y": 86.7,
+        "w": 21.5,
+        "h": 3.1
+      }
+    ]
+  },
+  "98": {
+    "section": "Practice 3 · (3) 3D Patterns",
+    "bookLabel": "Ch13 p.93",
+    "hint": "💡 <strong>提示：</strong>先找出每列重複出現的規律（3 個一組或 2 個一組），再點選右邊框框裡正確的圖形！",
+    "choices": [
+      {
+        "qid": "c13_p93_a",
+        "label": "Ch13 p.93 (a) cone, sphere, cube",
+        "answer": "top",
+        "fromX": 73.0,
+        "fromY": 25.0,
+        "options": [
+          {
+            "value": "top",
+            "x": 73.5,
+            "y": 19.8,
+            "w": 7.8,
+            "h": 5.6,
+            "toX": 73.5,
+            "toY": 22.6
+          },
+          {
+            "value": "bottom",
+            "x": 73.5,
+            "y": 26.2,
+            "w": 7.8,
+            "h": 5.6,
+            "toX": 73.5,
+            "toY": 29.0
+          }
+        ]
+      },
+      {
+        "qid": "c13_p93_b",
+        "label": "Ch13 p.93 (b) cuboid orientation",
+        "answer": "top",
+        "fromX": 63.5,
+        "fromY": 44.0,
+        "options": [
+          {
+            "value": "top",
+            "x": 64.2,
+            "y": 38.0,
+            "w": 9.8,
+            "h": 5.8,
+            "toX": 64.2,
+            "toY": 40.9
+          },
+          {
+            "value": "bottom",
+            "x": 64.2,
+            "y": 44.5,
+            "w": 9.8,
+            "h": 7.2,
+            "toX": 64.2,
+            "toY": 48.1
+          }
+        ]
+      },
+      {
+        "qid": "c13_p93_c",
+        "label": "Ch13 p.93 (c) cylinder & cone",
+        "answer": "bottom",
+        "fromX": 81.5,
+        "fromY": 66.0,
+        "options": [
+          {
+            "value": "top",
+            "x": 82.0,
+            "y": 60.0,
+            "w": 7.8,
+            "h": 6.2,
+            "toX": 82.0,
+            "toY": 63.1
+          },
+          {
+            "value": "bottom",
+            "x": 82.0,
+            "y": 66.8,
+            "w": 7.8,
+            "h": 5.6,
+            "toX": 82.0,
+            "toY": 69.6
+          }
+        ]
+      }
+    ]
+  },
+  "105": {
+    "section": "Practice 1 · (c)-(f) Fractions",
+    "bookLabel": "Ch14 p.100",
+    "hint": "💡 <strong>提示：</strong>先數「有塗色幾份」與「全部平分成幾份」，分數請寫成 <code>分子/分母</code>（例如 1/2）！",
+    "inputs": [
+      {
+        "qid": "c14_p100_c1",
+        "type": "blank",
+        "label": "p.100 (c) shaded",
+        "answer": "3",
+        "x": 43.9,
+        "y": 9.0,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p100_c2",
+        "type": "blank",
+        "label": "p.100 (c) total",
+        "answer": "7",
+        "x": 63.6,
+        "y": 9.1,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p100_cf",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.100 (c) fraction",
+        "answer": "3/7",
+        "x": 43.9,
+        "y": 15.5,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p100_d1",
+        "type": "blank",
+        "label": "p.100 (d) shaded",
+        "answer": "6",
+        "x": 43.9,
+        "y": 24.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p100_d2",
+        "type": "blank",
+        "label": "p.100 (d) total",
+        "answer": "10",
+        "x": 63.5,
+        "y": 24.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p100_df",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.100 (d) fraction",
+        "answer": "6/10",
+        "x": 43.8,
+        "y": 32.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p100_e1",
+        "type": "blank",
+        "label": "p.100 (e) shaded",
+        "answer": "3",
+        "x": 43.8,
+        "y": 41.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p100_e2",
+        "type": "blank",
+        "label": "p.100 (e) total",
+        "answer": "5",
+        "x": 63.5,
+        "y": 41.7,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p100_ef",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.100 (e) fraction",
+        "answer": "3/5",
+        "x": 43.8,
+        "y": 49.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p100_f1",
+        "type": "blank",
+        "label": "p.100 (f) shaded",
+        "answer": "5",
+        "x": 43.8,
+        "y": 58.7,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p100_f2",
+        "type": "blank",
+        "label": "p.100 (f) total",
+        "answer": "8",
+        "x": 63.5,
+        "y": 58.8,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p100_ff",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.100 (f) fraction",
+        "answer": "5/8",
+        "x": 43.8,
+        "y": 66.7,
+        "w": 11.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "108": {
+    "section": "Practice 1 · (5) Shaded Fractions",
+    "bookLabel": "Ch14 p.103",
+    "hint": "💡 <strong>提示：</strong>先數「塗色幾份」與「全部平分成幾份」，填寫成 <code>分子/分母</code>（例：3/5）！",
+    "inputs": [
+      {
+        "qid": "c14_p103_a",
+        "type": "box",
+        "textAnswer": true,
+        "label": "p.103 (a)",
+        "answer": "3/8",
+        "x": 79.8,
+        "y": 38.4,
+        "w": 10.9,
+        "h": 6.4
+      },
+      {
+        "qid": "c14_p103_b",
+        "type": "box",
+        "textAnswer": true,
+        "label": "p.103 (b)",
+        "answer": "5/8",
+        "x": 79.8,
+        "y": 50.2,
+        "w": 10.9,
+        "h": 6.4
+      },
+      {
+        "qid": "c14_p103_c",
+        "type": "box",
+        "textAnswer": true,
+        "label": "p.103 (c)",
+        "answer": "3/6",
+        "x": 79.8,
+        "y": 63.7,
+        "w": 10.9,
+        "h": 6.4
+      },
+      {
+        "qid": "c14_p103_d",
+        "type": "box",
+        "textAnswer": true,
+        "label": "p.103 (d)",
+        "answer": "9/10",
+        "x": 79.8,
+        "y": 77.2,
+        "w": 10.9,
+        "h": 6.4
+      }
+    ]
+  },
+  "112": {
+    "section": "Practice 2 · (1)-(2) More Fractions",
+    "bookLabel": "Ch14 p.107",
+    "hint": "💡 <strong>提示：</strong>分數請寫成 <code>分子/分母</code>（例如 1/3、4/7）！記得看清楚問的是「已塗色/吃掉」還是「未塗色/剩下」。",
+    "meta": [
+      {
+        "id": "name",
+        "x": 18.5,
+        "y": 8.8,
+        "w": 29.0,
+        "h": 2.4
+      },
+      {
+        "id": "cls",
+        "x": 57.8,
+        "y": 9.1,
+        "w": 10.0,
+        "h": 2.4
+      },
+      {
+        "id": "date",
+        "x": 74.8,
+        "y": 9.3,
+        "w": 11.0,
+        "h": 2.4
+      }
+    ],
+    "inputs": [
+      {
+        "qid": "c14_p107_1a",
+        "type": "blank",
+        "label": "p.107 (1) unshaded",
+        "answer": "1/3",
+        "x": 16.8,
+        "y": 30.2,
+        "w": 11.8,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p107_1b",
+        "type": "blank",
+        "label": "p.107 (1) shaded",
+        "answer": "2/3",
+        "x": 16.7,
+        "y": 34.7,
+        "w": 11.8,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p107_1c",
+        "type": "blank",
+        "label": "p.107 (1) out of numerator",
+        "answer": "2",
+        "x": 21.8,
+        "y": 38.4,
+        "w": 11.2,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p107_1d",
+        "type": "blank",
+        "label": "p.107 (1) out of total",
+        "answer": "3",
+        "x": 43.2,
+        "y": 38.5,
+        "w": 10.1,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p107_1e",
+        "type": "blank",
+        "label": "p.107 (1) sum part 1",
+        "answer": "1/3",
+        "x": 22.5,
+        "y": 44.0,
+        "w": 10.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p107_1f",
+        "type": "blank",
+        "label": "p.107 (1) sum part 2",
+        "answer": "1/3",
+        "x": 36.5,
+        "y": 44.1,
+        "w": 11.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p107_2a",
+        "type": "blank",
+        "label": "p.107 (2) slices left",
+        "answer": "3",
+        "x": 15.8,
+        "y": 74.0,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p107_2b",
+        "type": "blank",
+        "label": "p.107 (2) eaten fraction",
+        "answer": "4/7",
+        "x": 62.6,
+        "y": 78.8,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p107_2c",
+        "type": "blank",
+        "label": "p.107 (2) left fraction",
+        "answer": "3/7",
+        "x": 49.6,
+        "y": 83.2,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p107_2d",
+        "type": "blank",
+        "label": "p.107 (2) whole part 1",
+        "answer": "4/7",
+        "x": 15.7,
+        "y": 87.9,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p107_2e",
+        "type": "blank",
+        "label": "p.107 (2) whole part 2",
+        "answer": "3/7",
+        "x": 33.4,
+        "y": 88.0,
+        "w": 10.4,
+        "h": 3.1,
+        "textAnswer": true
+      }
+    ]
+  },
+  "113": {
+    "section": "Practice 2 · (3)-(4) Make 1 Whole",
+    "bookLabel": "Ch14 p.108",
+    "hint": "💡 <strong>提示：</strong>同分母兩個分數加起來等於 1，分子相加會等於分母！分數請寫成 <code>分子/分母</code>。",
+    "inputs": [
+      {
+        "qid": "c14_p108_3a",
+        "type": "blank",
+        "label": "p.108 (3) parts left",
+        "answer": "3",
+        "x": 15.0,
+        "y": 26.8,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p108_3b",
+        "type": "blank",
+        "label": "p.108 (3) eaten fraction",
+        "answer": "5/8",
+        "x": 66.0,
+        "y": 31.6,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p108_3c",
+        "type": "blank",
+        "label": "p.108 (3) left fraction",
+        "answer": "3/8",
+        "x": 53.9,
+        "y": 36.5,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p108_3d",
+        "type": "blank",
+        "label": "p.108 (3) whole part 1",
+        "answer": "5/8",
+        "x": 15.1,
+        "y": 41.5,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p108_3e",
+        "type": "blank",
+        "label": "p.108 (3) whole part 2",
+        "answer": "3/8",
+        "x": 32.8,
+        "y": 41.5,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p108_4a",
+        "type": "blank",
+        "label": "p.108 (4)(a)",
+        "answer": "2/8",
+        "x": 20.0,
+        "y": 52.7,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p108_4b",
+        "type": "blank",
+        "label": "p.108 (4)(b)",
+        "answer": "7/10",
+        "x": 28.9,
+        "y": 59.1,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p108_4c",
+        "type": "blank",
+        "label": "p.108 (4)(c)",
+        "answer": "6/12",
+        "x": 20.1,
+        "y": 65.6,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c14_p108_4d",
+        "type": "blank",
+        "label": "p.108 (4)(d)",
+        "answer": "5/11",
+        "x": 29.0,
+        "y": 72.0,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      }
+    ]
+  },
+  "115": {
+    "section": "Practice 3 · (2) Compare Fractions",
+    "bookLabel": "Ch14 p.110",
+    "hint": "💡 <strong>提示：</strong>先分別寫出兩條長條的分數（<code>分子/分母</code>），同樣的長度平分成越少份，每一份就越大！",
+    "inputs": [
+      {
+        "qid": "c14_p110_1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.110 top bar",
+        "answer": "1/3",
+        "x": 49.5,
+        "y": 55.4,
+        "w": 12.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p110_2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.110 bottom bar",
+        "answer": "1/2",
+        "x": 49.5,
+        "y": 65.3,
+        "w": 13.0,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p110_g1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.110 greater 1",
+        "answer": "1/2",
+        "x": 15.2,
+        "y": 72.7,
+        "w": 12.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p110_g2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.110 greater 2",
+        "answer": "1/3",
+        "x": 47.5,
+        "y": 72.7,
+        "w": 12.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p110_s1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.110 smaller 1",
+        "answer": "1/3",
+        "x": 15.2,
+        "y": 80.1,
+        "w": 12.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p110_s2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.110 smaller 2",
+        "answer": "1/2",
+        "x": 47.7,
+        "y": 80.1,
+        "w": 13.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "125": {
+    "section": "Practice 4 · (4) Add Like Fractions",
+    "bookLabel": "Ch14 p.120",
+    "hint": "💡 <strong>提示：</strong>同分母分數相加：分母不變，把分子相加！（格式：<code>分子/分母</code>；若分子等於分母可填 <code>1</code>）",
+    "inputs": [
+      {
+        "qid": "c14_p120_a",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (a)",
+        "answer": "3/4",
+        "x": 33.8,
+        "y": 17.3,
+        "w": 12.0,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p120_b",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (b)",
+        "answer": "3/5",
+        "x": 68.7,
+        "y": 17.3,
+        "w": 12.0,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p120_c",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (c)",
+        "answer": "4/5",
+        "x": 33.9,
+        "y": 28.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p120_d",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (d)",
+        "answer": "4/7",
+        "x": 68.8,
+        "y": 28.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p120_e",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (e)",
+        "answer": "5/9",
+        "x": 33.9,
+        "y": 40.0,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p120_f",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (f)",
+        "answer": "9/11",
+        "x": 70.0,
+        "y": 40.0,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p120_g",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (g)",
+        "answer": "1",
+        "x": 33.9,
+        "y": 51.3,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p120_h",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (h)",
+        "answer": "1",
+        "x": 68.8,
+        "y": 51.3,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p120_i",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (i)",
+        "answer": "4/6",
+        "x": 33.9,
+        "y": 62.6,
+        "w": 12.0,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p120_j",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (j)",
+        "answer": "7/8",
+        "x": 68.9,
+        "y": 62.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p120_k",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (k)",
+        "answer": "7/10",
+        "x": 35.6,
+        "y": 73.9,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p120_l",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.120 (l)",
+        "answer": "9/12",
+        "x": 70.5,
+        "y": 74.0,
+        "w": 11.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "129": {
+    "section": "Practice 4 · (8) Subtract Fractions",
+    "bookLabel": "Ch14 p.124",
+    "hint": "💡 <strong>提示：</strong>同分母分數相減：分母不變，把分子相減！遇到 <code>1 − ?/?</code> 時先把 1 換成同分母分數（格式：<code>分子/分母</code>）。",
+    "inputs": [
+      {
+        "qid": "c14_p124_a",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (a)",
+        "answer": "3/5",
+        "x": 33.5,
+        "y": 17.2,
+        "w": 12.0,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p124_b",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (b)",
+        "answer": "1/6",
+        "x": 68.5,
+        "y": 17.2,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p124_c",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (c)",
+        "answer": "3/8",
+        "x": 33.6,
+        "y": 28.5,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p124_d",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (d)",
+        "answer": "6/11",
+        "x": 69.6,
+        "y": 28.5,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p124_e",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (e)",
+        "answer": "3/7",
+        "x": 33.7,
+        "y": 39.9,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p124_f",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (f)",
+        "answer": "7/12",
+        "x": 70.6,
+        "y": 39.9,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p124_g",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (g)",
+        "answer": "3/10",
+        "x": 35.3,
+        "y": 51.2,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p124_h",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (h)",
+        "answer": "4/8",
+        "x": 68.5,
+        "y": 51.2,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p124_i",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (i)",
+        "answer": "2/9",
+        "x": 33.3,
+        "y": 62.5,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p124_j",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (j)",
+        "answer": "5/10",
+        "x": 69.0,
+        "y": 62.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p124_k",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (k)",
+        "answer": "6/12",
+        "x": 35.4,
+        "y": 73.8,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c14_p124_l",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.124 (l)",
+        "answer": "4/12",
+        "x": 70.2,
+        "y": 73.9,
+        "w": 11.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "143": {
+    "section": "Practice 1 · (2) Minutes After",
+    "bookLabel": "Ch15 p.138",
+    "hint": "💡 <strong>提示：</strong>鐘面每一個大數字代表 5 分鐘，看看分針（長針）指向哪個數字再乘以 5！",
+    "inputs": [
+      {
+        "qid": "c15_p138_a",
+        "type": "blank",
+        "textAnswer": false,
+        "label": "p.138 (a) minutes",
+        "answer": "5",
+        "x": 44.6,
+        "y": 40.2,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c15_p138_b",
+        "type": "blank",
+        "textAnswer": false,
+        "label": "p.138 (b) minutes",
+        "answer": "15",
+        "x": 44.6,
+        "y": 55.9,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c15_p138_c",
+        "type": "blank",
+        "textAnswer": false,
+        "label": "p.138 (c) minutes",
+        "answer": "55",
+        "x": 44.5,
+        "y": 71.7,
+        "w": 11.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "147": {
+    "section": "Practice 2 · a.m. and p.m.",
+    "bookLabel": "Ch15 p.142",
+    "hint": "💡 <strong>提示：</strong>吃晚餐、太陽下山、晚上慢跑都是下午到晚上，請填寫 <code>a.m.</code> 或 <code>p.m.</code>！",
+    "inputs": [
+      {
+        "qid": "c15_p142_c",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.142 (c) dinner",
+        "answer": "p.m.",
+        "x": 28.4,
+        "y": 13.2,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c15_p142_d",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.142 (d) sunset",
+        "answer": "p.m.",
+        "x": 72.3,
+        "y": 38.7,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c15_p142_e",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.142 (e) jogging",
+        "answer": "p.m.",
+        "x": 25.3,
+        "y": 69.8,
+        "w": 11.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "162": {
+    "section": "Practice 1 · (2) Picture Graph",
+    "bookLabel": "Ch16 p.157",
+    "hint": "💡 <strong>提示：</strong>先翻回上一頁看圖表——<strong>每個書本圖案代表 3 位小朋友！</strong>數完書本數量記得乘以 3。",
+    "inputs": [
+      {
+        "qid": "c16_p157_a",
+        "type": "blank",
+        "textAnswer": false,
+        "label": "p.157 (a) characters",
+        "answer": "4",
+        "x": 22.5,
+        "y": 18.1,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "c16_p157_b",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.157 (b) most popular",
+        "answer": "Cinderella",
+        "x": 22.5,
+        "y": 26.9,
+        "w": 18.7,
+        "h": 3.1
+      },
+      {
+        "qid": "c16_p157_c",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.157 (c) least popular",
+        "answer": "Pinocchio",
+        "x": 22.4,
+        "y": 35.6,
+        "w": 18.4,
+        "h": 3.1
+      },
+      {
+        "qid": "c16_p157_d",
+        "type": "blank",
+        "textAnswer": false,
+        "label": "p.157 (d) Peter Pan",
+        "answer": "12",
+        "x": 23.2,
+        "y": 46.7,
+        "w": 18.2,
+        "h": 3.1
+      },
+      {
+        "qid": "c16_p157_e",
+        "type": "blank",
+        "textAnswer": false,
+        "label": "p.157 (e) Cinderella",
+        "answer": "21",
+        "x": 24.8,
+        "y": 57.8,
+        "w": 16.5,
+        "h": 3.1
+      },
+      {
+        "qid": "c16_p157_f",
+        "type": "blank",
+        "textAnswer": false,
+        "label": "p.157 (f) Snow White more",
+        "answer": "6",
+        "x": 22.2,
+        "y": 68.9,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "c16_p157_g",
+        "type": "blank",
+        "textAnswer": false,
+        "label": "p.157 (g) Peter Pan + Pinocchio",
+        "answer": "21",
+        "x": 22.1,
+        "y": 80.3,
+        "w": 15.8,
+        "h": 3.1
+      }
+    ]
+  },
+  "173": {
+    "section": "Practice 1 · (3)-(5) Volume",
+    "bookLabel": "Ch17 p.168",
+    "hint": "💡 <strong>提示：</strong>比較每個容器中水的高度與容器大小，填入字母 <code>A</code>、<code>B</code>、<code>C</code> 或 <code>D</code>！",
+    "inputs": [
+      {
+        "qid": "c17_p168_3a",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.168 (3)(a) most",
+        "answer": "B",
+        "x": 31.1,
+        "y": 25.4,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p168_3b",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.168 (3)(b) least",
+        "answer": "C",
+        "x": 31.1,
+        "y": 29.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p168_4a",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.168 (4)(a) most",
+        "answer": "D",
+        "x": 31.0,
+        "y": 50.2,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p168_4b",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.168 (4)(b) least",
+        "answer": "C",
+        "x": 30.9,
+        "y": 54.4,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p168_5a",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.168 (5)(a) most",
+        "answer": "B",
+        "x": 30.8,
+        "y": 75.3,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p168_5b",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.168 (5)(b) least",
+        "answer": "C",
+        "x": 30.8,
+        "y": 79.5,
+        "w": 11.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "174": {
+    "section": "Practice 1 · (6) Scoops Volume",
+    "bookLabel": "Ch17 p.169",
+    "hint": "💡 <strong>提示：</strong>數清楚 S、T、U、V 各自有幾杯（1 scoop = 1 杯），再填入字母 <code>S/T/U/V</code>！",
+    "inputs": [
+      {
+        "qid": "c17_p169_a",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.169 (a) most",
+        "answer": "V",
+        "x": 33.3,
+        "y": 68.5,
+        "w": 11.8,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p169_b",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.169 (b) least",
+        "answer": "S",
+        "x": 33.3,
+        "y": 73.1,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p169_c1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.169 (c) same 1",
+        "answer": "T",
+        "x": 34.6,
+        "y": 77.6,
+        "w": 11.8,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p169_c2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.169 (c) same 2",
+        "answer": "U",
+        "x": 52.3,
+        "y": 77.6,
+        "w": 11.8,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p169_d",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.169 (d) more than U",
+        "answer": "V",
+        "x": 33.4,
+        "y": 84.3,
+        "w": 11.8,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p169_e",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.169 (e) less than",
+        "answer": "V",
+        "x": 69.6,
+        "y": 88.9,
+        "w": 11.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "179": {
+    "section": "Practice 2 · (4) Measuring Litres",
+    "bookLabel": "Ch17 p.174",
+    "hint": "💡 <strong>提示：</strong>分別數一數 A、B、C 右邊有幾個 1 L 量杯，再從小到大排列！",
+    "inputs": [
+      {
+        "qid": "c17_p174_a",
+        "type": "blank",
+        "textAnswer": false,
+        "label": "p.174 (a) B litres",
+        "answer": "8",
+        "x": 38.3,
+        "y": 63.9,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p174_b",
+        "type": "blank",
+        "textAnswer": false,
+        "label": "p.174 (b) C litres",
+        "answer": "6",
+        "x": 38.5,
+        "y": 68.5,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p174_c1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.174 (c) 1st smallest",
+        "answer": "A",
+        "x": 19.8,
+        "y": 79.5,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p174_c2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.174 (c) 2nd",
+        "answer": "C",
+        "x": 40.2,
+        "y": 79.6,
+        "w": 19.5,
+        "h": 3.1
+      },
+      {
+        "qid": "c17_p174_c3",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "p.174 (c) 3rd greatest",
+        "answer": "B",
+        "x": 60.7,
+        "y": 79.6,
+        "w": 19.1,
+        "h": 3.1
+      }
+    ]
   }
 }
