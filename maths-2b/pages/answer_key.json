@@ -1,0 +1,1429 @@
+{
+  "17": {
+    "section": "Practice 1 · (1) Heavier / Lighter",
+    "bookLabel": "Ch11 p.11",
+    "hint": "💡 <strong>提示：</strong>天平往下沉的一邊比較<strong>重</strong>（heavier），往上翹的一邊比較<strong>輕</strong>（lighter）。",
+    "meta": [
+      {
+        "id": "name",
+        "x": 16.4,
+        "y": 9.1,
+        "w": 30.9,
+        "h": 2.4
+      },
+      {
+        "id": "cls",
+        "x": 55.2,
+        "y": 9.1,
+        "w": 11.9,
+        "h": 2.4
+      },
+      {
+        "id": "date",
+        "x": 74.5,
+        "y": 9.1,
+        "w": 16.7,
+        "h": 2.4
+      }
+    ],
+    "inputs": [
+      {
+        "qid": "p11_a1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.11 (a) heavier",
+        "answer": "water bottle",
+        "x": 26.5,
+        "y": 55.6,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p11_a2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.11 (a) lighter",
+        "answer": "ruler",
+        "x": 26.4,
+        "y": 60.2,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p11_b1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.11 (b) heavier",
+        "answer": "stack of books",
+        "x": 26.6,
+        "y": 83.8,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p11_b2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.11 (b) lighter",
+        "answer": "file",
+        "x": 26.7,
+        "y": 88.4,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "18": {
+    "section": "Practice 1 · (2)-(3) Compare Masses",
+    "bookLabel": "Ch11 p.12",
+    "hint": "💡 <strong>提示：</strong>先分別看每一個蹺蹺板與天平誰比較重、誰比較輕，再排順序。",
+    "inputs": [
+      {
+        "qid": "p12_2a",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.12 (2)(a) heaviest",
+        "answer": "Jim",
+        "x": 20.2,
+        "y": 25.4,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p12_2b",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.12 (2)(b) lightest",
+        "answer": "Ali",
+        "x": 20.2,
+        "y": 29.9,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p12_3a",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.12 (3)(a) lightest",
+        "answer": "pineapple",
+        "x": 25.2,
+        "y": 77.0,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p12_3b",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.12 (3)(b) heaviest",
+        "answer": "watermelon",
+        "x": 25.2,
+        "y": 81.5,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "22": {
+    "section": "Practice 2 · (4) Chicken, Fish, Veg",
+    "bookLabel": "Ch11 p.16",
+    "hint": "💡 <strong>提示：</strong>仔細看三個 4 kg 秤的指針各指向哪個數字，再比較大小！",
+    "inputs": [
+      {
+        "qid": "p16_a",
+        "type": "blank",
+        "label": "Ch11 p.16 (a) chicken kg",
+        "answer": "3",
+        "x": 43.1,
+        "y": 61.0,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p16_b",
+        "type": "blank",
+        "label": "Ch11 p.16 (b) vegetables kg",
+        "answer": "1",
+        "x": 47.0,
+        "y": 64.6,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p16_c",
+        "type": "blank",
+        "label": "Ch11 p.16 (c) fish kg",
+        "answer": "2",
+        "x": 38.6,
+        "y": 68.2,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p16_d",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.16 (d) heavier",
+        "answer": "chicken",
+        "x": 25.3,
+        "y": 75.5,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "23": {
+    "section": "Practice 2 · (4)(e)-(i) Compare",
+    "bookLabel": "Ch11 p.17",
+    "hint": "💡 <strong>提示：</strong>先回想上一頁 chicken、vegetables 和 fish 各自的重量，再判斷天平左右兩邊應該怎麼傾斜！",
+    "inputs": [
+      {
+        "qid": "p17_e",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.17 (e) heavier",
+        "answer": "chicken",
+        "x": 26.5,
+        "y": 17.6,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p17_f",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.17 (f) heaviest",
+        "answer": "chicken",
+        "x": 26.5,
+        "y": 24.9,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p17_g",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.17 (g) lightest",
+        "answer": "vegetables",
+        "x": 26.5,
+        "y": 32.1,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p17_h1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.17 (h) 1st lightest",
+        "answer": "vegetables",
+        "x": 22.0,
+        "y": 39.3,
+        "w": 19.4,
+        "h": 3.1
+      },
+      {
+        "qid": "p17_h2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.17 (h) 2nd",
+        "answer": "fish",
+        "x": 42.3,
+        "y": 39.3,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p17_h3",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.17 (h) 3rd heaviest",
+        "answer": "chicken",
+        "x": 62.8,
+        "y": 39.4,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p17_i",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.17 (i) picture correct?",
+        "answer": "no",
+        "x": 68.8,
+        "y": 68.9,
+        "w": 19.1,
+        "h": 3.1
+      }
+    ],
+    "textLines": [
+      {
+        "qid": "p17_why1",
+        "x": 22.0,
+        "y": 77.7,
+        "w": 68.0,
+        "h": 3.4,
+        "placeholder": "The chicken (3 kg) has the same mass as"
+      },
+      {
+        "qid": "p17_why2",
+        "x": 22.0,
+        "y": 82.2,
+        "w": 68.0,
+        "h": 3.4,
+        "placeholder": "the vegetables and fish (1 + 2 = 3 kg), so it should balance."
+      }
+    ]
+  },
+  "24": {
+    "section": "Practice 2 · *(5) Ailing & Roger",
+    "bookLabel": "Ch11 p.18",
+    "hint": "💡 <strong>提示：</strong>仔細看 50–60 與 70–80 中間的指針刻度，再用較重的減去較輕的！",
+    "inputs": [
+      {
+        "qid": "p18_a",
+        "type": "blank",
+        "label": "Ch11 p.18 (a) Ailing kg",
+        "answer": "55",
+        "x": 43.5,
+        "y": 41.2,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p18_b",
+        "type": "blank",
+        "label": "Ch11 p.18 (b) Roger kg",
+        "answer": "75",
+        "x": 43.9,
+        "y": 45.7,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p18_c1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.18 (c) who is heavier",
+        "answer": "Roger",
+        "x": 19.8,
+        "y": 54.8,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p18_c2",
+        "type": "blank",
+        "label": "Ch11 p.18 (c) how much heavier",
+        "answer": "20",
+        "x": 42.9,
+        "y": 59.3,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "25": {
+    "section": "Practice 3 · (1)(a)(b) Grams",
+    "bookLabel": "Ch11 p.19",
+    "hint": "💡 <strong>提示：</strong>數一數左盤一共有幾塊 1g 砝碼！",
+    "meta": [
+      {
+        "id": "name",
+        "x": 16.7,
+        "y": 9.1,
+        "w": 30.9,
+        "h": 2.4
+      },
+      {
+        "id": "cls",
+        "x": 55.5,
+        "y": 9.2,
+        "w": 12.0,
+        "h": 2.4
+      },
+      {
+        "id": "date",
+        "x": 74.8,
+        "y": 9.2,
+        "w": 16.7,
+        "h": 2.4
+      }
+    ],
+    "inputs": [
+      {
+        "qid": "p19_a",
+        "type": "blank",
+        "label": "Ch11 p.19 (a) marshmallow g",
+        "answer": "4",
+        "x": 22.0,
+        "y": 48.6,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p19_b",
+        "type": "blank",
+        "label": "Ch11 p.19 (b) chocolate bar g",
+        "answer": "9",
+        "x": 66.4,
+        "y": 78.3,
+        "w": 19.1,
+        "h": 3.1
+      }
+    ]
+  },
+  "26": {
+    "section": "Practice 3 · (1)(c)(d) Grams",
+    "bookLabel": "Ch11 p.20",
+    "hint": "💡 <strong>提示：</strong>數一數右盤一共有幾塊 1g 砝碼！",
+    "inputs": [
+      {
+        "qid": "p20_c",
+        "type": "blank",
+        "label": "Ch11 p.20 (c) cracker g",
+        "answer": "7",
+        "x": 56.6,
+        "y": 27.2,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p20_d",
+        "type": "blank",
+        "label": "Ch11 p.20 (d) cookie g",
+        "answer": "16",
+        "x": 55.8,
+        "y": 58.9,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "29": {
+    "section": "Practice 3 · (4)(a)(b) Scales (g)",
+    "bookLabel": "Ch11 p.23",
+    "hint": "💡 <strong>提示：</strong>注意兩個秤的最大刻度不同（400 g 和 500 g），先看清楚指針喔！",
+    "inputs": [
+      {
+        "qid": "p23_a",
+        "type": "blank",
+        "label": "Ch11 p.23 (a) sandwich g",
+        "answer": "100",
+        "x": 54.1,
+        "y": 48.8,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p23_b",
+        "type": "blank",
+        "label": "Ch11 p.23 (b) bowl of eggs g",
+        "answer": "400",
+        "x": 58.0,
+        "y": 85.1,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "30": {
+    "section": "Practice 3 · (4)(c)(d) Scales (g)",
+    "bookLabel": "Ch11 p.24",
+    "hint": "💡 <strong>提示：</strong>每一小格代表 10 g，數一數指針在數字後面第幾格！",
+    "inputs": [
+      {
+        "qid": "p24_c",
+        "type": "blank",
+        "label": "Ch11 p.24 (c) muffins g",
+        "answer": "120",
+        "x": 49.0,
+        "y": 36.4,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p24_d",
+        "type": "blank",
+        "label": "Ch11 p.24 (d) biscuits g",
+        "answer": "250",
+        "x": 60.1,
+        "y": 70.7,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "31": {
+    "section": "Practice 3 · (4)(e)(f) Scales (g)",
+    "bookLabel": "Ch11 p.25",
+    "hint": "💡 <strong>提示：</strong>每一小格代表 10 g，仔細數從 200 和 350 往後數幾格！",
+    "inputs": [
+      {
+        "qid": "p25_e",
+        "type": "blank",
+        "label": "Ch11 p.25 (e) peanuts g",
+        "answer": "220",
+        "x": 61.4,
+        "y": 45.7,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p25_f",
+        "type": "blank",
+        "label": "Ch11 p.25 (f) crackers g",
+        "answer": "370",
+        "x": 61.3,
+        "y": 85.4,
+        "w": 19.1,
+        "h": 3.1
+      }
+    ]
+  },
+  "32": {
+    "section": "Practice 3 · (5) Digital Scales",
+    "bookLabel": "Ch11 p.26",
+    "hint": "💡 <strong>提示：</strong>比較電子秤上的數字，就能排出由輕到重的順序。",
+    "inputs": [
+      {
+        "qid": "p26_a",
+        "type": "blank",
+        "label": "Ch11 p.26 (a) tray of eggs g",
+        "answer": "500",
+        "x": 54.2,
+        "y": 58.0,
+        "w": 23.8,
+        "h": 3.1
+      },
+      {
+        "qid": "p26_b",
+        "type": "blank",
+        "label": "Ch11 p.26 (b) box of biscuits g",
+        "answer": "250",
+        "x": 56.9,
+        "y": 61.6,
+        "w": 23.8,
+        "h": 3.1
+      },
+      {
+        "qid": "p26_c",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.26 (c) lightest",
+        "answer": "bag of chips",
+        "x": 24.0,
+        "y": 65.1,
+        "w": 23.8,
+        "h": 3.1
+      },
+      {
+        "qid": "p26_d",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.26 (d) heaviest",
+        "answer": "tray of eggs",
+        "x": 24.0,
+        "y": 68.8,
+        "w": 23.8,
+        "h": 3.1
+      },
+      {
+        "qid": "p26_e1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.26 (e) 1st lightest",
+        "answer": "bag of chips",
+        "x": 19.2,
+        "y": 76.7,
+        "w": 16.2,
+        "h": 3.1
+      },
+      {
+        "qid": "p26_e2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.26 (e) 2nd",
+        "answer": "box of biscuits",
+        "x": 36.8,
+        "y": 76.7,
+        "w": 16.2,
+        "h": 3.1
+      },
+      {
+        "qid": "p26_e3",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.26 (e) 3rd",
+        "answer": "can of beans",
+        "x": 54.4,
+        "y": 76.7,
+        "w": 16.2,
+        "h": 3.1
+      },
+      {
+        "qid": "p26_e4",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.26 (e) 4th heaviest",
+        "answer": "tray of eggs",
+        "x": 72.0,
+        "y": 76.7,
+        "w": 16.2,
+        "h": 3.1
+      }
+    ]
+  },
+  "33": {
+    "section": "Practice 3 · (6) Vegetables",
+    "bookLabel": "Ch11 p.27",
+    "hint": "💡 <strong>提示：</strong>先讀出每個 1000 g 秤的重量填入方框，再回答下方比較問題！",
+    "inputs": [
+      {
+        "qid": "p27_cel",
+        "type": "box",
+        "label": "Ch11 p.27 celery g",
+        "answer": "200",
+        "x": 25.8,
+        "y": 42.3,
+        "w": 12.2,
+        "h": 3.4
+      },
+      {
+        "qid": "p27_pum",
+        "type": "box",
+        "label": "Ch11 p.27 pumpkin g",
+        "answer": "700",
+        "x": 65.6,
+        "y": 42.3,
+        "w": 12.5,
+        "h": 3.4
+      },
+      {
+        "qid": "p27_car",
+        "type": "box",
+        "label": "Ch11 p.27 carrots g",
+        "answer": "250",
+        "x": 25.5,
+        "y": 73.5,
+        "w": 12.5,
+        "h": 3.4
+      },
+      {
+        "qid": "p27_pep",
+        "type": "box",
+        "label": "Ch11 p.27 peppers g",
+        "answer": "150",
+        "x": 65.7,
+        "y": 73.5,
+        "w": 12.4,
+        "h": 3.4
+      },
+      {
+        "qid": "p27_a",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.27 (a) heaviest",
+        "answer": "pumpkin",
+        "x": 27.0,
+        "y": 77.7,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p27_b",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.27 (b) lightest",
+        "answer": "peppers",
+        "x": 27.0,
+        "y": 82.3,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p27_c",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.27 (c) between peppers & carrots",
+        "answer": "celery",
+        "x": 27.0,
+        "y": 86.8,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "34": {
+    "section": "Practice 3 · (7) Compare Boxes",
+    "bookLabel": "Ch11 p.28",
+    "hint": "💡 <strong>提示：</strong>比較四個箱子的克數（g），注意題目問的是由輕到重還是 heavier/lighter。",
+    "inputs": [
+      {
+        "qid": "p28_a",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.28 (a) heaviest box",
+        "answer": "C",
+        "x": 50.0,
+        "y": 42.3,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p28_b",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.28 (b) lightest box",
+        "answer": "A",
+        "x": 48.6,
+        "y": 46.8,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p28_c",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.28 (c) B vs D",
+        "answer": "lighter",
+        "x": 29.1,
+        "y": 57.2,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p28_d",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.28 (d) D vs A",
+        "answer": "heavier",
+        "x": 29.4,
+        "y": 61.8,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p28_e1",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.28 (e) 1st lightest",
+        "answer": "Box A",
+        "x": 19.9,
+        "y": 76.7,
+        "w": 16.2,
+        "h": 3.1
+      },
+      {
+        "qid": "p28_e2",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.28 (e) 2nd",
+        "answer": "Box B",
+        "x": 37.5,
+        "y": 76.7,
+        "w": 16.7,
+        "h": 3.1
+      },
+      {
+        "qid": "p28_e3",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.28 (e) 3rd",
+        "answer": "Box D",
+        "x": 55.0,
+        "y": 76.7,
+        "w": 16.7,
+        "h": 3.1
+      },
+      {
+        "qid": "p28_e4",
+        "type": "blank",
+        "textAnswer": true,
+        "label": "Ch11 p.28 (e) 4th heaviest",
+        "answer": "Box C",
+        "x": 72.6,
+        "y": 76.7,
+        "w": 16.2,
+        "h": 3.1
+      }
+    ]
+  },
+  "71": {
+    "section": "Review 4 · (1) Match Masses",
+    "bookLabel": "Review 4 p.65",
+    "hint": "💡 <strong>提示：</strong>想一想現實生活中，小孩、一袋糖、一輛汽車哪個單位和數字最合理？直接點選右邊卡片就會自動連線！",
+    "meta": [
+      {
+        "id": "name",
+        "x": 13.3,
+        "y": 9.3,
+        "w": 30.9,
+        "h": 2.4
+      },
+      {
+        "id": "cls",
+        "x": 52.0,
+        "y": 9.3,
+        "w": 11.9,
+        "h": 2.4
+      },
+      {
+        "id": "date",
+        "x": 71.4,
+        "y": 9.2,
+        "w": 16.7,
+        "h": 2.4
+      }
+    ],
+    "choices": [
+      {
+        "qid": "r4_1a",
+        "label": "Review 4 p.65 (a) A boy",
+        "answer": "35 kg",
+        "fromX": 54.4,
+        "fromY": 36.2,
+        "options": [
+          {
+            "value": "2 kg",
+            "x": 73.6,
+            "y": 28.9,
+            "w": 14.6,
+            "h": 3.9,
+            "toX": 70.5,
+            "toY": 30.8
+          },
+          {
+            "value": "35 kg",
+            "x": 73.6,
+            "y": 34.4,
+            "w": 14.6,
+            "h": 3.9,
+            "toX": 70.5,
+            "toY": 36.3
+          },
+          {
+            "value": "300 g",
+            "x": 73.6,
+            "y": 39.8,
+            "w": 14.6,
+            "h": 3.9,
+            "toX": 70.5,
+            "toY": 41.7
+          }
+        ]
+      },
+      {
+        "qid": "r4_1b",
+        "label": "Review 4 p.65 (b) A bag of sugar",
+        "answer": "1 kg",
+        "fromX": 54.4,
+        "fromY": 59.1,
+        "options": [
+          {
+            "value": "3 g",
+            "x": 73.6,
+            "y": 51.8,
+            "w": 14.6,
+            "h": 3.9,
+            "toX": 70.5,
+            "toY": 53.7
+          },
+          {
+            "value": "1 kg",
+            "x": 73.6,
+            "y": 57.3,
+            "w": 14.6,
+            "h": 3.9,
+            "toX": 70.5,
+            "toY": 59.2
+          },
+          {
+            "value": "100 kg",
+            "x": 73.6,
+            "y": 62.7,
+            "w": 14.6,
+            "h": 3.9,
+            "toX": 70.5,
+            "toY": 64.6
+          }
+        ]
+      },
+      {
+        "qid": "r4_1c",
+        "label": "Review 4 p.65 (c) A car",
+        "answer": "990 kg",
+        "fromX": 54.4,
+        "fromY": 82.0,
+        "options": [
+          {
+            "value": "250 g",
+            "x": 73.6,
+            "y": 74.7,
+            "w": 14.6,
+            "h": 3.9,
+            "toX": 70.5,
+            "toY": 76.6
+          },
+          {
+            "value": "3 kg",
+            "x": 73.6,
+            "y": 80.2,
+            "w": 14.6,
+            "h": 3.9,
+            "toX": 70.5,
+            "toY": 82.1
+          },
+          {
+            "value": "990 kg",
+            "x": 73.6,
+            "y": 85.7,
+            "w": 14.6,
+            "h": 3.9,
+            "toX": 70.5,
+            "toY": 87.6
+          }
+        ]
+      }
+    ]
+  },
+  "35": {
+    "section": "Practice 4 · (1)-(2) Add Masses",
+    "bookLabel": "Ch11 p.29",
+    "hint": "💡 <strong>提示：</strong>(1) 把兩個榴槤賣家的重量相加。(2) Sally 比 Farmi 重 5 kg，用加法計算！",
+    "meta": [
+      {
+        "id": "name",
+        "x": 16.6,
+        "y": 9.2,
+        "w": 31.0,
+        "h": 2.4
+      },
+      {
+        "id": "cls",
+        "x": 55.4,
+        "y": 9.1,
+        "w": 11.9,
+        "h": 2.4
+      },
+      {
+        "id": "date",
+        "x": 74.8,
+        "y": 9.2,
+        "w": 16.6,
+        "h": 2.4
+      }
+    ],
+    "inputs": [
+      {
+        "qid": "p29_1",
+        "type": "blank",
+        "label": "Ch11 p.29 (1) total durians kg",
+        "answer": "102",
+        "x": 52.9,
+        "y": 54.1,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p29_2",
+        "type": "blank",
+        "label": "Ch11 p.29 (2) Sally kg",
+        "answer": "37",
+        "x": 34.2,
+        "y": 89.3,
+        "w": 18.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "36": {
+    "section": "Practice 4 · (3)-(4) Sub Masses",
+    "bookLabel": "Ch11 p.30",
+    "hint": "💡 <strong>提示：</strong>(3) 用需要的麵粉減去已經有的。(4) 用原本的牛肉減去賣掉的！",
+    "inputs": [
+      {
+        "qid": "p30_3",
+        "type": "blank",
+        "label": "Ch11 p.30 (3) flour needed g",
+        "answer": "257",
+        "x": 27.1,
+        "y": 40.7,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p30_4",
+        "type": "blank",
+        "label": "Ch11 p.30 (4) beef left kg",
+        "answer": "34",
+        "x": 15.7,
+        "y": 80.1,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "37": {
+    "section": "Practice 4 · (5)-(6) Two-Step",
+    "bookLabel": "Ch11 p.31",
+    "hint": "💡 <strong>提示：</strong>(5) 先算 Jinrong 的重量，再把兩人加起來。(6) 依序減掉午餐和晚餐用掉的洋蔥！",
+    "inputs": [
+      {
+        "qid": "p31_5",
+        "type": "blank",
+        "label": "Ch11 p.31 (5) total mass kg",
+        "answer": "56",
+        "x": 38.1,
+        "y": 43.4,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p31_6",
+        "type": "blank",
+        "label": "Ch11 p.31 (6) onions left g",
+        "answer": "170",
+        "x": 30.7,
+        "y": 89.6,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "38": {
+    "section": "Practice 4 · (7)-(8) Two-Step",
+    "bookLabel": "Ch11 p.32",
+    "hint": "💡 <strong>提示：</strong>(7) 先算星期二賣多少，再把兩天加起來。(8) 用原本的糖減掉做餅乾與蛋糕用掉的！",
+    "inputs": [
+      {
+        "qid": "p32_7",
+        "type": "blank",
+        "label": "Ch11 p.32 (7) rice sold kg",
+        "answer": "108",
+        "x": 24.9,
+        "y": 41.1,
+        "w": 18.8,
+        "h": 3.1
+      },
+      {
+        "qid": "p32_8",
+        "type": "blank",
+        "label": "Ch11 p.32 (8) sugar left g",
+        "answer": "125",
+        "x": 24.3,
+        "y": 82.4,
+        "w": 18.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "39": {
+    "section": "Practice 5 · (1)-(2) Mul/Div",
+    "bookLabel": "Ch11 p.33",
+    "hint": "💡 <strong>提示：</strong>(1) 總重平分成 5 袋，用除法。(2) 6 個蛋糕每個 3 kg，用乘法！",
+    "meta": [
+      {
+        "id": "name",
+        "x": 16.8,
+        "y": 9.1,
+        "w": 31.0,
+        "h": 2.4
+      },
+      {
+        "id": "cls",
+        "x": 55.5,
+        "y": 9.1,
+        "w": 11.9,
+        "h": 2.4
+      },
+      {
+        "id": "date",
+        "x": 75.0,
+        "y": 9.1,
+        "w": 16.7,
+        "h": 2.4
+      }
+    ],
+    "inputs": [
+      {
+        "qid": "p33_1",
+        "type": "blank",
+        "label": "Ch11 p.33 (1) each bag corn kg",
+        "answer": "6",
+        "x": 54.0,
+        "y": 51.5,
+        "w": 18.9,
+        "h": 3.1
+      },
+      {
+        "qid": "p33_2",
+        "type": "blank",
+        "label": "Ch11 p.33 (2) 6 cakes kg",
+        "answer": "18",
+        "x": 63.3,
+        "y": 87.2,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "40": {
+    "section": "Practice 5 · (3)-(4) Multiply",
+    "bookLabel": "Ch11 p.34",
+    "hint": "💡 <strong>提示：</strong>每顆/每袋重量都相同，用乘法算出總重量！",
+    "inputs": [
+      {
+        "qid": "p34_3",
+        "type": "blank",
+        "label": "Ch11 p.34 (3) 7 grapes g",
+        "answer": "70",
+        "x": 53.8,
+        "y": 37.4,
+        "w": 18.9,
+        "h": 3.1
+      },
+      {
+        "qid": "p34_4",
+        "type": "blank",
+        "label": "Ch11 p.34 (4) 8 bags flour kg",
+        "answer": "16",
+        "x": 65.8,
+        "y": 76.6,
+        "w": 19.1,
+        "h": 3.1
+      }
+    ]
+  },
+  "41": {
+    "section": "Practice 5 · (5)-(6) Divide",
+    "bookLabel": "Ch11 p.35",
+    "hint": "💡 <strong>提示：</strong>(5) 平分成 3 包用除法。(6) 用總重除以每顆櫻桃的重量！",
+    "inputs": [
+      {
+        "qid": "p35_5",
+        "type": "blank",
+        "label": "Ch11 p.35 (5) each packet salt kg",
+        "answer": "2",
+        "x": 55.9,
+        "y": 48.9,
+        "w": 19.0,
+        "h": 3.1
+      },
+      {
+        "qid": "p35_6",
+        "type": "blank",
+        "label": "Ch11 p.35 (6) cherries",
+        "answer": "9",
+        "x": 28.8,
+        "y": 89.0,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ]
+  },
+  "42": {
+    "section": "Practice 5 · (7)-(8) Mul/Div",
+    "bookLabel": "Ch11 p.36",
+    "hint": "💡 <strong>提示：</strong>(7) 4 隻火雞每隻 8 kg 用乘法。(8) 用總重除以每隻鴨子的重量！",
+    "inputs": [
+      {
+        "qid": "p36_7",
+        "type": "blank",
+        "label": "Ch11 p.36 (7) 4 turkeys kg",
+        "answer": "32",
+        "x": 52.7,
+        "y": 41.0,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p36_8",
+        "type": "blank",
+        "label": "Ch11 p.36 (8) ducks",
+        "answer": "9",
+        "x": 26.9,
+        "y": 80.3,
+        "w": 19.1,
+        "h": 3.1
+      }
+    ]
+  },
+  "45": {
+    "section": "Thinking Cap · Challenging",
+    "bookLabel": "Ch11 p.39",
+    "hint": "💡 <strong>提示：</strong>(1) 比較 Picture A 與 Picture B 指針轉動的幅度是幾倍。(2) 兩邊扣掉一樣的西瓜。(3) 兩邊扣掉一樣的 A！",
+    "meta": [
+      {
+        "id": "name",
+        "x": 16.8,
+        "y": 9.0,
+        "w": 31.0,
+        "h": 2.4
+      },
+      {
+        "id": "cls",
+        "x": 55.6,
+        "y": 9.0,
+        "w": 11.9,
+        "h": 2.4
+      },
+      {
+        "id": "date",
+        "x": 75.0,
+        "y": 9.0,
+        "w": 16.7,
+        "h": 2.4
+      }
+    ],
+    "inputs": [
+      {
+        "qid": "p39_1",
+        "type": "blank",
+        "label": "Ch11 p.39 (1) 100g weights",
+        "answer": "7",
+        "x": 17.5,
+        "y": 56.0,
+        "w": 14.2,
+        "h": 3.1
+      },
+      {
+        "qid": "p39_2",
+        "type": "blank",
+        "label": "Ch11 p.39 (2) honeydew g",
+        "answer": "45",
+        "x": 66.6,
+        "y": 74.4,
+        "w": 14.3,
+        "h": 3.1
+      },
+      {
+        "qid": "p39_3",
+        "type": "blank",
+        "label": "Ch11 p.39 (3) Box B g",
+        "answer": "7",
+        "x": 48.5,
+        "y": 90.0,
+        "w": 14.2,
+        "h": 3.1
+      }
+    ]
+  },
+  "46": {
+    "section": "Thinking Cap · Problem Solving",
+    "bookLabel": "Ch11 p.40",
+    "hint": "💡 <strong>提示：</strong>先讀出兩個 1000 g 秤的重量填入 (a)(b)，再用 (a) 減 (b) 算出 1 把香蕉！",
+    "meta": [
+      {
+        "id": "name",
+        "x": 14.5,
+        "y": 3.8,
+        "w": 31.0,
+        "h": 2.2
+      },
+      {
+        "id": "cls",
+        "x": 54.0,
+        "y": 3.8,
+        "w": 11.5,
+        "h": 2.2
+      },
+      {
+        "id": "date",
+        "x": 73.5,
+        "y": 3.8,
+        "w": 17.0,
+        "h": 2.2
+      }
+    ],
+    "inputs": [
+      {
+        "qid": "p40_a",
+        "type": "blank",
+        "label": "Ch11 p.40 (a) box + 2 bunches g",
+        "answer": "500",
+        "x": 14.5,
+        "y": 53.0,
+        "w": 19.1,
+        "h": 3.1
+      },
+      {
+        "qid": "p40_b",
+        "type": "blank",
+        "label": "Ch11 p.40 (b) box + 1 bunch g",
+        "answer": "300",
+        "x": 14.6,
+        "y": 60.6,
+        "w": 19.0,
+        "h": 3.1
+      }
+    ],
+    "cards": [
+      {
+        "qid": "p40_c",
+        "label": "Ch11 p.40 (c) 1 bunch of bananas",
+        "prefix": "(c) 1 bunch =",
+        "suffix": "g",
+        "answer": "200",
+        "x": 14.5,
+        "y": 69.5
+      },
+      {
+        "qid": "p40_d",
+        "label": "Ch11 p.40 (d) mass of box",
+        "prefix": "(d) Box =",
+        "suffix": "g",
+        "answer": "100",
+        "x": 14.5,
+        "y": 79.2
+      }
+    ]
+  },
+  "61": {
+    "section": "Practice 4 · (1)-(2) Word Problems",
+    "bookLabel": "Ch12 p.55",
+    "hint": "💡 <strong>提示：</strong>(1) 先把 $1 換成 100¢，再用減法算找零。(2) 用原有的錢減去西瓜的價錢！",
+    "meta": [
+      {
+        "id": "name",
+        "x": 17.0,
+        "y": 10.6,
+        "w": 31.0,
+        "h": 2.3
+      },
+      {
+        "id": "cls",
+        "x": 55.5,
+        "y": 10.6,
+        "w": 11.9,
+        "h": 2.3
+      },
+      {
+        "id": "date",
+        "x": 75.0,
+        "y": 10.6,
+        "w": 16.7,
+        "h": 2.3
+      }
+    ],
+    "cards": [
+      {
+        "qid": "p55_1",
+        "label": "Ch12 p.55 (1) change (¢)",
+        "prefix": "(1) Change =",
+        "suffix": "¢",
+        "answer": "25",
+        "x": 16,
+        "y": 46
+      },
+      {
+        "qid": "p55_2",
+        "label": "Ch12 p.55 (2) money left ($)",
+        "prefix": "(2) Left = $",
+        "suffix": "",
+        "answer": "14",
+        "x": 16,
+        "y": 82
+      }
+    ]
+  },
+  "62": {
+    "section": "Practice 4 · (3)-(4) Word Problems",
+    "bookLabel": "Ch12 p.56",
+    "hint": "💡 <strong>提示：</strong>(3) 先減給媽媽的錢，再加上爸爸給的錢。(4) 把原本的存款加上一月和二月存的錢！",
+    "cards": [
+      {
+        "qid": "p56_3",
+        "label": "Ch12 p.56 (3) Cuifen now ($)",
+        "prefix": "(3) Now = $",
+        "suffix": "",
+        "answer": "780",
+        "x": 15,
+        "y": 38
+      },
+      {
+        "qid": "p56_4",
+        "label": "Ch12 p.56 (4) Ben savings ($)",
+        "prefix": "(4) Savings = $",
+        "suffix": "",
+        "answer": "810",
+        "x": 15,
+        "y": 76
+      }
+    ]
+  },
+  "63": {
+    "section": "Practice 4 · (5)-(6) Word Problems",
+    "bookLabel": "Ch12 p.57",
+    "hint": "💡 <strong>提示：</strong>(5) 先算洋裝價錢（$50 + $12），再加上外套的價錢。(6) 先算 Mrs Bala 有多少，再用 Mr Woods 的錢減掉 Mrs Bala！",
+    "cards": [
+      {
+        "qid": "p57_5",
+        "label": "Ch12 p.57 (5) paid altogether ($)",
+        "prefix": "(5) Total = $",
+        "suffix": "",
+        "answer": "112",
+        "x": 15,
+        "y": 36
+      },
+      {
+        "qid": "p57_6",
+        "label": "Ch12 p.57 (6) Mr Woods more ($)",
+        "prefix": "(6) More = $",
+        "suffix": "",
+        "answer": "88",
+        "x": 15,
+        "y": 74
+      }
+    ]
+  },
+  "64": {
+    "section": "Practice 4 · (7)-(8) Word Problems",
+    "bookLabel": "Ch12 p.58",
+    "hint": "💡 <strong>提示：</strong>(7) 星期一到星期五共有 5 天，每天 $2 用乘法。(8) 把 $40 平分成每人 $5，用除法！",
+    "cards": [
+      {
+        "qid": "p58_7",
+        "label": "Ch12 p.58 (7) allowance ($)",
+        "prefix": "(7) Allowance = $",
+        "suffix": "",
+        "answer": "10",
+        "x": 15,
+        "y": 36
+      },
+      {
+        "qid": "p58_8",
+        "label": "Ch12 p.58 (8) grandchildren",
+        "prefix": "(8)",
+        "suffix": "grandchildren",
+        "answer": "8",
+        "x": 15,
+        "y": 74
+      }
+    ]
+  },
+  "65": {
+    "section": "Practice 4 · (9)-(10) Word Problems",
+    "bookLabel": "Ch12 p.59",
+    "hint": "💡 <strong>提示：</strong>(9) 4 瓶辣椒醬每瓶 $4，用乘法。(10) $50 買 5 個一樣價錢的包包，用除法！",
+    "cards": [
+      {
+        "qid": "p59_9",
+        "label": "Ch12 p.59 (9) chilli sauce ($)",
+        "prefix": "(9) Total = $",
+        "suffix": "",
+        "answer": "16",
+        "x": 15,
+        "y": 36
+      },
+      {
+        "qid": "p59_10",
+        "label": "Ch12 p.59 (10) each bag ($)",
+        "prefix": "(10) Each bag = $",
+        "suffix": "",
+        "answer": "10",
+        "x": 15,
+        "y": 75
+      }
+    ]
+  }
+}
