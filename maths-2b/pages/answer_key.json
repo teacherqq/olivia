@@ -1425,5 +1425,1255 @@
         "y": 75
       }
     ]
+  },
+  "47": {
+    "section": "Practice 1 · (1) Counting Money",
+    "bookLabel": "Ch12 p.41",
+    "hint": "💡 <strong>提示：</strong>先把元（$）和角（¢）分別加起來，再寫出總金額（小數點兩位，例如 12.50）！",
+    "meta": [
+      {
+        "id": "name",
+        "x": 17.0,
+        "y": 9.1,
+        "w": 31.0,
+        "h": 2.4
+      },
+      {
+        "id": "cls",
+        "x": 55.8,
+        "y": 9.1,
+        "w": 11.9,
+        "h": 2.4
+      },
+      {
+        "id": "date",
+        "x": 75.2,
+        "y": 9.1,
+        "w": 16.6,
+        "h": 2.4
+      }
+    ],
+    "inputs": [
+      {
+        "qid": "c12_p41_a",
+        "type": "blank",
+        "label": "Ch12 p.41 (a) cents",
+        "answer": "55",
+        "x": 34.4,
+        "y": 46.9,
+        "w": 11.8,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p41_b",
+        "type": "blank",
+        "label": "Ch12 p.41 (b) dollars",
+        "answer": "162",
+        "x": 35.4,
+        "y": 63.7,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p41_c",
+        "type": "blank",
+        "label": "Ch12 p.41 (c) dollars",
+        "answer": "53.75",
+        "x": 35.5,
+        "y": 81.2,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      }
+    ]
+  },
+  "48": {
+    "section": "Practice 1 · (2)-(3) Dollars & Cents",
+    "bookLabel": "Ch12 p.42",
+    "hint": "💡 <strong>提示：</strong>小數點左邊是 dollars，小數點右邊是 cents！例如 $35 或 $35.00。",
+    "inputs": [
+      {
+        "qid": "c12_p42_2ad",
+        "type": "blank",
+        "label": "p.42 (2)(a) dollars",
+        "answer": "20",
+        "x": 47.9,
+        "y": 10.8,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p42_2ac",
+        "type": "blank",
+        "label": "p.42 (2)(a) cents",
+        "answer": "0",
+        "x": 68.8,
+        "y": 10.8,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p42_2bd",
+        "type": "blank",
+        "label": "p.42 (2)(b) dollars",
+        "answer": "0",
+        "x": 48.0,
+        "y": 14.8,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p42_2bc",
+        "type": "blank",
+        "label": "p.42 (2)(b) cents",
+        "answer": "3",
+        "x": 68.8,
+        "y": 14.8,
+        "w": 12.0,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p42_2cd",
+        "type": "blank",
+        "label": "p.42 (2)(c) dollars",
+        "answer": "0",
+        "x": 47.9,
+        "y": 18.8,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p42_2cc",
+        "type": "blank",
+        "label": "p.42 (2)(c) cents",
+        "answer": "25",
+        "x": 68.8,
+        "y": 18.8,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p42_2dd",
+        "type": "blank",
+        "label": "p.42 (2)(d) dollars",
+        "answer": "40",
+        "x": 48.0,
+        "y": 22.7,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p42_2dc",
+        "type": "blank",
+        "label": "p.42 (2)(d) cents",
+        "answer": "20",
+        "x": 68.8,
+        "y": 22.7,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p42_2ed",
+        "type": "blank",
+        "label": "p.42 (2)(e) dollars",
+        "answer": "127",
+        "x": 48.0,
+        "y": 26.7,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p42_2ec",
+        "type": "blank",
+        "label": "p.42 (2)(e) cents",
+        "answer": "15",
+        "x": 68.8,
+        "y": 26.7,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p42_3a1",
+        "type": "blank",
+        "label": "p.42 (3)(a) way 1",
+        "answer": "$35",
+        "x": 62.1,
+        "y": 62.2,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p42_3a2",
+        "type": "blank",
+        "label": "p.42 (3)(a) way 2",
+        "answer": "$35.00",
+        "x": 77.7,
+        "y": 62.2,
+        "w": 12.0,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p42_3b1",
+        "type": "blank",
+        "label": "p.42 (3)(b) way 1",
+        "answer": "$172",
+        "x": 62.2,
+        "y": 83.5,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p42_3b2",
+        "type": "blank",
+        "label": "p.42 (3)(b) way 2",
+        "answer": "$172.00",
+        "x": 77.8,
+        "y": 83.5,
+        "w": 12.0,
+        "h": 3.1,
+        "textAnswer": true
+      }
+    ]
+  },
+  "49": {
+    "section": "Practice 1 · (4) Two Ways",
+    "bookLabel": "Ch12 p.43",
+    "hint": "💡 <strong>提示：</strong>先數總共有多少¢或多少$，再寫成另一種表示方式（例如 0.95 或 5.00）！",
+    "inputs": [
+      {
+        "qid": "c12_p43_a1",
+        "type": "blank",
+        "label": "p.43 (a) ¢",
+        "answer": "95",
+        "x": 58.5,
+        "y": 43.7,
+        "w": 11.8,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p43_a2",
+        "type": "blank",
+        "label": "p.43 (a) $",
+        "answer": "0.95",
+        "x": 76.5,
+        "y": 43.7,
+        "w": 12.0,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p43_b1",
+        "type": "blank",
+        "label": "p.43 (b) $",
+        "answer": "5",
+        "x": 59.8,
+        "y": 61.2,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p43_b2",
+        "type": "blank",
+        "label": "p.43 (b) $ two decimals",
+        "answer": "5.00",
+        "x": 76.6,
+        "y": 61.2,
+        "w": 12.0,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p43_c1",
+        "type": "blank",
+        "label": "p.43 (c) $",
+        "answer": "2",
+        "x": 59.9,
+        "y": 78.7,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p43_c2",
+        "type": "blank",
+        "label": "p.43 (c) $ two decimals",
+        "answer": "2.00",
+        "x": 76.7,
+        "y": 78.7,
+        "w": 12.0,
+        "h": 3.1,
+        "textAnswer": true
+      }
+    ]
+  },
+  "50": {
+    "section": "Practice 1 · (5) How Much Money",
+    "bookLabel": "Ch12 p.44",
+    "hint": "💡 <strong>提示：</strong>分別數出鈔票／一元硬幣（dollars）和角幣（cents），最後寫出合起來的金額（小數點兩位）！",
+    "inputs": [
+      {
+        "qid": "c12_p44_ad",
+        "type": "blank",
+        "label": "p.44 Mrs Lim dollars",
+        "answer": "30",
+        "x": 69.3,
+        "y": 30.3,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p44_ac",
+        "type": "blank",
+        "label": "p.44 Mrs Lim cents",
+        "answer": "50",
+        "x": 60.1,
+        "y": 34.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p44_at",
+        "type": "blank",
+        "label": "p.44 Mrs Lim total",
+        "answer": "30.50",
+        "x": 66.0,
+        "y": 38.9,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p44_bd",
+        "type": "blank",
+        "label": "p.44 Sheila dollars",
+        "answer": "53",
+        "x": 67.2,
+        "y": 47.9,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p44_bc",
+        "type": "blank",
+        "label": "p.44 Sheila cents",
+        "answer": "0",
+        "x": 60.1,
+        "y": 52.2,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p44_bt",
+        "type": "blank",
+        "label": "p.44 Sheila total",
+        "answer": "53.00",
+        "x": 66.0,
+        "y": 56.6,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p44_cd",
+        "type": "blank",
+        "label": "p.44 Paul dollars",
+        "answer": "0",
+        "x": 65.4,
+        "y": 65.4,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p44_cc",
+        "type": "blank",
+        "label": "p.44 Paul cents",
+        "answer": "75",
+        "x": 60.1,
+        "y": 69.7,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p44_ct",
+        "type": "blank",
+        "label": "p.44 Paul total",
+        "answer": "0.75",
+        "x": 65.0,
+        "y": 74.0,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      }
+    ]
+  },
+  "55": {
+    "section": "Practice 2 · (1) Changing Units",
+    "bookLabel": "Ch12 p.49",
+    "hint": "💡 <strong>提示：</strong>$1 = 100¢！先把錢換成「元（小數點兩位）」，再去掉小數點換成「角（¢）」。",
+    "inputs": [
+      {
+        "qid": "c12_p49_a1",
+        "type": "blank",
+        "label": "p.49 (a) $",
+        "answer": "7.15",
+        "x": 60.2,
+        "y": 49.1,
+        "w": 10.8,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p49_a2",
+        "type": "blank",
+        "label": "p.49 (a) ¢",
+        "answer": "715",
+        "x": 77.2,
+        "y": 49.2,
+        "w": 9.3,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p49_b1",
+        "type": "blank",
+        "label": "p.49 (b) $",
+        "answer": "5.05",
+        "x": 58.8,
+        "y": 67.6,
+        "w": 11.1,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p49_b2",
+        "type": "blank",
+        "label": "p.49 (b) ¢",
+        "answer": "505",
+        "x": 75.3,
+        "y": 67.7,
+        "w": 10.9,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p49_c1",
+        "type": "blank",
+        "label": "p.49 (c) $",
+        "answer": "6.30",
+        "x": 58.6,
+        "y": 86.2,
+        "w": 11.5,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p49_c2",
+        "type": "blank",
+        "label": "p.49 (c) ¢",
+        "answer": "630",
+        "x": 74.2,
+        "y": 86.3,
+        "w": 11.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "56": {
+    "section": "Practice 2 · (2)-(3) Convert",
+    "bookLabel": "Ch12 p.50",
+    "hint": "💡 <strong>提示：</strong>(2) ¢ 轉 $：往左移兩位加小數點（例 20¢ = 0.20）。(3) $ 轉 ¢：乘以 100（例 $4.80 = 480¢）。",
+    "inputs": [
+      {
+        "qid": "c12_p50_2b",
+        "type": "blank",
+        "label": "p.50 (2)(b) $",
+        "answer": "1.20",
+        "x": 70.4,
+        "y": 15.0,
+        "w": 14.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p50_2c",
+        "type": "blank",
+        "label": "p.50 (2)(c) $",
+        "answer": "5.43",
+        "x": 34.6,
+        "y": 19.4,
+        "w": 14.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p50_2d",
+        "type": "blank",
+        "label": "p.50 (2)(d) $",
+        "answer": "1.06",
+        "x": 70.4,
+        "y": 19.5,
+        "w": 14.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p50_2e",
+        "type": "blank",
+        "label": "p.50 (2)(e) $",
+        "answer": "3.50",
+        "x": 34.6,
+        "y": 23.9,
+        "w": 14.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p50_2f",
+        "type": "blank",
+        "label": "p.50 (2)(f) $",
+        "answer": "0.83",
+        "x": 70.4,
+        "y": 24.1,
+        "w": 14.2,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p50_2g",
+        "type": "blank",
+        "label": "p.50 (2)(g) $",
+        "answer": "0.17",
+        "x": 34.6,
+        "y": 28.5,
+        "w": 14.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p50_2h",
+        "type": "blank",
+        "label": "p.50 (2)(h) $",
+        "answer": "0.02",
+        "x": 70.4,
+        "y": 28.6,
+        "w": 14.2,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p50_3b",
+        "type": "blank",
+        "label": "p.50 (3)(b) ¢",
+        "answer": "351",
+        "x": 68.7,
+        "y": 45.4,
+        "w": 14.3,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p50_3c",
+        "type": "blank",
+        "label": "p.50 (3)(c) ¢",
+        "answer": "695",
+        "x": 32.8,
+        "y": 49.8,
+        "w": 14.2,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p50_3d",
+        "type": "blank",
+        "label": "p.50 (3)(d) ¢",
+        "answer": "105",
+        "x": 68.7,
+        "y": 49.9,
+        "w": 14.2,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p50_3e",
+        "type": "blank",
+        "label": "p.50 (3)(e) ¢",
+        "answer": "44",
+        "x": 32.8,
+        "y": 54.3,
+        "w": 14.2,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p50_3f",
+        "type": "blank",
+        "label": "p.50 (3)(f) ¢",
+        "answer": "69",
+        "x": 68.6,
+        "y": 54.5,
+        "w": 14.2,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p50_3g",
+        "type": "blank",
+        "label": "p.50 (3)(g) ¢",
+        "answer": "800",
+        "x": 32.8,
+        "y": 58.8,
+        "w": 14.3,
+        "h": 3.1
+      },
+      {
+        "qid": "c12_p50_3h",
+        "type": "blank",
+        "label": "p.50 (3)(h) ¢",
+        "answer": "1000",
+        "x": 68.6,
+        "y": 59.0,
+        "w": 14.2,
+        "h": 3.1
+      }
+    ]
+  },
+  "57": {
+    "section": "Practice 3 · (1)(a)(b) Compare",
+    "bookLabel": "Ch12 p.51",
+    "hint": "💡 <strong>提示：</strong>先比較 dollars，一樣大時再比較 cents！（金額填小數點兩位）",
+    "meta": [
+      {
+        "id": "name",
+        "x": 17.4,
+        "y": 9.3,
+        "w": 31.1,
+        "h": 2.4
+      },
+      {
+        "id": "cls",
+        "x": 56.3,
+        "y": 9.2,
+        "w": 12.0,
+        "h": 2.4
+      },
+      {
+        "id": "date",
+        "x": 75.7,
+        "y": 9.3,
+        "w": 16.6,
+        "h": 2.4
+      }
+    ],
+    "inputs": [
+      {
+        "qid": "c12_p51_a1",
+        "type": "blank",
+        "label": "p.51 (a) more than 1",
+        "answer": "15.00",
+        "x": 24.2,
+        "y": 51.5,
+        "w": 14.2,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p51_a2",
+        "type": "blank",
+        "label": "p.51 (a) more than 2",
+        "answer": "14.20",
+        "x": 55.2,
+        "y": 51.6,
+        "w": 14.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p51_a3",
+        "type": "blank",
+        "label": "p.51 (a) less than 1",
+        "answer": "14.20",
+        "x": 24.2,
+        "y": 55.2,
+        "w": 14.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p51_a4",
+        "type": "blank",
+        "label": "p.51 (a) less than 2",
+        "answer": "15.00",
+        "x": 53.7,
+        "y": 55.1,
+        "w": 14.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p51_a5",
+        "type": "blank",
+        "label": "p.51 (a) costs more",
+        "answer": "toy car",
+        "x": 51.0,
+        "y": 58.7,
+        "w": 14.2,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p51_b1",
+        "type": "blank",
+        "label": "p.51 (b) more than 1",
+        "answer": "70.95",
+        "x": 24.2,
+        "y": 82.5,
+        "w": 14.4,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p51_b2",
+        "type": "blank",
+        "label": "p.51 (b) more than 2",
+        "answer": "70.80",
+        "x": 55.4,
+        "y": 82.5,
+        "w": 14.4,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p51_b3",
+        "type": "blank",
+        "label": "p.51 (b) less than 1",
+        "answer": "70.80",
+        "x": 24.3,
+        "y": 86.1,
+        "w": 14.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p51_b4",
+        "type": "blank",
+        "label": "p.51 (b) less than 2",
+        "answer": "70.95",
+        "x": 53.8,
+        "y": 86.1,
+        "w": 14.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p51_b5",
+        "type": "blank",
+        "label": "p.51 (b) saved more",
+        "answer": "Jeremy",
+        "x": 44.8,
+        "y": 89.7,
+        "w": 14.3,
+        "h": 3.1,
+        "textAnswer": true
+      }
+    ]
+  },
+  "58": {
+    "section": "Practice 3 · (1)(c)(d) Compare",
+    "bookLabel": "Ch12 p.52",
+    "hint": "💡 <strong>提示：</strong>(c) 三個人 dollars 都是 45，直接比 cents（15, 45, 70）！(d) 比較三個價錢標籤找出最貴與最便宜。",
+    "inputs": [
+      {
+        "qid": "c12_p52_c1",
+        "type": "blank",
+        "label": "p.52 (c) same?",
+        "answer": "no",
+        "x": 74.8,
+        "y": 32.5,
+        "w": 14.1,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p52_c2",
+        "type": "blank",
+        "label": "p.52 (c) greatest",
+        "answer": "45.70",
+        "x": 21.2,
+        "y": 36.1,
+        "w": 14.1,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p52_c3",
+        "type": "blank",
+        "label": "p.52 (c) smallest",
+        "answer": "45.15",
+        "x": 21.2,
+        "y": 39.6,
+        "w": 14.1,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p52_c4",
+        "type": "blank",
+        "label": "p.52 (c) most",
+        "answer": "Chinwee",
+        "x": 63.0,
+        "y": 43.2,
+        "w": 14.1,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p52_c5",
+        "type": "blank",
+        "label": "p.52 (c) least",
+        "answer": "Jackson",
+        "x": 62.7,
+        "y": 46.7,
+        "w": 14.2,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p52_d1",
+        "type": "blank",
+        "label": "p.52 (d) most expensive",
+        "answer": "bicycle",
+        "x": 72.0,
+        "y": 74.8,
+        "w": 14.0,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p52_d2",
+        "type": "blank",
+        "label": "p.52 (d) least expensive",
+        "answer": "pair of shoes",
+        "x": 71.6,
+        "y": 78.3,
+        "w": 14.0,
+        "h": 3.1,
+        "textAnswer": true
+      }
+    ]
+  },
+  "59": {
+    "section": "Practice 3 · (2) Count & Compare",
+    "bookLabel": "Ch12 p.53",
+    "hint": "💡 <strong>提示：</strong>分別把左右兩邊的鈔票與硬幣加起來，填入各組框框（例：50.00 或 10.20）。",
+    "inputs": [
+      {
+        "qid": "c12_p53_aL",
+        "type": "blank",
+        "label": "p.53 (a) left",
+        "answer": "50.00",
+        "x": 49.0,
+        "y": 43.0,
+        "w": 10.0,
+        "h": 3.4,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p53_aR",
+        "type": "blank",
+        "label": "p.53 (a) right",
+        "answer": "51.00",
+        "x": 83.2,
+        "y": 43.0,
+        "w": 10.0,
+        "h": 3.4,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p53_bL",
+        "type": "blank",
+        "label": "p.53 (b) left",
+        "answer": "10.20",
+        "x": 49.0,
+        "y": 60.2,
+        "w": 10.0,
+        "h": 3.4,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p53_bR",
+        "type": "blank",
+        "label": "p.53 (b) right",
+        "answer": "10.15",
+        "x": 83.2,
+        "y": 60.2,
+        "w": 10.0,
+        "h": 3.4,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p53_cL",
+        "type": "blank",
+        "label": "p.53 (c) left",
+        "answer": "7.00",
+        "x": 49.0,
+        "y": 84.8,
+        "w": 10.0,
+        "h": 3.4,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p53_cR",
+        "type": "blank",
+        "label": "p.53 (c) right",
+        "answer": "28.15",
+        "x": 83.2,
+        "y": 84.8,
+        "w": 10.0,
+        "h": 3.4,
+        "textAnswer": true
+      }
+    ]
+  },
+  "60": {
+    "section": "Practice 3 · (5)-(6) Compare",
+    "bookLabel": "Ch12 p.54",
+    "hint": "💡 <strong>提示：</strong>(5) 比較三位顧客的金額。(6) 依價錢填寫商品名稱（注意超過 $10 與低於 $1）。",
+    "inputs": [
+      {
+        "qid": "c12_p54_5a",
+        "type": "blank",
+        "label": "p.54 (5)(a) paid most",
+        "answer": "Customer C",
+        "x": 57.1,
+        "y": 34.8,
+        "w": 19.1,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p54_5b",
+        "type": "blank",
+        "label": "p.54 (5)(b) paid least",
+        "answer": "Customer A",
+        "x": 56.8,
+        "y": 39.3,
+        "w": 19.1,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p54_6a",
+        "type": "blank",
+        "label": "p.54 (6)(a) most expensive",
+        "answer": "toothbrush",
+        "x": 59.0,
+        "y": 69.0,
+        "w": 19.1,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p54_6b",
+        "type": "blank",
+        "label": "p.54 (6)(b) cheapest",
+        "answer": "oranges",
+        "x": 51.8,
+        "y": 73.1,
+        "w": 19.1,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p54_6c",
+        "type": "blank",
+        "label": "p.54 (6)(c) more than $10",
+        "answer": "toothbrush",
+        "x": 65.5,
+        "y": 77.3,
+        "w": 19.1,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "c12_p54_6d",
+        "type": "blank",
+        "label": "p.54 (6)(d) less than $1",
+        "answer": "oranges",
+        "x": 62.4,
+        "y": 81.5,
+        "w": 19.1,
+        "h": 3.1,
+        "textAnswer": true
+      }
+    ]
+  },
+  "72": {
+    "section": "Review 4 · (2)-(3) Scales",
+    "bookLabel": "Review 4 p.66",
+    "hint": "💡 <strong>提示：</strong>(2)(a) 400g 秤在 200 和 300 正中間。(2)(b) 4kg 秤指針指向 3。(3) 把左盤所有砝碼加起來！",
+    "inputs": [
+      {
+        "qid": "r4_p66_2a",
+        "type": "blank",
+        "label": "Review 4 p.66 (2)(a) vegetable g",
+        "answer": "250",
+        "x": 45.2,
+        "y": 29.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "r4_p66_2b",
+        "type": "blank",
+        "label": "Review 4 p.66 (2)(b) books kg",
+        "answer": "3",
+        "x": 39.8,
+        "y": 54.8,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "r4_p66_3",
+        "type": "blank",
+        "label": "Review 4 p.66 (3) aeroplane g",
+        "answer": "17",
+        "x": 59.8,
+        "y": 77.7,
+        "w": 11.8,
+        "h": 3.1
+      }
+    ]
+  },
+  "73": {
+    "section": "Review 4 · (4)-(5) Compare & Balance",
+    "bookLabel": "Review 4 p.67",
+    "hint": "💡 <strong>提示：</strong>(4) 讀出 chicken 與 duck 各自的重量。(5) 先用右邊天平算出 potatoes，再從左邊天平扣掉 potatoes 算出 rice！",
+    "inputs": [
+      {
+        "qid": "r4_p67_4a",
+        "type": "blank",
+        "label": "Review 4 p.67 (4)(a) chicken g",
+        "answer": "550",
+        "x": 44.3,
+        "y": 42.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "r4_p67_4b",
+        "type": "blank",
+        "label": "Review 4 p.67 (4)(b) duck g",
+        "answer": "700",
+        "x": 41.2,
+        "y": 47.1,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "r4_p67_4c",
+        "type": "blank",
+        "label": "Review 4 p.67 (4)(c) lighter",
+        "answer": "chicken",
+        "x": 26.5,
+        "y": 56.2,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "r4_p67_4d1",
+        "type": "blank",
+        "label": "Review 4 p.67 (4)(d) heavier",
+        "answer": "duck",
+        "x": 26.5,
+        "y": 60.7,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "r4_p67_4d2",
+        "type": "blank",
+        "label": "Review 4 p.67 (4)(d) than",
+        "answer": "chicken",
+        "x": 60.4,
+        "y": 60.7,
+        "w": 12.3,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "r4_p67_5",
+        "type": "blank",
+        "label": "Review 4 p.67 (5) rice kg",
+        "answer": "7",
+        "x": 65.4,
+        "y": 88.1,
+        "w": 11.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "74": {
+    "section": "Review 4 · (6)-(8) Mass Problems",
+    "bookLabel": "Review 4 p.68",
+    "hint": "💡 <strong>提示：</strong>(6) 每一小格代表 10g，數數看超過 200 幾格！(7) 9 瓶油每瓶 2kg 用乘法。(8) 把牛奶和盒子重量相加。",
+    "inputs": [
+      {
+        "qid": "r4_p68_6",
+        "type": "blank",
+        "label": "Review 4 p.68 (6) cupcake g",
+        "answer": "230",
+        "x": 46.2,
+        "y": 30.9,
+        "w": 11.8,
+        "h": 3.1
+      },
+      {
+        "qid": "r4_p68_7",
+        "type": "blank",
+        "label": "Review 4 p.68 (7) 9 bottles oil kg",
+        "answer": "18",
+        "x": 54.1,
+        "y": 54.4,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "r4_p68_8",
+        "type": "blank",
+        "label": "Review 4 p.68 (8) milk + box g",
+        "answer": "487",
+        "x": 70.8,
+        "y": 80.2,
+        "w": 11.9,
+        "h": 3.1
+      }
+    ]
+  },
+  "75": {
+    "section": "Review 4 · (9)-(10) Two-Step",
+    "bookLabel": "Review 4 p.69",
+    "hint": "💡 <strong>提示：</strong>(9) 先算 Joey 跑幾公尺（400 + 70），再減去 Sam 跑的 275m。(10) 先算 Hector 的重量（440 − 120），再把兩個加起來！",
+    "inputs": [
+      {
+        "qid": "r4_p69_9",
+        "type": "blank",
+        "label": "Review 4 p.69 (9) Joey farther m",
+        "answer": "195",
+        "x": 29.1,
+        "y": 43.5,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "r4_p69_10",
+        "type": "blank",
+        "label": "Review 4 p.69 (10) total puppets g",
+        "answer": "760",
+        "x": 65.8,
+        "y": 89.3,
+        "w": 11.8,
+        "h": 3.1
+      }
+    ]
+  },
+  "76": {
+    "section": "Review 4 · (11)-(12) Money",
+    "bookLabel": "Review 4 p.70",
+    "hint": "💡 <strong>提示：</strong>(11) 把每組鈔票與硬幣相加填入框內（小數點兩位）。(12) $1 = 100¢，記得小數點位置！",
+    "inputs": [
+      {
+        "qid": "r4_p70_11a",
+        "type": "box",
+        "textAnswer": true,
+        "label": "p.70 (11)(a) $",
+        "answer": "15.45",
+        "x": 20.0,
+        "y": 15.8,
+        "w": 13.2,
+        "h": 3.4
+      },
+      {
+        "qid": "r4_p70_11b",
+        "type": "box",
+        "textAnswer": true,
+        "label": "p.70 (11)(b) $",
+        "answer": "50.95",
+        "x": 20.0,
+        "y": 38.0,
+        "w": 13.2,
+        "h": 3.4
+      },
+      {
+        "qid": "r4_p70_11c",
+        "type": "box",
+        "textAnswer": true,
+        "label": "p.70 (11)(c) $",
+        "answer": "24.80",
+        "x": 20.0,
+        "y": 60.2,
+        "w": 13.2,
+        "h": 3.4
+      },
+      {
+        "qid": "r4_p70_12a",
+        "type": "blank",
+        "label": "p.70 (12)(a) ¢",
+        "answer": "700",
+        "x": 28.5,
+        "y": 72.5,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "r4_p70_12b",
+        "type": "blank",
+        "label": "p.70 (12)(b) $",
+        "answer": "9.10",
+        "x": 65.2,
+        "y": 72.7,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "r4_p70_12c",
+        "type": "blank",
+        "label": "p.70 (12)(c) ¢",
+        "answer": "85",
+        "x": 28.6,
+        "y": 77.0,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "r4_p70_12d",
+        "type": "blank",
+        "label": "p.70 (12)(d) $",
+        "answer": "0.55",
+        "x": 64.2,
+        "y": 77.2,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      },
+      {
+        "qid": "r4_p70_12e",
+        "type": "blank",
+        "label": "p.70 (12)(e) ¢",
+        "answer": "6",
+        "x": 28.6,
+        "y": 81.6,
+        "w": 11.9,
+        "h": 3.1
+      },
+      {
+        "qid": "r4_p70_12f",
+        "type": "blank",
+        "label": "p.70 (12)(f) $",
+        "answer": "0.10",
+        "x": 63.7,
+        "y": 81.7,
+        "w": 11.9,
+        "h": 3.1,
+        "textAnswer": true
+      }
+    ]
   }
 }
