@@ -26496,7 +26496,16 @@ const MAP_VOCAB_DATA = {
         const b = document.createElement("button");
         b.className = "subject-tab" + (state.filter === t.id ? " active" : "");
         b.innerHTML = `<span class="subject-icon">${t.icon}</span><div><div class="subject-title">${t.title}</div><div class="subject-sub">${t.sub}</div></div><span class="subject-count">${t.count}</span>`;
-        b.onclick = () => { state.filter = t.id; state.quiz = null; refreshDeck(); renderAll(); };
+        b.onclick = () => {
+          state.filter = t.id;
+          if (state.filter !== "all" && state.levelFilter !== "all") {
+            const hasMatch = ALL_WORDS.some(w => w.subjectId === state.filter && w.levelId === state.levelFilter);
+            if (!hasMatch) state.levelFilter = "all";
+          }
+          state.quiz = null;
+          refreshDeck();
+          renderAll();
+        };
         wrap.appendChild(b);
       });
     }
@@ -26509,7 +26518,19 @@ const MAP_VOCAB_DATA = {
         const p = document.createElement("button");
         p.className = "level-pill" + (state.levelFilter === lt.id ? " active" : "");
         p.textContent = `${lt.label} (${count})`;
-        p.onclick = () => { state.levelFilter = lt.id; state.quiz = null; refreshDeck(); renderAll(); };
+        p.onclick = () => {
+          state.levelFilter = lt.id;
+          if (state.filter !== "all" && lt.id !== "all") {
+            const hasMatch = ALL_WORDS.some(w => w.subjectId === state.filter && w.levelId === lt.id);
+            if (!hasMatch) {
+              const onlySubj = new Set(ALL_WORDS.filter(w => w.levelId === lt.id).map(w => w.subjectId));
+              state.filter = onlySubj.size === 1 ? [...onlySubj][0] : "all";
+            }
+          }
+          state.quiz = null;
+          refreshDeck();
+          renderAll();
+        };
         bar.appendChild(p);
       });
     }
