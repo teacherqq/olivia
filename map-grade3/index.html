@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>MAP Grade 3 在线互动题库</title>
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body class="font-md">
+  <div id="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-group">
+          <button class="brand" id="btn-home" type="button" aria-label="返回首页">
+            <span class="brand-badge">MAP</span>
+            <strong class="brand-title">Grade 3 在线题库</strong>
+          </button>
+          <div class="header-subj-nav" role="group" aria-label="快速切换科目">
+            <button type="button" class="hdr-subj-btn math" data-quick-subj="math">📐 数学 Math</button>
+            <button type="button" class="hdr-subj-btn language" data-quick-subj="language">✏️ 语言 Language</button>
+            <button type="button" class="hdr-subj-btn reading" data-quick-subj="reading">📖 阅读 Reading</button>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="font-switcher" role="group" aria-label="字体大小">
+            <button type="button" data-font="sm" title="标准字体">A</button>
+            <button type="button" data-font="md" class="active" title="大字体">A+</button>
+            <button type="button" data-font="lg" title="超大字体">A++</button>
+          </div>
+          <button type="button" class="pill-btn" id="btn-sound" title="声音开关">
+            <span id="sound-icon">🔊</span>
+            <span class="hide-xs">音效</span>
+          </button>
+          <button type="button" class="pill-btn wrong-btn" id="btn-wrong-book" title="错题本">
+            <span>📒</span>
+            <span class="hide-xs">错题本</span>
+            <span class="badge-count" id="wrong-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Views -->
+    <main class="container">
+      <!-- HOME VIEW -->
+      <section id="view-home" class="view active">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="hero-pill">✨ NWEA MAP Growth · 3rd Grade</span>
+            <h1>按级别选科目，快乐刷题体验</h1>
+            <p>大字号护眼排版，支持英语朗读、即时解析、模拟考试和错题复习。先选一个级别，再点击 <strong>数学 / 语言运用 / 阅读</strong> 按钮即可开始！</p>
+          </div>
+          <div class="hero-stats" id="hero-stats">
+            <div class="stat-chip">
+              <span class="stat-num" id="stat-total-q">--</span>
+              <span class="stat-label">总题数</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num" id="stat-done-q">0</span>
+              <span class="stat-label">已做题目</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-num" id="stat-stars">0</span>
+              <span class="stat-label">获得星星</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="resume-banner" class="resume-banner" hidden>
+          <div>
+            <strong>⏸ 你有一场未完成的 MAP 自适应模考</strong>
+            <small id="resume-banner-sub"></small>
+          </div>
+          <div class="resume-actions">
+            <button type="button" class="nav-btn primary" id="btn-resume-test">继续上次模考 →</button>
+            <button type="button" class="nav-btn secondary" id="btn-discard-test">放弃</button>
+          </div>
+        </div>
+
+        <section class="adaptive-card" aria-label="自适应 MAP 模拟考试">
+          <div class="adaptive-head">
+            <div>
+              <span class="adaptive-pill">🎯 智能自适应 · 真实 MAP 规则</span>
+              <h2>MAP 模拟适应性测试（混合全级别动态出题）</h2>
+              <p>从中等难度开始，答对自动升难、答错自动降难，锁定答案不可回改，考完生成 <strong>难度曲线 + 分级正确率 + 参考 RIT 区间</strong>。</p>
+            </div>
+            <div class="adaptive-len-toggle" role="group" aria-label="模拟题量">
+              <button type="button" data-alen="full" class="active">完整标准题量</button>
+              <button type="button" data-alen="short">15 题体验版</button>
+            </div>
+          </div>
+          <div class="adaptive-btn-grid">
+            <button type="button" class="adaptive-subj-btn math" data-adaptive-subj="math">
+              <span class="a-emoji">📐</span>
+              <span class="a-info">
+                <strong>Math · 数学模考</strong>
+                <small data-full-label="真实 MAP 标准 · 43 题" data-short-label="自适应体验 · 15 题">真实 MAP 标准 · 43 题</small>
+              </span>
+              <span class="a-go">开始 →</span>
+            </button>
+            <button type="button" class="adaptive-subj-btn language" data-adaptive-subj="language">
+              <span class="a-emoji">✏️</span>
+              <span class="a-info">
+                <strong>Language · 语言模考</strong>
+                <small data-full-label="真实 MAP 标准 · 50 题" data-short-label="自适应体验 · 15 题">真实 MAP 标准 · 50 题</small>
+              </span>
+              <span class="a-go">开始 →</span>
+            </button>
+            <button type="button" class="adaptive-subj-btn reading" data-adaptive-subj="reading">
+              <span class="a-emoji">📖</span>
+              <span class="a-info">
+                <strong>Reading · 阅读模考</strong>
+                <small data-full-label="真实 MAP 标准 · 40 题" data-short-label="自适应体验 · 15 题">真实 MAP 标准 · 40 题</small>
+              </span>
+              <span class="a-go">开始 →</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="levels-stack" id="levels-container">
+          <!-- Populated by JS: Basic, Proficient, Advanced -->
+        </div>
+      </section>
+
+      <!-- TOPIC / QUIZ LIST VIEW -->
+      <section id="view-topics" class="view">
+        <div class="subpage-header">
+          <button type="button" class="back-btn" id="btn-topics-back">← 返回级别首页</button>
+          <div class="subpage-title">
+            <span class="level-tag" id="topics-level-tag">Basic</span>
+            <h2 id="topics-heading">Math · 数学</h2>
+          </div>
+          <div class="mode-toggle" role="group" aria-label="答题模式">
+            <button type="button" data-mode="practice" class="active">即时解析</button>
+            <button type="button" data-mode="exam">模拟考试</button>
+          </div>
+        </div>
+
+        <div class="quick-actions-row">
+          <button type="button" class="cta-random" id="btn-start-random">
+            <span class="cta-emoji">🚀</span>
+            <span class="cta-text">
+              <strong>随机 10 题挑战</strong>
+              <small>像真正 MAP 考试一样，混合当前级别各专题</small>
+            </span>
+          </button>
+          <button type="button" class="cta-secondary" id="btn-start-subject-wrong" hidden>
+            <span class="cta-emoji">🎯</span>
+            <span class="cta-text">
+              <strong>复习本栏错题</strong>
+              <small id="subject-wrong-sub">0 道待巩固</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="topic-filter-bar" id="topic-filter-bar"></div>
+        <div class="quizzes-grid" id="quizzes-grid"></div>
+      </section>
+
+      <!-- QUIZ RUNNER VIEW -->
+      <section id="view-quiz" class="view">
+        <div class="quiz-topbar">
+          <button type="button" class="back-btn" id="btn-quiz-exit">✕ 退出练习</button>
+          <div class="quiz-meta">
+            <span class="quiz-pill" id="quiz-pill">Basic · Math</span>
+            <span class="quiz-counter" id="quiz-counter">1 / 10</span>
+            <span class="quiz-timer" id="quiz-timer">00:00</span>
+          </div>
+          <div class="quiz-tools">
+            <button type="button" class="tool-btn pause-btn" id="btn-pause" hidden title="暂停并保存进度">⏸ 暂停</button>
+            <button type="button" class="tool-btn" id="btn-speak" title="朗读题目">🔊 朗读</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="quiz-progress"></div>
+        </div>
+
+        <div class="q-dots" id="quiz-dots"></div>
+
+        <article class="question-card" id="question-card">
+          <div class="question-card-header">
+            <span class="q-source" id="q-source">Algebraic Concepts · Quiz 1</span>
+            <span class="q-num-badge" id="q-num-badge">第 1 题</span>
+          </div>
+
+          <div class="passage-box" id="q-passage" hidden>
+            <div class="passage-label">📖 阅读短文 · Passage</div>
+            <div class="passage-content" id="q-passage-text"></div>
+          </div>
+
+          <div class="q-stem" id="q-stem"></div>
+
+          <div class="q-diagram-wrap" id="q-diagram-wrap" hidden>
+            <img id="q-diagram-img" alt="题目配图" />
+            <span class="zoom-hint">点击图片放大查看</span>
+          </div>
+
+          <div class="options-list" id="q-options"></div>
+
+          <div class="feedback-box" id="q-feedback" hidden>
+            <div class="feedback-title" id="feedback-title"></div>
+            <div class="feedback-answer" id="feedback-answer"></div>
+            <div class="feedback-expl" id="feedback-expl"></div>
+          </div>
+
+          <div class="quiz-nav">
+            <button type="button" class="nav-btn secondary" id="btn-prev">← 上一题</button>
+            <button type="button" class="nav-btn primary" id="btn-next">下一题 →</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- RESULT VIEW -->
+      <section id="view-result" class="view">
+        <div class="result-card">
+          <div class="result-stars" id="result-stars">⭐⭐⭐</div>
+          <h2 id="result-title">太棒啦！</h2>
+          <p class="result-sub" id="result-sub">你完成了本次练习</p>
+
+          <div class="result-metrics">
+            <div class="metric">
+              <strong id="res-score">0 / 10</strong>
+              <span>答对题数</span>
+            </div>
+            <div class="metric">
+              <strong id="res-acc">0%</strong>
+              <span>正确率</span>
+            </div>
+            <div class="metric">
+              <strong id="res-time">00:00</strong>
+              <span>用时</span>
+            </div>
+            <div class="metric rit-metric" id="res-rit-wrap" hidden>
+              <strong id="res-rit">--</strong>
+              <span>参考 RIT 区间</span>
+            </div>
+          </div>
+
+          <div class="adaptive-report" id="adaptive-report" hidden>
+            <div class="level-breakdown" id="adaptive-breakdown"></div>
+            <div class="curve-wrap">
+              <h4>📈 答题难度变化曲线（真实 MAP 自适应轨迹）</h4>
+              <div id="adaptive-curve"></div>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="nav-btn primary" id="btn-res-retry">再练一次</button>
+            <button type="button" class="nav-btn secondary" id="btn-res-wrong" hidden>只练错题</button>
+            <button type="button" class="nav-btn ghost" id="btn-res-topics">返回专题</button>
+            <button type="button" class="nav-btn ghost" id="btn-res-home">回首页</button>
+          </div>
+        </div>
+
+        <div class="review-section">
+          <h3>题目回顾与解析</h3>
+          <div id="result-review-list" class="review-list"></div>
+        </div>
+      </section>
+
+      <!-- WRONG BOOK VIEW -->
+      <section id="view-wrong" class="view">
+        <div class="subpage-header">
+          <button type="button" class="back-btn" id="btn-wrong-back">← 返回首页</button>
+          <div class="subpage-title">
+            <span class="level-tag">Analytics</span>
+            <h2>📒 错题库与错因分析</h2>
+          </div>
+          <div class="wrong-hdr-actions">
+            <button type="button" class="nav-btn secondary" id="btn-clear-wrong">清空错题</button>
+          </div>
+        </div>
+        <div id="wrong-book-content"></div>
+      </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" hidden>
+      <div class="spinner"></div>
+      <p>正在加载题库...</p>
+    </div>
+
+    <!-- Rapid Guessing Reminder Modal (authentic MAP rule) -->
+    <div id="rapid-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rapid-modal-title">
+        <div class="modal-emoji">🐢</div>
+        <h3 id="rapid-modal-title">慢一点，认真读题哦！</h3>
+        <p id="rapid-modal-desc">刚才这题作答有点快～ 真实的 MAP 考试会提醒大家放慢速度、仔细读题，发挥出最好水平！</p>
+        <div class="modal-actions">
+          <button type="button" class="nav-btn primary" id="btn-rapid-stay">我再仔细看看</button>
+          <button type="button" class="nav-btn secondary" id="btn-rapid-go">我已确认，继续</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Zoom Lightbox -->
+    <div id="lightbox" class="lightbox" hidden>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭放大图">✕</button>
+      <img id="lightbox-img" alt="放大配图" />
+    </div>
+  </div>
+
+  <script src="app.js?v=8"></script>
+</body>
+</html>

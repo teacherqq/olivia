@@ -1,0 +1,47 @@
+{
+  "totalQuestions": 1615,
+  "counts": {
+    "basic": {
+      "math": {
+        "quizzes": 16,
+        "questions": 192
+      },
+      "language": {
+        "quizzes": 19,
+        "questions": 229
+      },
+      "reading": {
+        "quizzes": 12,
+        "questions": 127
+      }
+    },
+    "proficient": {
+      "math": {
+        "quizzes": 21,
+        "questions": 237
+      },
+      "language": {
+        "quizzes": 18,
+        "questions": 206
+      },
+      "reading": {
+        "quizzes": 20,
+        "questions": 186
+      }
+    },
+    "advanced": {
+      "math": {
+        "quizzes": 12,
+        "questions": 159
+      },
+      "language": {
+        "quizzes": 13,
+        "questions": 171
+      },
+      "reading": {
+        "quizzes": 9,
+        "questions": 108
+      }
+    }
+  }
+}
