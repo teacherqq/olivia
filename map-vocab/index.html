@@ -28711,14 +28711,23 @@ const MAP_VOCAB_DATA = {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       document.querySelectorAll(".speaking").forEach(el => el.classList.remove("speaking"));
 
+      let fellBack = false;
+      const doFallback = () => {
+        if (fellBack) return;
+        fellBack = true;
+        if (btn) btn.classList.remove("speaking");
+        currentAudio = null;
+        fallbackSpeak(fallbackText, lang, rate, btn);
+      };
+
       const audio = new Audio(`audio/${key}.mp3`);
       audio.preservesPitch = true;
       audio.playbackRate = rate;
       currentAudio = audio;
       if (btn) btn.classList.add("speaking");
       audio.onended = () => { if (btn) btn.classList.remove("speaking"); currentAudio = null; };
-      audio.onerror = () => { if (btn) btn.classList.remove("speaking"); currentAudio = null; fallbackSpeak(fallbackText, lang, rate, btn); };
-      audio.play().catch(() => { if (btn) btn.classList.remove("speaking"); fallbackSpeak(fallbackText, lang, rate, btn); });
+      audio.onerror = doFallback;
+      audio.play().catch(doFallback);
     }
 
     function fallbackSpeak(text, lang, rate = 0.9, btn = null) {
@@ -29184,7 +29193,8 @@ const MAP_VOCAB_DATA = {
           wrap.appendChild(b);
         });
         $("qNextBtn").onclick = () => { q.index++; renderQuiz(); };
-        setTimeout(() => playVoice(`${cur.target.id}_en`, cur.target.word, "en-US", 1.0), 120);
+        if (window._listenTimer) clearTimeout(window._listenTimer);
+        window._listenTimer = setTimeout(() => playVoice(`${cur.target.id}_en`, cur.target.word, "en-US", 1.0), 120);
         return;
       }
 
