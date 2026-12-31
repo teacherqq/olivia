@@ -304,6 +304,89 @@
 
     .load-more-wrap { text-align: center; margin-top: 18px; }
 
+    /* Game Hub & Fun Modes */
+    .game-hub {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+      max-width: 780px; margin: 0 auto 18px;
+    }
+    .game-tile {
+      background: var(--surface); border: 2px solid var(--line);
+      border-radius: 24px; padding: 20px; cursor: pointer;
+      display: flex; align-items: center; gap: 14px; text-align: left;
+      box-shadow: var(--shadow-soft); transition: all 0.2s ease;
+    }
+    .game-tile:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--shadow-card); }
+    .game-tile.active { border-color: var(--accent); background: var(--accent-soft); }
+    .game-tile-icon { font-size: 40px; flex-shrink: 0; line-height: 1; }
+    .game-tile-title { font-size: 21px; font-weight: 700; color: #0F172A; }
+    .game-tile-desc { font-size: 14px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+    .combo-pill {
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      color: #92400E; padding: 4px 12px; border-radius: 999px;
+      font-size: 15px; font-weight: 700; border: 1.5px solid #F59E0B;
+    }
+    .pic-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+    .pic-opt {
+      border: 3px solid var(--line); background: #FFFDF8; border-radius: 22px;
+      padding: 10px; cursor: pointer; transition: all 0.16s ease; overflow: hidden;
+    }
+    .pic-opt:hover:not(:disabled) { border-color: var(--accent); transform: scale(1.02); }
+    .pic-opt img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 14px; display: block; }
+    .pic-opt.correct { border-color: #22C55E; background: #F0FDF4; }
+    .pic-opt.wrong { border-color: #EF4444; background: #FEF2F2; opacity: 0.72; }
+
+    .match-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px;
+    }
+    .match-tile {
+      border: 2.5px solid var(--line); background: #FFFDF8; border-radius: 18px;
+      min-height: 120px; padding: 10px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      transition: all 0.16s ease; box-shadow: 0 4px 12px rgba(100,75,30,0.06);
+    }
+    .match-tile:hover:not(.matched) { border-color: var(--accent); transform: translateY(-2px); }
+    .match-tile.selected { border-color: #2563EB; background: #EFF6FF; transform: scale(1.04); }
+    .match-tile.matched { border-color: #22C55E; background: #F0FDF4; opacity: 0.45; cursor: default; transform: scale(0.95); }
+    .match-tile.shake { border-color: #EF4444; background: #FEF2F2; animation: shake 0.35s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+    .match-tile img { width: 88px; height: 88px; object-fit: cover; border-radius: 12px; }
+    .match-word { font-size: 22px; font-weight: 700; color: #0F172A; line-height: 1.15; word-break: break-word; }
+    .match-zh { font-size: 14px; color: var(--muted); }
+
+    .blank-sentence {
+      font-size: 24px; line-height: 1.55; color: #0F172A;
+      background: #FFFBF2; border: 2px dashed var(--accent-border);
+      border-radius: 20px; padding: 18px 20px; margin: 12px 0;
+    }
+    .blank-slot {
+      display: inline-block; min-width: 96px; border-bottom: 3px solid var(--accent);
+      color: var(--accent); font-weight: 700; padding: 0 8px;
+    }
+
+    .spell-slots {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0;
+    }
+    .spell-slot {
+      min-width: 44px; height: 52px; border-radius: 12px;
+      border: 2.5px solid var(--accent-border); background: #F8FAFC;
+      font-size: 28px; font-weight: 700; color: #0F172A;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .spell-slot.filled { background: var(--accent-soft); border-color: var(--accent); }
+    .spell-bank {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0;
+    }
+    .letter-tile {
+      min-width: 48px; height: 52px; border-radius: 14px;
+      border: 2px solid var(--line); background: #FFFFFF;
+      font-size: 26px; font-weight: 700; color: #0F172A;
+      cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      transition: all 0.14s ease;
+    }
+    .letter-tile:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
+    .letter-tile:disabled { opacity: 0.25; cursor: default; }
+
     /* Quiz View */
     .quiz-card {
       background: var(--surface); border: 2px solid var(--accent-border);
@@ -349,6 +432,8 @@
       .term-ex-en { font-size: 19px; }
       .term-ex-zh { font-size: 17px; }
       .quiz-options { grid-template-columns: 1fr; }
+      .game-hub { grid-template-columns: 1fr; }
+      .match-grid { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
@@ -375,7 +460,7 @@
       <div class="mode-group">
         <button class="mode-btn active" data-mode="flashcard">🎴 翻转闪卡</button>
         <button class="mode-btn" data-mode="grid">🧱 全部卡片墙</button>
-        <button class="mode-btn" data-mode="quiz">🎯 趣味测验</button>
+        <button class="mode-btn" data-mode="quiz">🎮 趣味闯关</button>
       </div>
       <div class="search-box">
         <span class="search-icon">🔍</span>
@@ -28875,68 +28960,355 @@ const MAP_VOCAB_DATA = {
       }
     }
 
+    // Fun synthesized sound effects (Web Audio API, zero extra files)
+    let audioCtx = null;
+    function sfx(type) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const beep = (freq, start, dur, vol = 0.12, wave = "sine") => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = wave; o.frequency.setValueAtTime(freq, now + start);
+          g.gain.setValueAtTime(vol, now + start);
+          g.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now + start); o.stop(now + start + dur);
+        };
+        if (type === "ok") { beep(523, 0, 0.11); beep(659, 0.08, 0.14); beep(784, 0.16, 0.22); }
+        else if (type === "bad") { beep(240, 0, 0.16, 0.1, "triangle"); beep(190, 0.12, 0.22, 0.09, "triangle"); }
+        else if (type === "win") { beep(523, 0, 0.14); beep(659, 0.12, 0.14); beep(784, 0.24, 0.14); beep(1046, 0.36, 0.36); }
+      } catch (e) {}
+    }
+
+    const GAMES = [
+      { id: "listen", icon: "🎧", title: "听音辨图", desc: "先听发音，从 4 张插图里找出正确的它！" },
+      { id: "match", icon: "🧩", title: "图文配对消消乐", desc: "最快把英文单词和对应插图配对成功！" },
+      { id: "fill", icon: "🕵️", title: "例句填空小侦探", desc: "根据真实中英文语境补全空白单词！" },
+      { id: "spell", icon: "🔤", title: "字母拼写闯关", desc: "看图听音，按顺序点击打乱的字母拼出来！" }
+    ];
+
+    let activeGame = "listen";
+    let matchTimer = null;
+
     function startQuiz() {
+      if (matchTimer) { clearInterval(matchTimer); matchTimer = null; }
       const pool = [...state.deck].sort(() => Math.random() - 0.5);
-      const questions = pool.slice(0, Math.min(10, pool.length)).map(target => {
+      if (activeGame === "match") {
+        const picked = pool.slice(0, Math.min(6, pool.length));
+        const tiles = [];
+        picked.forEach(w => {
+          tiles.push({ tid: w.id + "_w", pairId: w.id, kind: "word", word: w.word, zh: w.zh, img: w.img, matched: false });
+          tiles.push({ tid: w.id + "_i", pairId: w.id, kind: "img", word: w.word, zh: w.zh, img: w.img, matched: false });
+        });
+        tiles.sort(() => Math.random() - 0.5);
+        state.quiz = { game: "match", tiles, selected: null, matchedCount: 0, totalPairs: picked.length, startAt: Date.now(), elapsed: 0, mistakes: 0 };
+        return;
+      }
+      let qPool = pool;
+      if (activeGame === "spell") {
+        const spellable = pool.filter(w => /^[A-Za-z]{2,12}$/.test(w.word.trim()));
+        if (spellable.length >= 2) qPool = spellable;
+      }
+      const count = Math.min(activeGame === "spell" ? 6 : 8, qPool.length);
+      const questions = qPool.slice(0, count).map(target => {
         const distractors = pool.filter(w => w.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
-        return { target, options: [target, ...distractors].sort(() => Math.random() - 0.5), answered: null };
+        const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+        const letters = activeGame === "spell"
+          ? target.word.toLowerCase().split("").map((ch, idx) => ({ ch, idx, used: false })).sort(() => Math.random() - 0.5)
+          : [];
+        return { target, options, answered: null, letters, typed: [] };
       });
-      state.quiz = { index: 0, score: 0, questions };
+      state.quiz = { game: activeGame, index: 0, score: 0, combo: 0, bestCombo: 0, questions };
+    }
+
+    function renderGameHub() {
+      return `<div class="game-hub">${GAMES.map(g => `
+        <button class="game-tile ${activeGame === g.id ? "active" : ""}" data-game="${g.id}">
+          <span class="game-tile-icon">${g.icon}</span>
+          <div>
+            <div class="game-tile-title">${g.title}</div>
+            <div class="game-tile-desc">${g.desc}</div>
+          </div>
+        </button>
+      `).join("")}</div>`;
+    }
+
+    function bindGameHub(box) {
+      box.querySelectorAll(".game-tile").forEach(btn => {
+        btn.onclick = () => {
+          activeGame = btn.dataset.game;
+          startQuiz();
+          renderQuiz();
+        };
+      });
     }
 
     function renderQuiz() {
       const box = $("quizView");
+      if (matchTimer) { clearInterval(matchTimer); matchTimer = null; }
       if (state.deck.length < 4) {
-        box.innerHTML = `<div class="empty-state">当前筛选结果少于 4 词，请放宽筛选再开始测验！</div>`;
+        box.innerHTML = `<div class="empty-state">当前筛选结果少于 4 词，请切换级别或放宽搜索再开始闯关！</div>`;
         return;
       }
-      if (!state.quiz) startQuiz();
+      if (!state.quiz || state.quiz.game !== activeGame) startQuiz();
       const q = state.quiz;
+      const hub = renderGameHub();
+
+      // Match Game
+      if (activeGame === "match") {
+        if (q.matchedCount >= q.totalPairs) {
+          sfx("win");
+          box.innerHTML = hub + `<div class="quiz-card">
+            <div style="font-size:60px;">🏆</div>
+            <div class="quiz-prompt">配对成功！用时 ${q.elapsed.toFixed(1)} 秒</div>
+            <p style="color:#64748B; font-size:18px; margin-bottom:18px;">失误次数：${q.mistakes} 次</p>
+            <button class="audio-btn en" id="retryBtn">🔄 再来一局</button>
+          </div>`;
+          bindGameHub(box);
+          $("retryBtn").onclick = () => { startQuiz(); renderQuiz(); };
+          return;
+        }
+        box.innerHTML = hub + `<div class="quiz-card" style="max-width:820px;">
+          <div class="quiz-meta">
+            <span>已配对：${q.matchedCount} / ${q.totalPairs}</span>
+            <span class="combo-pill">⏱️ <span id="matchClock">${q.elapsed.toFixed(1)}</span>s</span>
+          </div>
+          <div class="quiz-prompt">点击一个「英文单词」和一张「对应插图」配对消掉！</div>
+          <div class="match-grid" id="matchGrid"></div>
+        </div>`;
+        bindGameHub(box);
+        const grid = $("matchGrid");
+        matchTimer = setInterval(() => {
+          q.elapsed = (Date.now() - q.startAt) / 1000;
+          const el = $("matchClock");
+          if (el) el.textContent = q.elapsed.toFixed(1);
+        }, 100);
+        q.tiles.forEach((tile, idx) => {
+          const b = document.createElement("button");
+          b.className = "match-tile" + (tile.matched ? " matched" : "") + (q.selected === idx ? " selected" : "");
+          b.disabled = tile.matched;
+          if (tile.kind === "word") {
+            b.innerHTML = `<div class="match-word">${tile.word}</div><div class="match-zh">${tile.zh}</div>`;
+          } else {
+            b.innerHTML = `<img src="${getImgSrc(tile)}" alt="${tile.word}" />`;
+          }
+          b.onclick = () => {
+            if (tile.matched) return;
+            if (q.selected === null) {
+              q.selected = idx;
+              if (tile.kind === "word") playVoice(`${tile.pairId}_en`, tile.word, "en-US", 1.0);
+              renderQuiz();
+              return;
+            }
+            if (q.selected === idx) { q.selected = null; renderQuiz(); return; }
+            const prev = q.tiles[q.selected];
+            if (prev.pairId === tile.pairId && prev.kind !== tile.kind) {
+              prev.matched = true; tile.matched = true; q.matchedCount++; q.selected = null;
+              sfx("ok");
+              renderQuiz();
+            } else {
+              q.mistakes++;
+              sfx("bad");
+              b.classList.add("shake");
+              const prevIdx = q.selected;
+              q.selected = null;
+              setTimeout(() => renderQuiz(), 320);
+            }
+          };
+          grid.appendChild(b);
+        });
+        return;
+      }
+
+      // Finish screen for Listen / Fill / Spell
       if (q.index >= q.questions.length) {
-        box.innerHTML = `<div class="quiz-card"><div style="font-size:56px;">🎉</div><div class="quiz-prompt">太棒啦！答对了 ${q.score} / ${q.questions.length} 题</div><button class="audio-btn en" id="retryBtn">🔄 再来一轮</button></div>`;
+        sfx("win");
+        box.innerHTML = hub + `<div class="quiz-card">
+          <div style="font-size:60px;">🎉</div>
+          <div class="quiz-prompt">太厉害啦！答对了 ${q.score} / ${q.questions.length} 题</div>
+          <p style="color:#64748B; font-size:18px; margin-bottom:18px;">最高连击：🔥 ${q.bestCombo} 连对</p>
+          <button class="audio-btn en" id="retryBtn">🔄 再玩一轮</button>
+        </div>`;
+        bindGameHub(box);
         $("retryBtn").onclick = () => { startQuiz(); renderQuiz(); };
         return;
       }
+
       const cur = q.questions[q.index];
-      box.innerHTML = `
-        <div class="quiz-card">
-          <div class="quiz-meta"><span>第 ${q.index + 1} / ${q.questions.length} 题</span><span>得分：${q.score} ⭐</span></div>
-          <div class="quiz-prompt">看图片、听发音，选出正确的单词！</div>
-          <img class="quiz-img" src="${getImgSrc(cur.target)}" alt="quiz" />
-          <div><button class="audio-btn en" id="qPlayBtn">🔊 听英文读音</button></div>
+      const meta = `<div class="quiz-meta">
+        <span>第 ${q.index + 1} / ${q.questions.length} 题</span>
+        <span class="combo-pill">⭐ ${q.score} · 🔥 ${q.combo} 连对</span>
+      </div>`;
+
+      // Mode 1: Listen & Pick Image
+      if (activeGame === "listen") {
+        box.innerHTML = hub + `<div class="quiz-card" style="max-width:740px;">
+          ${meta}
+          <div class="quiz-prompt">🎧 听一听发音，选出正确的插图！</div>
+          <div style="display:flex; gap:10px; justify-content:center; margin-bottom:8px;">
+            <button class="audio-btn en" id="qPlayBtn" style="font-size:17px; padding:10px 20px;">🔊 听英文发音</button>
+            <button class="audio-btn en-slow" id="qSlowBtn" style="font-size:16px; padding:10px 16px;">🐢 慢速</button>
+          </div>
+          <div class="pic-options" id="picOpts"></div>
+          <div class="quiz-feedback" id="qFb"></div>
+          <button class="tool-btn hidden" id="qNextBtn" style="margin-top:14px;">下一题 →</button>
+        </div>`;
+        bindGameHub(box);
+        $("qPlayBtn").onclick = (e) => playVoice(`${cur.target.id}_en`, cur.target.word, "en-US", 1.0, e.currentTarget);
+        $("qSlowBtn").onclick = (e) => playVoice(`${cur.target.id}_en`, cur.target.word, "en-US", 0.68, e.currentTarget);
+        const wrap = $("picOpts");
+        cur.options.forEach(opt => {
+          const b = document.createElement("button");
+          b.className = "pic-opt";
+          b.innerHTML = `<img src="${getImgSrc(opt)}" alt="option" />`;
+          b.onclick = () => {
+            if (cur.answered !== null) return;
+            cur.answered = opt.id;
+            if (opt.id === cur.target.id) {
+              q.score++; q.combo++; q.bestCombo = Math.max(q.bestCombo, q.combo);
+              sfx("ok"); b.classList.add("correct");
+              $("qFb").style.color = "#16A34A";
+              $("qFb").textContent = `✅ 答对了！${cur.target.word}（${cur.target.zh}）`;
+            } else {
+              q.combo = 0; sfx("bad"); b.classList.add("wrong");
+              $("qFb").style.color = "#DC2626";
+              $("qFb").textContent = `正确答案是：${cur.target.word}（${cur.target.zh}）`;
+            }
+            wrap.querySelectorAll(".pic-opt").forEach((el, i) => {
+              el.disabled = true;
+              if (cur.options[i].id === cur.target.id) el.classList.add("correct");
+            });
+            $("qNextBtn").classList.remove("hidden");
+          };
+          wrap.appendChild(b);
+        });
+        $("qNextBtn").onclick = () => { q.index++; renderQuiz(); };
+        setTimeout(() => playVoice(`${cur.target.id}_en`, cur.target.word, "en-US", 1.0), 120);
+        return;
+      }
+
+      // Mode 3: Fill-in-the-blank
+      if (activeGame === "fill") {
+        const escaped = cur.target.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const blanked = cur.target.exampleEn.replace(new RegExp(escaped, "gi"), '<span class="blank-slot" id="blankSlot">_____</span>');
+        box.innerHTML = hub + `<div class="quiz-card" style="max-width:740px;">
+          ${meta}
+          <div class="quiz-prompt">🕵️ 读句子选出最合适的单词！</div>
+          <img class="quiz-img" style="width:150px; height:150px; margin-bottom:6px;" src="${getImgSrc(cur.target)}" alt="hint" />
+          <div class="blank-sentence">${blanked}</div>
+          <div style="color:#64748B; font-size:17px; margin-bottom:8px;">${cur.target.exampleZh}</div>
           <div class="quiz-options" id="qOpts"></div>
           <div class="quiz-feedback" id="qFb"></div>
           <button class="tool-btn hidden" id="qNextBtn" style="margin-top:14px;">下一题 →</button>
-        </div>
-      `;
-      $("qPlayBtn").onclick = (e) => playVoice(`${cur.target.id}_en`, cur.target.word, "en-US", 1.0, e.currentTarget);
-      const opts = $("qOpts");
-      cur.options.forEach(opt => {
-        const b = document.createElement("button");
-        b.className = "quiz-opt";
-        b.innerHTML = `<div class="quiz-opt-en">${opt.word}</div><div class="quiz-opt-zh">${opt.zh}</div>`;
-        b.onclick = () => {
+        </div>`;
+        bindGameHub(box);
+        const opts = $("qOpts");
+        cur.options.forEach(opt => {
+          const b = document.createElement("button");
+          b.className = "quiz-opt";
+          b.innerHTML = `<div class="quiz-opt-en">${opt.word}</div><div class="quiz-opt-zh">${opt.zh}</div>`;
+          b.onclick = () => {
+            if (cur.answered !== null) return;
+            cur.answered = opt.id;
+            const slot = $("blankSlot"); if (slot) slot.textContent = cur.target.word;
+            if (opt.id === cur.target.id) {
+              q.score++; q.combo++; q.bestCombo = Math.max(q.bestCombo, q.combo);
+              sfx("ok"); b.classList.add("correct");
+              $("qFb").style.color = "#16A34A";
+              $("qFb").textContent = `✅ 太棒了！完整句已补全！`;
+              playVoice(`${cur.target.id}_ex_en`, cur.target.exampleEn, "en-US", 1.0);
+            } else {
+              q.combo = 0; sfx("bad"); b.classList.add("wrong");
+              $("qFb").style.color = "#DC2626";
+              $("qFb").textContent = `正确答案是：${cur.target.word}（${cur.target.zh}）`;
+            }
+            opts.querySelectorAll(".quiz-opt").forEach((el, i) => {
+              el.disabled = true;
+              if (cur.options[i].id === cur.target.id) el.classList.add("correct");
+            });
+            $("qNextBtn").classList.remove("hidden");
+          };
+          opts.appendChild(b);
+        });
+        $("qNextBtn").onclick = () => { q.index++; renderQuiz(); };
+        return;
+      }
+
+      // Mode 4: Letter Scramble Spelling
+      const targetLower = cur.target.word.trim().toLowerCase();
+      const renderSpell = () => {
+        const slotsHtml = targetLower.split("").map((_, i) => {
+          const item = cur.typed[i];
+          return `<button class="spell-slot ${item ? "filled" : ""}" data-sidx="${i}">${item ? item.ch : ""}</button>`;
+        }).join("");
+        const bankHtml = cur.letters.map((lt, i) =>
+          `<button class="letter-tile" data-bidx="${i}" ${lt.used ? "disabled" : ""}>${lt.ch}</button>`
+        ).join("");
+        box.innerHTML = hub + `<div class="quiz-card" style="max-width:740px;">
+          ${meta}
+          <div class="quiz-prompt">🔤 看图听音，按顺序拼出单词！</div>
+          <img class="quiz-img" style="width:168px; height:168px; margin-bottom:8px;" src="${getImgSrc(cur.target)}" alt="spell" />
+          <div style="font-size:24px; font-weight:700; color:#1E293B; margin-bottom:8px;">${cur.target.zh}</div>
+          <div style="display:flex; gap:8px; justify-content:center; margin-bottom:6px;">
+            <button class="audio-btn en" id="qPlayBtn">🔊 听读音</button>
+            <button class="audio-btn en-slow" id="clearSpellBtn">↺ 清空</button>
+          </div>
+          <div class="spell-slots">${slotsHtml}</div>
+          <div class="spell-bank">${bankHtml}</div>
+          <div class="quiz-feedback" id="qFb"></div>
+          <button class="tool-btn hidden" id="qNextBtn" style="margin-top:10px;">下一题 →</button>
+        </div>`;
+        bindGameHub(box);
+        $("qPlayBtn").onclick = (e) => playVoice(`${cur.target.id}_en`, cur.target.word, "en-US", 1.0, e.currentTarget);
+        $("clearSpellBtn").onclick = () => {
           if (cur.answered !== null) return;
-          cur.answered = opt.id;
-          if (opt.id === cur.target.id) {
-            q.score++; b.classList.add("correct");
-            $("qFb").style.color = "#16A34A";
-            $("qFb").textContent = `✅ 答对了！${cur.target.word} = ${cur.target.zh}`;
-            playVoice(`${cur.target.id}_en`, cur.target.word, "en-US", 1.0);
-          } else {
-            b.classList.add("wrong");
-            $("qFb").style.color = "#DC2626";
-            $("qFb").textContent = `正确答案是：${cur.target.word}（${cur.target.zh}）`;
-          }
-          opts.querySelectorAll(".quiz-opt").forEach((el, i) => {
-            el.disabled = true;
-            if (cur.options[i].id === cur.target.id) el.classList.add("correct");
-          });
-          $("qNextBtn").classList.remove("hidden");
+          cur.typed = []; cur.letters.forEach(l => l.used = false); renderSpell();
         };
-        opts.appendChild(b);
-      });
-      $("qNextBtn").onclick = () => { q.index++; renderQuiz(); };
+        box.querySelectorAll(".spell-slot").forEach(btn => {
+          btn.onclick = () => {
+            if (cur.answered !== null) return;
+            const i = Number(btn.dataset.sidx);
+            if (cur.typed[i]) {
+              const removed = cur.typed.splice(i, 1)[0];
+              removed.used = false;
+              renderSpell();
+            }
+          };
+        });
+        box.querySelectorAll(".letter-tile").forEach(btn => {
+          btn.onclick = () => {
+            if (cur.answered !== null) return;
+            const i = Number(btn.dataset.bidx);
+            const lt = cur.letters[i];
+            if (lt.used) return;
+            lt.used = true;
+            cur.typed.push(lt);
+            if (cur.typed.length === targetLower.length) {
+              const guess = cur.typed.map(x => x.ch).join("");
+              if (guess === targetLower) {
+                cur.answered = true; q.score++; q.combo++; q.bestCombo = Math.max(q.bestCombo, q.combo);
+                sfx("ok");
+                renderSpell();
+                $("qFb").style.color = "#16A34A";
+                $("qFb").textContent = `✅ 拼对啦！${cur.target.word}`;
+                playVoice(`${cur.target.id}_en`, cur.target.word, "en-US", 1.0);
+                $("qNextBtn").classList.remove("hidden");
+                $("qNextBtn").onclick = () => { q.index++; renderQuiz(); };
+                return;
+              } else {
+                q.combo = 0; sfx("bad");
+                renderSpell();
+                $("qFb").style.color = "#DC2626";
+                $("qFb").textContent = "不对哦，点「清空」再试一次！";
+                return;
+              }
+            }
+            renderSpell();
+          };
+        });
+      };
+      renderSpell();
     }
 
     function renderModes() {
