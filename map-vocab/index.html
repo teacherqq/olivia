@@ -526,7 +526,10 @@
                 <span class="badge rit" id="frontRit">RIT 131–140</span>
                 <span class="badge" id="frontCat">数数与基数</span>
               </div>
-              <button class="master-btn" id="frontMasterBtn">☆ 学会啦</button>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button class="master-btn" id="frontReviewBtn" style="border-color:#FCA5A5; color:#B91C1C; background:#FEF2F2;">🔁 再学学</button>
+                <button class="master-btn" id="frontMasterBtn">☆ 学会啦</button>
+              </div>
             </div>
             <div class="front-center">
               <div class="front-word" id="frontWord">number</div>
@@ -551,6 +554,7 @@
               </div>
               <div style="display:flex; gap:8px; align-items:center;">
                 <button class="audio-btn zh" id="backSpeakZh">🇨🇳 中文发音</button>
+                <button class="master-btn" id="backReviewBtn" style="border-color:#FCA5A5; color:#B91C1C; background:#FEF2F2;">🔁 再学学</button>
                 <button class="master-btn" id="backMasterBtn">☆ 学会啦</button>
               </div>
             </div>
@@ -579,8 +583,8 @@
       </div>
 
       <div class="yn-bar" id="ynBar">
-        <button class="yn-btn no" id="noBtn" title="不会，加入单独重学词本 (快捷键 N)">✕ No · 不会</button>
-        <button class="yn-btn yes" id="yesBtn" title="会啦，标记已学会 (快捷键 Y)">✓ Yes · 会啦</button>
+        <button class="yn-btn no" id="noBtn" title="再学学，加入单独重学词本 (快捷键 N)">🔁 No · 再学学</button>
+        <button class="yn-btn yes" id="yesBtn" title="学会啦，标记已学会 (快捷键 Y)">✓ Yes · 学会啦</button>
       </div>
 
       <div class="quizlet-controls" id="quizletControls">
@@ -28926,6 +28930,14 @@ const MAP_VOCAB_DATA = {
         mb.classList.toggle("learned", learned);
         mb.textContent = learned ? "⭐ 已学会" : "☆ 学会啦";
         mb.onclick = (e) => toggleLearned(w, e);
+      });
+      ["frontReviewBtn", "backReviewBtn"].forEach(id => {
+        const rb = $(id);
+        const inReview = reviewSet.has(w.id);
+        rb.textContent = inReview ? "📌 待重学" : "🔁 再学学";
+        rb.style.background = inReview ? "#FEE2E2" : "#FEF2F2";
+        rb.style.borderColor = inReview ? "#EF4444" : "#FCA5A5";
+        rb.onclick = (e) => { e.stopPropagation(); markWordYN(false); };
       });
 
       $("prevBtn").disabled = state.cardIdx === 0;
