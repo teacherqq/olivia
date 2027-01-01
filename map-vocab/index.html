@@ -385,6 +385,19 @@
       display: grid; place-items: center; cursor: pointer;
     }
     .spell-slot.filled { background: var(--accent-soft); border-color: var(--accent); }
+    .spell-slot.locked { background: #DCFCE7; border-color: #22C55E; color: #166534; cursor: default; }
+    .spell-diff-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 14px;
+    }
+    .spell-diff-btn {
+      border: 2px solid var(--line); background: #FFFDF8; color: #334155;
+      border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .spell-diff-btn:hover { border-color: var(--accent-border); }
+    .spell-diff-btn.active.easy { background: #DCFCE7; border-color: #22C55E; color: #166534; }
+    .spell-diff-btn.active.medium { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+    .spell-diff-btn.active.hard { background: #FEE2E2; border-color: #EF4444; color: #991B1B; }
     .spell-bank {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0;
     }
@@ -29008,10 +29021,11 @@ const MAP_VOCAB_DATA = {
       { id: "listen", icon: "🎧", title: "听音辨图", desc: "先听发音，从 4 张插图里找出正确的它！" },
       { id: "match", icon: "🧩", title: "图文配对消消乐", desc: "最快把英文单词和对应插图配对成功！" },
       { id: "fill", icon: "🕵️", title: "例句填空小侦探", desc: "读英文例句选词填空，答完揭晓中文！" },
-      { id: "spell", icon: "🔤", title: "字母拼写闯关", desc: "看图听音，按顺序点击打乱的字母拼出来！" }
+      { id: "spell", icon: "🔤", title: "字母拼写闯关", desc: "含简单／中等／高等三级难度，看图听音拼单词！" }
     ];
 
     let activeGame = "listen";
+    let spellDiff = "easy";
     let matchTimer = null;
 
     function startQuiz() {
@@ -29030,8 +29044,22 @@ const MAP_VOCAB_DATA = {
       }
       let qPool = pool;
       if (activeGame === "spell") {
-        const spellable = pool.filter(w => /^[A-Za-z]{2,12}$/.test(w.word.trim()));
-        if (spellable.length >= 2) qPool = spellable;
+        const maxLen = spellDiff === "hard" ? 16 : 12;
+        const spellable = pool.filter(w => new RegExp(`^[A-Za-z]{2,${maxLen}}$`).test(w.word.trim()));
+        if (spellable.length >= 2) {
+          let leveled = [];
+          if (spellDiff === "easy") leveled = spellable.filter(w => w.word.trim().length <= 5);
+          else if (spellDiff === "medium") leveled = spellable.filter(w => { const n = w.word.trim().length; return n >= 6 && n <= 8; });
+          else leveled = spellable.filter(w => w.word.trim().length >= 9);
+          if (leveled.length >= 2) {
+            qPool = leveled;
+          } else {
+            const sorted = [...spellable].sort((a, b) => a.word.trim().length - b.word.trim().length);
+            if (spellDiff === "easy") qPool = sorted.slice(0, Math.min(8, sorted.length));
+            else if (spellDiff === "medium") qPool = sorted.slice(Math.floor(sorted.length / 3)).slice(0, Math.min(8, sorted.length));
+            else qPool = sorted.reverse().slice(0, Math.min(8, sorted.length));
+          }
+        }
       }
       const count = Math.min(activeGame === "spell" ? 6 : 8, qPool.length);
       function pickSimilarDistractors(target, allWords) {
@@ -29064,10 +29092,27 @@ const MAP_VOCAB_DATA = {
           ? pickSimilarDistractors(target, pool)
           : pool.filter(w => w.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
         const options = [target, ...distractors].sort(() => Math.random() - 0.5);
-        const letters = activeGame === "spell"
-          ? target.word.toLowerCase().split("").map((ch, idx) => ({ ch, idx, used: false })).sort(() => Math.random() - 0.5)
-          : [];
-        return { target, options, answered: null, letters, typed: [] };
+        let letters = [];
+        let typed = [];
+        let showZh = spellDiff !== "hard";
+        if (activeGame === "spell") {
+          const chars = target.word.trim().toLowerCase().split("");
+          if (spellDiff === "easy" && chars.length > 0) {
+            const firstItem = { ch: chars[0], idx: 0, used: true, locked: true };
+            typed = [firstItem];
+            letters = chars.slice(1).map((ch, idx) => ({ ch, idx: idx + 1, used: false }));
+          } else {
+            letters = chars.map((ch, idx) => ({ ch, idx, used: false }));
+          }
+          const decoyCount = spellDiff === "hard" ? 4 : (spellDiff === "medium" ? 2 : 0);
+          if (decoyCount > 0) {
+            const poolAlpha = "etaoinshrdlcumwfgypbvk".split("").filter(c => !chars.includes(c));
+            const decoys = poolAlpha.sort(() => Math.random() - 0.5).slice(0, decoyCount);
+            decoys.forEach((ch, di) => letters.push({ ch, idx: chars.length + di, used: false, decoy: true }));
+          }
+          letters.sort(() => Math.random() - 0.5);
+        }
+        return { target, options, answered: null, letters, typed, showZh };
       });
       state.quiz = { game: activeGame, index: 0, score: 0, combo: 0, bestCombo: 0, questions };
     }
@@ -29290,19 +29335,34 @@ const MAP_VOCAB_DATA = {
 
       // Mode 4: Letter Scramble Spelling
       const targetLower = cur.target.word.trim().toLowerCase();
+      const diffLabels = {
+        easy: "🟢 简单（2–5 字母 · 送首字母）",
+        medium: "🟡 中等（6–8 字母 · +2 干扰字母）",
+        hard: "🔴 高等（9+ 字母 · +4 干扰字母）"
+      };
       const renderSpell = () => {
+        const diffBar = `<div class="spell-diff-bar">
+          <button class="spell-diff-btn easy ${spellDiff === "easy" ? "active" : ""}" data-diff="easy">🟢 简单</button>
+          <button class="spell-diff-btn medium ${spellDiff === "medium" ? "active" : ""}" data-diff="medium">🟡 中等</button>
+          <button class="spell-diff-btn hard ${spellDiff === "hard" ? "active" : ""}" data-diff="hard">🔴 高等</button>
+        </div>`;
         const slotsHtml = targetLower.split("").map((_, i) => {
           const item = cur.typed[i];
-          return `<button class="spell-slot ${item ? "filled" : ""}" data-sidx="${i}">${item ? item.ch : ""}</button>`;
+          const lockedCls = item && item.locked ? " locked" : "";
+          return `<button class="spell-slot ${item ? "filled" : ""}${lockedCls}" data-sidx="${i}">${item ? item.ch : ""}</button>`;
         }).join("");
         const bankHtml = cur.letters.map((lt, i) =>
           `<button class="letter-tile" data-bidx="${i}" ${lt.used ? "disabled" : ""}>${lt.ch}</button>`
         ).join("");
+        const zhHtml = (cur.showZh || cur.answered)
+          ? `<div style="font-size:24px; font-weight:700; color:#1E293B; margin-bottom:8px;">${cur.target.zh}</div>`
+          : `<button class="tool-btn" id="hintZhBtn" style="margin-bottom:8px; padding:5px 12px; font-size:14px;">👀 提示中文</button>`;
         box.innerHTML = hub + `<div class="quiz-card">
           ${meta}
-          <div class="quiz-prompt">🔤 看图听音，按顺序拼出单词！</div>
+          ${diffBar}
+          <div class="quiz-prompt">🔤 ${diffLabels[spellDiff]}</div>
           <img class="quiz-img" style="width:168px; height:168px; margin-bottom:8px;" src="${getImgSrc(cur.target)}" alt="spell" />
-          <div style="font-size:24px; font-weight:700; color:#1E293B; margin-bottom:8px;">${cur.target.zh}</div>
+          ${zhHtml}
           <div style="display:flex; gap:8px; justify-content:center; margin-bottom:6px;">
             <button class="audio-btn en" id="qPlayBtn">🔊 听读音</button>
             <button class="audio-btn en-slow" id="clearSpellBtn">↺ 清空</button>
@@ -29313,16 +29373,27 @@ const MAP_VOCAB_DATA = {
           <button class="tool-btn hidden" id="qNextBtn" style="margin-top:10px;">下一题 →</button>
         </div>`;
         bindGameHub(box);
+        box.querySelectorAll(".spell-diff-btn").forEach(btn => {
+          btn.onclick = () => {
+            spellDiff = btn.dataset.diff;
+            startQuiz();
+            renderQuiz();
+          };
+        });
+        const hintBtn = $("hintZhBtn");
+        if (hintBtn) hintBtn.onclick = () => { cur.showZh = true; renderSpell(); };
         $("qPlayBtn").onclick = (e) => playVoice(`${cur.target.id}_en`, cur.target.word, "en-US", 1.0, e.currentTarget);
         $("clearSpellBtn").onclick = () => {
           if (cur.answered !== null) return;
-          cur.typed = []; cur.letters.forEach(l => l.used = false); renderSpell();
+          cur.typed = cur.typed.filter(x => x.locked);
+          cur.letters.forEach(l => l.used = false);
+          renderSpell();
         };
         box.querySelectorAll(".spell-slot").forEach(btn => {
           btn.onclick = () => {
             if (cur.answered !== null) return;
             const i = Number(btn.dataset.sidx);
-            if (cur.typed[i]) {
+            if (cur.typed[i] && !cur.typed[i].locked) {
               const removed = cur.typed.splice(i, 1)[0];
               removed.used = false;
               renderSpell();
