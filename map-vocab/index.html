@@ -76,6 +76,17 @@
       box-shadow: var(--shadow-soft); transition: all 0.16s ease;
     }
     .fullscreen-btn:hover { background: var(--accent-soft); transform: translateY(-1px); }
+    .lang-toggle {
+      display: inline-flex; align-items: center;
+      background: var(--surface); border: 1.5px solid var(--line);
+      border-radius: 999px; padding: 3px; box-shadow: var(--shadow-soft);
+    }
+    .lang-btn {
+      border: none; background: transparent; color: #475569;
+      font-size: 14px; font-weight: 700; padding: 5px 12px;
+      border-radius: 999px; cursor: pointer; transition: all 0.16s ease;
+    }
+    .lang-btn.active { background: var(--accent); color: #FFFFFF; }
     .progress-bar-wrap { width: 92px; height: 10px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
     .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #FBBF24, #22C55E); border-radius: 999px; transition: width 0.35s ease; }
 
@@ -481,6 +492,7 @@
       .match-grid { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
+  <script src="opencc-full.js"></script>
 </head>
 <body>
   <div class="app">
@@ -496,6 +508,10 @@
         <div class="progress-pill">
           <span>⭐ 已学会 <strong id="learnedCount">0</strong> / <strong id="totalCount">1983</strong></span>
           <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+        </div>
+        <div class="lang-toggle" id="langToggle" role="group" aria-label="简繁切换">
+          <button class="lang-btn active" data-lang="sc">简</button>
+          <button class="lang-btn" data-lang="tc">繁</button>
         </div>
         <button class="fullscreen-btn" id="fullscreenBtn" title="切换全屏模式">⛶ 全屏</button>
       </div>
@@ -29650,8 +29666,116 @@ const MAP_VOCAB_DATA = {
     document.addEventListener("fullscreenchange", updateFsBtn);
     document.addEventListener("webkitfullscreenchange", updateFsBtn);
 
+    // Simplified / Traditional Chinese toggle (offline OpenCC)
+    const SCRIPT_KEY = "map_vocab_kids_script_v1";
+    let uiScript = "sc";
+    try {
+      const savedScript = localStorage.getItem(SCRIPT_KEY);
+      if (savedScript === "tc" || savedScript === "sc") uiScript = savedScript;
+    } catch (e) {}
+    const s2tConverter = (typeof OpenCC !== "undefined" && OpenCC.Converter)
+      ? OpenCC.Converter({ from: "cn", to: "tw" })
+      : (s => s);
+    const origTextMap = new WeakMap();
+    const origAttrMap = new WeakMap();
+    let isConvertingDom = false;
+
+    function convertTextNode(node, toTc) {
+      if (!node || node.nodeType !== 3) return;
+      const parentTag = node.parentNode && node.parentNode.tagName;
+      if (parentTag === "SCRIPT" || parentTag === "STYLE") return;
+      const cur = node.nodeValue;
+      if (!cur || !/[\u4e00-\u9fff]/.test(cur)) return;
+      if (toTc) {
+        if (!origTextMap.has(node)) origTextMap.set(node, cur);
+        const next = s2tConverter(origTextMap.get(node));
+        if (next !== cur) node.nodeValue = next;
+      } else if (origTextMap.has(node)) {
+        const orig = origTextMap.get(node);
+        if (orig !== cur) node.nodeValue = orig;
+      }
+    }
+
+    function convertAttrs(el, toTc) {
+      if (!el || el.nodeType !== 1) return;
+      ["placeholder", "title", "aria-label"].forEach(attr => {
+        if (!el.hasAttribute(attr)) return;
+        const val = el.getAttribute(attr);
+        if (!val || !/[\u4e00-\u9fff]/.test(val)) return;
+        let rec = origAttrMap.get(el);
+        if (!rec) { rec = {}; origAttrMap.set(el, rec); }
+        if (toTc) {
+          if (!(attr in rec)) rec[attr] = val;
+          const next = s2tConverter(rec[attr]);
+          if (next !== val) el.setAttribute(attr, next);
+        } else if (attr in rec && rec[attr] !== val) {
+          el.setAttribute(attr, rec[attr]);
+        }
+      });
+    }
+
+    function applyScriptToNode(root, toTc) {
+      if (isConvertingDom || !root) return;
+      isConvertingDom = true;
+      try {
+        if (root.nodeType === 3) {
+          convertTextNode(root, toTc);
+        } else if (root.nodeType === 1) {
+          convertAttrs(root, toTc);
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+          let n = walker.nextNode();
+          while (n) {
+            if (n.nodeType === 3) convertTextNode(n, toTc);
+            else if (n.nodeType === 1) convertAttrs(n, toTc);
+            n = walker.nextNode();
+          }
+        }
+      } finally {
+        isConvertingDom = false;
+      }
+    }
+
+    function updateLangToggleUI() {
+      document.documentElement.lang = uiScript === "tc" ? "zh-Hant" : "zh-CN";
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === uiScript);
+      });
+      const baseTitle = "MAP 官方词汇全集 · 1,983 词图文闪卡（楷体版）";
+      document.title = uiScript === "tc" ? s2tConverter(baseTitle) : baseTitle;
+    }
+
+    const scriptObserver = new MutationObserver(mutations => {
+      if (isConvertingDom || uiScript !== "tc") return;
+      for (const m of mutations) {
+        if (m.type === "characterData") {
+          const node = m.target;
+          if (!isConvertingDom && node.nodeValue !== s2tConverter(node.nodeValue)) {
+            origTextMap.set(node, node.nodeValue);
+            applyScriptToNode(node, true);
+          }
+        } else if (m.type === "childList") {
+          m.addedNodes.forEach(node => applyScriptToNode(node, true));
+        }
+      }
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.onclick = () => {
+        const nextLang = btn.dataset.lang;
+        if (nextLang === uiScript) return;
+        uiScript = nextLang;
+        try { localStorage.setItem(SCRIPT_KEY, uiScript); } catch (e) {}
+        updateLangToggleUI();
+        applyScriptToNode(document.body, uiScript === "tc");
+        showToast(uiScript === "tc" ? "已切換為繁體中文" : "已切换为简体中文");
+      };
+    });
+
     refreshDeck();
     renderAll();
+    updateLangToggleUI();
+    if (uiScript === "tc") applyScriptToNode(document.body, true);
+    scriptObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
   </script>
 </body>
 </html>
