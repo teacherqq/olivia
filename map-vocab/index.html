@@ -245,6 +245,27 @@
     }
     .tool-btn:hover { border-color: var(--accent); color: var(--accent); }
     .tool-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .tool-btn.review-active { background: #FEE2E2; border-color: #EF4444; color: #991B1B; }
+
+    .yn-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      margin: 0 0 14px; width: 100%;
+    }
+    .yn-btn {
+      border: 2.5px solid var(--line); border-radius: 20px;
+      padding: 13px 18px; font-size: 20px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: var(--shadow-soft); transition: all 0.16s ease;
+    }
+    .yn-btn.no {
+      background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C;
+    }
+    .yn-btn.no:hover { background: #FEE2E2; border-color: #EF4444; transform: translateY(-2px); }
+    .yn-btn.yes {
+      background: #F0FDF4; border-color: #86EFAC; color: #15803D;
+    }
+    .yn-btn.yes:hover { background: #DCFCE7; border-color: #22C55E; transform: translateY(-2px); }
+    .yn-btn.picked { box-shadow: 0 0 0 3px rgba(37,99,235,0.22); transform: scale(1.01); }
 
     .card-progress-line { width: 100%; height: 6px; background: #EFE6D5; border-radius: 999px; overflow: hidden; margin-bottom: 24px; }
     .card-progress-inner { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
@@ -557,10 +578,16 @@
         </div>
       </div>
 
+      <div class="yn-bar" id="ynBar">
+        <button class="yn-btn no" id="noBtn" title="不会，加入单独重学词本 (快捷键 N)">✕ No · 不会</button>
+        <button class="yn-btn yes" id="yesBtn" title="会啦，标记已学会 (快捷键 Y)">✓ Yes · 会啦</button>
+      </div>
+
       <div class="quizlet-controls" id="quizletControls">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="tool-btn" id="shuffleBtn">🔀 随机乱序</button>
           <button class="tool-btn" id="flipBtn">🔁 翻转卡片</button>
+          <button class="tool-btn" id="reviewOnlyBtn">📌 只学不会的词 (0)</button>
         </div>
         <div class="ctrl-center">
           <button class="circle-btn" id="prevBtn" title="上一个">←</button>
@@ -28597,11 +28624,20 @@ const MAP_VOCAB_DATA = {
   </script>
   <script>
     const STORAGE_KEY = "map_vocab_kids_learned_v1";
+    const REVIEW_KEY = "map_vocab_kids_review_v1";
     let learnedSet = new Set();
+    let reviewSet = new Set();
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       if (Array.isArray(saved)) learnedSet = new Set(saved);
     } catch (e) {}
+    try {
+      const savedR = JSON.parse(localStorage.getItem(REVIEW_KEY) || "[]");
+      if (Array.isArray(savedR)) reviewSet = new Set(savedR);
+    } catch (e) {}
+    function saveReview() {
+      try { localStorage.setItem(REVIEW_KEY, JSON.stringify([...reviewSet])); } catch (e) {}
+    }
 
     const LEVEL_META = [
       { id: "all", label: "全部级别" },
@@ -28648,6 +28684,7 @@ const MAP_VOCAB_DATA = {
       flipped: false,
       shuffled: false,
       autoRead: false,
+      reviewOnly: false,
       listLimit: PAGE_SIZE,
       gridLimit: PAGE_SIZE,
       mode: "flashcard",
@@ -28674,6 +28711,12 @@ const MAP_VOCAB_DATA = {
           w.category.toLowerCase().includes(q) ||
           w.rit.toLowerCase().includes(q)
         );
+      }
+      if (state.reviewOnly) {
+        list = list.filter(w => reviewSet.has(w.id));
+        if (!list.length && reviewSet.size > 0) {
+          list = ALL_WORDS.filter(w => reviewSet.has(w.id));
+        }
       }
       if (state.shuffled) list = [...list].sort(() => Math.random() - 0.5);
       state.deck = list;
@@ -28835,8 +28878,16 @@ const MAP_VOCAB_DATA = {
     function renderFlashcard() {
       const hasWords = state.deck.length > 0;
       $("quizletStage").classList.toggle("hidden", !hasWords);
+      $("ynBar").classList.toggle("hidden", !hasWords);
       $("quizletControls").classList.toggle("hidden", !hasWords);
       $("cardProgressLine").classList.toggle("hidden", !hasWords);
+      const rBtn = $("reviewOnlyBtn");
+      if (rBtn) {
+        rBtn.textContent = state.reviewOnly
+          ? `↩ 返回全部 (不会 ${reviewSet.size})`
+          : `📌 只学不会的词 (${reviewSet.size})`;
+        rBtn.classList.toggle("review-active", state.reviewOnly);
+      }
       if (!hasWords) return;
 
       const w = state.deck[state.cardIdx];
@@ -28883,6 +28934,8 @@ const MAP_VOCAB_DATA = {
       $("cardProgressInner").style.width = `${Math.round(((state.cardIdx + 1) / state.deck.length) * 100)}%`;
       $("shuffleBtn").classList.toggle("active", state.shuffled);
       $("autoReadBtn").classList.toggle("active", state.autoRead);
+      $("yesBtn").classList.toggle("picked", learned && !reviewSet.has(w.id));
+      $("noBtn").classList.toggle("picked", reviewSet.has(w.id));
     }
 
     function renderTermsList() {
@@ -29475,6 +29528,75 @@ const MAP_VOCAB_DATA = {
       state.autoRead = !state.autoRead; renderFlashcard();
       showToast(state.autoRead ? "已开启切卡自动朗读英文" : "已关闭自动朗读");
     };
+    function updateLearnedUI() {
+      const total = ALL_WORDS.length;
+      $("learnedCount").textContent = learnedSet.size;
+      $("totalCount").textContent = total;
+      $("progressBar").style.width = `${Math.min(100, Math.round((learnedSet.size / Math.max(1, total)) * 100))}%`;
+    }
+    function markWordYN(isYes) {
+      if (!state.deck.length) return;
+      const w = state.deck[state.cardIdx];
+      if (isYes) {
+        learnedSet.add(w.id);
+        reviewSet.delete(w.id);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet])); } catch (e) {}
+        saveReview();
+        updateLearnedUI();
+        sfx("ok");
+        if (state.reviewOnly) {
+          state.deck.splice(state.cardIdx, 1);
+          if (!state.deck.length) {
+            state.reviewOnly = false;
+            refreshDeck();
+            renderAll();
+            showToast("🎉 不会的词全都学会啦！已返回全部词库");
+            return;
+          }
+          if (state.cardIdx >= state.deck.length) state.cardIdx = 0;
+          state.flipped = false;
+          renderAll();
+          showToast(`✓ 会啦！还剩 ${state.deck.length} 个不会的词`);
+        } else {
+          showToast(`✓ 会啦！已标记「${w.word}」`);
+          if (state.cardIdx < state.deck.length - 1) { state.cardIdx++; state.flipped = false; }
+          renderFlashcard();
+          renderTermsList();
+        }
+      } else {
+        reviewSet.add(w.id);
+        learnedSet.delete(w.id);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...learnedSet])); } catch (e) {}
+        saveReview();
+        updateLearnedUI();
+        sfx("bad");
+        showToast(`✕ 已加入「不会」词本（共 ${reviewSet.size} 词）`);
+        if (state.cardIdx < state.deck.length - 1) {
+          state.cardIdx++; state.flipped = false;
+        } else if (state.reviewOnly) {
+          state.cardIdx = 0; state.flipped = false;
+        }
+        renderFlashcard();
+        renderTermsList();
+      }
+      if (state.autoRead && state.deck[state.cardIdx]) {
+        const nw = state.deck[state.cardIdx];
+        playVoice(`${nw.id}_en`, nw.word, "en-US", 1.0);
+      }
+    }
+    $("yesBtn").onclick = () => markWordYN(true);
+    $("noBtn").onclick = () => markWordYN(false);
+    $("reviewOnlyBtn").onclick = () => {
+      if (!state.reviewOnly && reviewSet.size === 0) {
+        showToast("目前没有「不会」的词，先点 ✕ No 加入吧！");
+        return;
+      }
+      state.reviewOnly = !state.reviewOnly;
+      state.quiz = null;
+      refreshDeck();
+      renderAll();
+      showToast(state.reviewOnly ? `📌 已进入「不会的词」专练（共 ${state.deck.length} 词）` : "已返回全部词库");
+    };
     $("searchInput").oninput = (e) => {
       state.query = e.target.value; state.quiz = null; refreshDeck(); renderAll();
     };
@@ -29487,6 +29609,8 @@ const MAP_VOCAB_DATA = {
       if (e.code === "Space") { e.preventDefault(); $("flipBtn").click(); }
       if (e.key === "ArrowLeft") $("prevBtn").click();
       if (e.key === "ArrowRight") $("nextBtn").click();
+      if (e.key === "1" || e.key.toLowerCase() === "n") markWordYN(false);
+      if (e.key === "2" || e.key.toLowerCase() === "y") markWordYN(true);
     });
 
     if ("speechSynthesis" in window) {
