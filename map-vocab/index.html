@@ -34,14 +34,14 @@
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 16px 64px;
+      padding: 14px 18px 48px;
       -webkit-tap-highlight-color: transparent;
     }
 
     button, input, select, textarea { font-family: var(--kaiti); }
     .ipa { font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif; }
 
-    .app { max-width: 980px; margin: 0 auto; }
+    .app { width: 100%; max-width: 100%; margin: 0; }
 
     /* Header */
     .header {
@@ -65,6 +65,17 @@
       box-shadow: var(--shadow-soft);
       font-size: 16px; font-weight: 700; color: #334155;
     }
+    .header-actions {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .fullscreen-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); border: 1.5px solid var(--accent-border);
+      color: var(--accent); font-size: 14px; font-weight: 700;
+      border-radius: 999px; padding: 8px 14px; cursor: pointer;
+      box-shadow: var(--shadow-soft); transition: all 0.16s ease;
+    }
+    .fullscreen-btn:hover { background: var(--accent-soft); transform: translateY(-1px); }
     .progress-bar-wrap { width: 92px; height: 10px; background: #F1F5F9; border-radius: 999px; overflow: hidden; }
     .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #FBBF24, #22C55E); border-radius: 999px; transition: width 0.35s ease; }
 
@@ -139,7 +150,7 @@
     /* QUIZLET 3D FLIP FLASHCARD */
     .quizlet-stage { perspective: 1400px; margin-bottom: 16px; }
     .flip-card {
-      position: relative; width: 100%; min-height: 460px;
+      position: relative; width: 100%; min-height: 520px;
       transform-style: preserve-3d;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
@@ -168,12 +179,12 @@
     .badge.english { background: #FFF7ED; border-color: #FED7AA; color: #C2410C; }
 
     .front-center { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
-    .front-word { font-size: 64px; font-weight: 700; color: #0F172A; line-height: 1.08; word-break: break-word; }
+    .front-word { font-size: 72px; font-weight: 700; color: #0F172A; line-height: 1.08; word-break: break-word; }
     .front-phonics { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 17px; color: var(--muted); }
     .ipa { background: #F8FAFC; border: 1px solid #E2E8F0; padding: 2px 10px; border-radius: 8px; color: #334155; font-size: 14px; }
     .phonics-text { color: var(--accent); font-weight: 700; }
     .front-img {
-      width: 176px; height: 176px; object-fit: cover; border-radius: 20px;
+      width: 220px; height: 220px; object-fit: cover; border-radius: 22px;
       background: #FFFBF2; box-shadow: 0 6px 18px rgba(100, 75, 30, 0.08);
       border: 1.5px solid var(--line); margin-top: 6px;
     }
@@ -284,7 +295,7 @@
     .term-ex-zh { font-size: 19px; color: #475569; line-height: 1.45; }
 
     /* Grid View */
-    .grid-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .grid-view { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
     .mini-card {
       background: var(--surface); border: 2px solid var(--line);
       border-radius: 22px; overflow: hidden; cursor: pointer;
@@ -306,8 +317,8 @@
 
     /* Game Hub & Fun Modes */
     .game-hub {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
-      max-width: 780px; margin: 0 auto 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+      width: 100%; margin: 0 0 18px;
     }
     .game-tile {
       background: var(--surface); border: 2px solid var(--line);
@@ -391,7 +402,7 @@
     .quiz-card {
       background: var(--surface); border: 2px solid var(--accent-border);
       border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
-      padding: 28px; text-align: center; max-width: 720px; margin: 0 auto;
+      padding: 28px; text-align: center; width: 100%; margin: 0;
     }
     .quiz-meta { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; color: var(--muted); margin-bottom: 12px; }
     .quiz-prompt { font-size: 22px; font-weight: 700; color: #1E293B; margin-bottom: 14px; }
@@ -447,9 +458,12 @@
           <p>已去重覆盖官方数学/阅读全表 + K–G12 高频词表 + 用户全部实图</p>
         </div>
       </div>
-      <div class="progress-pill">
-        <span>⭐ 已学会 <strong id="learnedCount">0</strong> / <strong id="totalCount">1983</strong></span>
-        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+      <div class="header-actions">
+        <div class="progress-pill">
+          <span>⭐ 已学会 <strong id="learnedCount">0</strong> / <strong id="totalCount">1983</strong></span>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+        </div>
+        <button class="fullscreen-btn" id="fullscreenBtn" title="切换全屏模式">⛶ 全屏</button>
       </div>
     </header>
 
@@ -28993,7 +29007,7 @@ const MAP_VOCAB_DATA = {
     const GAMES = [
       { id: "listen", icon: "🎧", title: "听音辨图", desc: "先听发音，从 4 张插图里找出正确的它！" },
       { id: "match", icon: "🧩", title: "图文配对消消乐", desc: "最快把英文单词和对应插图配对成功！" },
-      { id: "fill", icon: "🕵️", title: "例句填空小侦探", desc: "根据真实中英文语境补全空白单词！" },
+      { id: "fill", icon: "🕵️", title: "例句填空小侦探", desc: "读英文例句选词填空，答完揭晓中文！" },
       { id: "spell", icon: "🔤", title: "字母拼写闯关", desc: "看图听音，按顺序点击打乱的字母拼出来！" }
     ];
 
@@ -29020,8 +29034,35 @@ const MAP_VOCAB_DATA = {
         if (spellable.length >= 2) qPool = spellable;
       }
       const count = Math.min(activeGame === "spell" ? 6 : 8, qPool.length);
+      function pickSimilarDistractors(target, allWords) {
+        const tWord = (target.word || "").trim().toLowerCase();
+        const tWords = tWord.split(/\s+/).length;
+        const tFirst = tWord[0] || "";
+        const tEnd2 = tWord.length >= 2 ? tWord.slice(-2) : "";
+        const tEnd3 = tWord.length >= 3 ? tWord.slice(-3) : "";
+        const candidates = allWords.filter(w => w.id !== target.id);
+        const scored = candidates.map(w => {
+          const wWord = (w.word || "").trim().toLowerCase();
+          let s = Math.random() * 1.8;
+          if (target.category && w.category === target.category) s += 5;
+          if (target.rit && w.rit === target.rit) s += 3;
+          if (target.subject && w.subject === target.subject) s += 2;
+          if (wWord.split(/\s+/).length === tWords) s += 3;
+          if (tFirst && wWord[0] === tFirst) s += 4;
+          if (tEnd3 && wWord.endsWith(tEnd3)) s += 3.5;
+          else if (tEnd2 && wWord.endsWith(tEnd2)) s += 2;
+          const lenDiff = Math.abs(wWord.length - tWord.length);
+          if (lenDiff <= 2) s += 2;
+          else if (lenDiff <= 4) s += 1;
+          return { w, s };
+        });
+        scored.sort((a, b) => b.s - a.s);
+        return scored.slice(0, 3).map(x => x.w);
+      }
       const questions = qPool.slice(0, count).map(target => {
-        const distractors = pool.filter(w => w.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+        const distractors = activeGame === "fill"
+          ? pickSimilarDistractors(target, pool)
+          : pool.filter(w => w.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
         const options = [target, ...distractors].sort(() => Math.random() - 0.5);
         const letters = activeGame === "spell"
           ? target.word.toLowerCase().split("").map((ch, idx) => ({ ch, idx, used: false })).sort(() => Math.random() - 0.5)
@@ -29078,7 +29119,7 @@ const MAP_VOCAB_DATA = {
           $("retryBtn").onclick = () => { startQuiz(); renderQuiz(); };
           return;
         }
-        box.innerHTML = hub + `<div class="quiz-card" style="max-width:820px;">
+        box.innerHTML = hub + `<div class="quiz-card">
           <div class="quiz-meta">
             <span>已配对：${q.matchedCount} / ${q.totalPairs}</span>
             <span class="combo-pill">⏱️ <span id="matchClock">${q.elapsed.toFixed(1)}</span>s</span>
@@ -29152,7 +29193,7 @@ const MAP_VOCAB_DATA = {
 
       // Mode 1: Listen & Pick Image
       if (activeGame === "listen") {
-        box.innerHTML = hub + `<div class="quiz-card" style="max-width:740px;">
+        box.innerHTML = hub + `<div class="quiz-card">
           ${meta}
           <div class="quiz-prompt">🎧 听一听发音，选出正确的插图！</div>
           <div style="display:flex; gap:10px; justify-content:center; margin-bottom:8px;">
@@ -29202,12 +29243,12 @@ const MAP_VOCAB_DATA = {
       if (activeGame === "fill") {
         const escaped = cur.target.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         const blanked = cur.target.exampleEn.replace(new RegExp(escaped, "gi"), '<span class="blank-slot" id="blankSlot">_____</span>');
-        box.innerHTML = hub + `<div class="quiz-card" style="max-width:740px;">
+        box.innerHTML = hub + `<div class="quiz-card">
           ${meta}
           <div class="quiz-prompt">🕵️ 读句子选出最合适的单词！</div>
           <img class="quiz-img" style="width:150px; height:150px; margin-bottom:6px;" src="${getImgSrc(cur.target)}" alt="hint" />
           <div class="blank-sentence">${blanked}</div>
-          <div style="color:#64748B; font-size:17px; margin-bottom:8px;">${cur.target.exampleZh}</div>
+          <div id="qExZh" class="hidden" style="color:#64748B; font-size:17px; margin-bottom:8px;">${cur.target.exampleZh}</div>
           <div class="quiz-options" id="qOpts"></div>
           <div class="quiz-feedback" id="qFb"></div>
           <button class="tool-btn hidden" id="qNextBtn" style="margin-top:14px;">下一题 →</button>
@@ -29217,11 +29258,13 @@ const MAP_VOCAB_DATA = {
         cur.options.forEach(opt => {
           const b = document.createElement("button");
           b.className = "quiz-opt";
-          b.innerHTML = `<div class="quiz-opt-en">${opt.word}</div><div class="quiz-opt-zh">${opt.zh}</div>`;
+          b.innerHTML = `<div class="quiz-opt-en">${opt.word}</div><div class="quiz-opt-zh hidden">${opt.zh}</div>`;
           b.onclick = () => {
             if (cur.answered !== null) return;
             cur.answered = opt.id;
             const slot = $("blankSlot"); if (slot) slot.textContent = cur.target.word;
+            const exZh = $("qExZh"); if (exZh) exZh.classList.remove("hidden");
+            opts.querySelectorAll(".quiz-opt-zh").forEach(el => el.classList.remove("hidden"));
             if (opt.id === cur.target.id) {
               q.score++; q.combo++; q.bestCombo = Math.max(q.bestCombo, q.combo);
               sfx("ok"); b.classList.add("correct");
@@ -29255,7 +29298,7 @@ const MAP_VOCAB_DATA = {
         const bankHtml = cur.letters.map((lt, i) =>
           `<button class="letter-tile" data-bidx="${i}" ${lt.used ? "disabled" : ""}>${lt.ch}</button>`
         ).join("");
-        box.innerHTML = hub + `<div class="quiz-card" style="max-width:740px;">
+        box.innerHTML = hub + `<div class="quiz-card">
           ${meta}
           <div class="quiz-prompt">🔤 看图听音，按顺序拼出单词！</div>
           <img class="quiz-img" style="width:168px; height:168px; margin-bottom:8px;" src="${getImgSrc(cur.target)}" alt="spell" />
@@ -29379,6 +29422,26 @@ const MAP_VOCAB_DATA = {
       window.speechSynthesis.getVoices();
       window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
     }
+
+    // Fullscreen toggle
+    const fsBtn = $("fullscreenBtn");
+    function updateFsBtn() {
+      const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      fsBtn.textContent = active ? "✕ 退出全屏" : "⛶ 全屏";
+    }
+    fsBtn.onclick = () => {
+      const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      if (!active) {
+        const el = document.documentElement;
+        if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      }
+    };
+    document.addEventListener("fullscreenchange", updateFsBtn);
+    document.addEventListener("webkitfullscreenchange", updateFsBtn);
 
     refreshDeck();
     renderAll();
